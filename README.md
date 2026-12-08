@@ -26,8 +26,9 @@ Quit the official FineTune before running this fork. Both apps can be installed,
 1. Open the DMG and drag **FineTune Scroll.app** into **Applications**.
 2. Eject the disk image and launch the installed app.
 3. Builds are **Developer ID signed but not notarized by Apple**. If macOS blocks the app, dismiss the message, open **System Settings → Privacy & Security**, choose **Open Anyway** for FineTune Scroll, and confirm **Open**. Repeat for the DMG if macOS also blocks it.
-4. Enable the desired gestures in **Settings → Shortcuts**. Grant Accessibility access when requested; if needed, quit and reopen the app after granting permission.
-5. For an HDMI output whose slider does not work, enable FineTune's software-volume control in that device's details.
+4. Click the Dock icon to open the volume popover. Its gear button or **⌘,** opens Settings. Dismissing the popover leaves the app running.
+5. Enable the desired gestures in **Settings → Shortcuts**. Grant Accessibility access when requested; if needed, quit and reopen the app after granting permission.
+6. For an HDMI output whose slider does not work, enable FineTune's software-volume control in that device's details.
 
 Automatic updates are disabled. Once public distribution is approved, source and downloads will be hosted at [the fork repository](https://github.com/shrill3713/FineTune) and [GitHub Releases](https://github.com/shrill3713/FineTune/releases). The app's Downloads tab opens that releases page; it never installs an upstream FineTune update.
 

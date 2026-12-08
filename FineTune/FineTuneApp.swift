@@ -10,6 +10,16 @@ private let logger = Logger(subsystem: "com.finetuneapp.FineTune", category: "Ap
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     var audioEngine: AudioEngine?
+    var showDockPopover: (() -> Void)?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        DispatchQueue.main.async { [weak self] in self?.showDockPopover?() }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showDockPopover?()
+        return false
+    }
 
     func application(_ application: NSApplication, open urls: [URL]) {
         guard let audioEngine = audioEngine else {
@@ -30,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         completionHandler([.banner])
     }
 
-    /// LSUIElement agent — closing the Settings window must not terminate the app.
+    /// Closing Settings or dismissing the popover leaves audio control running.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
     }
@@ -253,6 +263,11 @@ struct FineTuneApp: App {
 
         // Pass engine to AppDelegate
         _appDelegate.wrappedValue.audioEngine = engine
+        if !isTestHost {
+            _appDelegate.wrappedValue.showDockPopover = { [popupController] in
+                popupController.showFromDock()
+            }
+        }
 
         if !isTestHost && permission.status == .unknown {
             permission.request()

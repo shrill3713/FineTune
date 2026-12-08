@@ -36,9 +36,36 @@ final class MenuBarPopupController: MenuBarPopupControlling {
     /// the button via `setAccessibilityTitle(title)` where `title` is the first
     /// argument we pass to `FluidMenuBarExtra(...)` in `FineTuneApp`.
     private let accessibilityTitle: String
+    private let popupWindow: () -> NSWindow?
 
-    init(accessibilityTitle: String = "FineTune") {
+    init(accessibilityTitle: String = "FineTune", popupWindow: (() -> NSWindow?)? = nil) {
         self.accessibilityTitle = accessibilityTitle
+        self.popupWindow = popupWindow ?? {
+            NSApp.windows.first {
+                $0.title == accessibilityTitle && $0.className.contains("FluidMenuBarExtraWindow")
+            }
+        }
+    }
+
+    /// Present the very same panel owned by FluidMenuBarExtra. This path does not
+    /// depend on a status button being visible in a crowded menu bar.
+    func showFromDock() {
+        guard let window = popupWindow() else {
+            Self.logger.debug("Dock presentation: popover not materialized yet")
+            return
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        if !window.isVisible {
+            let screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }
+                ?? NSScreen.main
+            if let screen {
+                let visible = screen.visibleFrame
+                window.setFrameOrigin(NSPoint(
+                    x: visible.midX - window.frame.width / 2,
+                    y: visible.midY - window.frame.height / 2))
+            }
+        }
+        window.makeKeyAndOrderFront(nil)
     }
 
     func toggle() {

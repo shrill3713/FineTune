@@ -18,7 +18,7 @@
 		</dict>
 	</array>
 	<key>LSUIElement</key>
-	<true/>
+	<false/>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>FineTune needs access to control volume levels for individual applications.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>

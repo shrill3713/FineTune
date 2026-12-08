@@ -22,19 +22,13 @@ struct VolumeSlider: View {
     var body: some View {
         HStack(spacing: DesignTokens.Spacing.sm) {
             Slider(
-                value: Binding(
-                    get: { Double(value) },
-                    set: { value = Float($0) }
-                ),
+                value: VolumeBindingProjection.double($value),
                 in: Double(range.lowerBound)...Double(range.upperBound)
             )
             .frame(width: width)
 
             EditablePercentage(
-                percentage: Binding(
-                    get: { Int(round(value * 100)) },
-                    set: { value = Float($0) / 100.0 }
-                ),
+                percentage: VolumeBindingProjection.percentage($value),
                 range: percentageRange
             )
             .frame(width: DesignTokens.Dimensions.settingsPercentageWidth, alignment: .trailing)

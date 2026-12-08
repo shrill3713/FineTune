@@ -37,3 +37,9 @@ The fork uses its own bundle ID and Application Support directory. Official Fine
 - Five complete app localization catalogs and localized accessibility/permission text.
 - Separate aggregate-audio-device naming and cleanup, so fork startup does not destroy official FineTune's devices.
 - Signed, unnotarized local DMG preparation. Public publication remains on hold.
+
+## Preview 5: Dock access and renderer crash
+
+The app now keeps a normal Dock icon. Launching or clicking that icon presents the existing FluidMenuBarExtra panel, independently of status-button visibility; the menu-bar icon, gear button, and Settings scene remain. Closing Settings or dismissing the panel does not terminate audio control.
+
+Crash reports identified an actor-isolated computed volume binding read by SwiftUI's asynchronous renderer. A regression test reproduced the actor trap before the fix. Volume projections now capture the source binding in nonisolated conversions; other computed binding getters capture state bindings or current display values without capturing the actor-isolated View. UI action setters keep their existing behavior. Concurrency checks remain enabled.

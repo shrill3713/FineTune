@@ -296,7 +296,7 @@ struct DevicePicker: View {
             // Mode toggle header (hidden for single-mode-only contexts like Settings)
             if showModeToggle {
                 ModeToggle(mode: Binding(
-                    get: { currentMode },
+                    get: { @Sendable [mode = $currentMode] in mode.wrappedValue },
                     set: { newMode in
                         currentMode = newMode  // Update local state immediately
                         onModeChange(newMode)  // Notify parent

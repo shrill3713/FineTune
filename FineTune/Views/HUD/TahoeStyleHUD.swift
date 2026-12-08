@@ -63,8 +63,10 @@ struct TahoeStyleHUD: View {
     }
 
     private var sliderBinding: Binding<Double> {
-        Binding(
-            get: { Double(displayFloat) },
+        let drag = $dragValue
+        let base = sliderFraction
+        return Binding(
+            get: { @Sendable in max(0, min(1, drag.wrappedValue ?? Double(base))) },
             set: { newValue in
                 dragValue = newValue
                 onSliderChange?(Float(newValue))

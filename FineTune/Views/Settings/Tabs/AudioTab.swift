@@ -12,10 +12,8 @@ struct AudioTab: View {
 
     private var unifiedLoudnessToggleBinding: Binding<Bool> {
         Binding(
-            get: {
-                settings.appSettings.loudnessCompensationEnabled
-                    && settings.appSettings.loudnessEqualizationEnabled
-            },
+            get: { @Sendable [enabled = settings.appSettings.loudnessCompensationEnabled
+                && settings.appSettings.loudnessEqualizationEnabled] in enabled },
             set: { isEnabled in
                 settings.appSettings.setUnifiedLoudnessEnabled(isEnabled)
             }
@@ -116,7 +114,7 @@ struct AudioTab: View {
             ) {
                 VolumeSlider(
                     Binding(
-                        get: { deviceVolumeMonitor.alertVolume },
+                        get: { @Sendable [volume = deviceVolumeMonitor.alertVolume] in volume },
                         set: { deviceVolumeMonitor.setAlertVolume($0) }
                     ),
                     range: 0...1,

@@ -134,10 +134,7 @@ struct InputDeviceRow: View {
 
             // Editable volume percentage
             EditablePercentage(
-                percentage: Binding(
-                    get: { Int(round(sliderValue * 100)) },
-                    set: { sliderValue = Double($0) / 100.0 }
-                ),
+                percentage: VolumeBindingProjection.percentage($sliderValue),
                 range: 0...100,
                 isRowFocused: isFocused
             )

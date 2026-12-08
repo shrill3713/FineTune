@@ -107,7 +107,7 @@ struct EQPanelView: View {
                     EQSliderView(
                         frequency: frequencyLabels[index],
                         gain: Binding(
-                            get: { settings.bandGains[index] },
+                            get: { @Sendable [source = $settings] in source.wrappedValue.bandGains[index] },
                             set: { newValue in
                                 settings.bandGains[index] = newValue
                                 onSettingsChanged(settings)

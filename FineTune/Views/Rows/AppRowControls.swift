@@ -33,8 +33,10 @@ struct AppRowControls: View {
     }
 
     private var sliderBinding: Binding<Double> {
-        Binding(
-            get: { sliderValue },
+        let override = $dragOverrideValue
+        let base = VolumeMapping.gainToSlider(volume)
+        return Binding(
+            get: { @Sendable in override.wrappedValue ?? base },
             set: { newValue in
                 dragOverrideValue = newValue
                 let gain = VolumeMapping.sliderToGain(newValue)
@@ -96,8 +98,8 @@ struct AppRowControls: View {
             // Editable volume percentage (shows slider position, not raw gain)
             EditablePercentage(
                 percentage: Binding(
-                    get: {
-                        Int(round(sliderValue * 100))
+                    get: { @Sendable [source = sliderBinding] in
+                        Int(round(source.wrappedValue * 100))
                     },
                     set: { newPercentage in
                         let sliderPos = Double(newPercentage) / 100.0

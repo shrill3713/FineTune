@@ -339,7 +339,7 @@ struct AutoEQSearchPanel: View {
 
             Toggle(
                 label,
-                isOn: Binding(get: { isOn }, set: { _ in action() })
+                isOn: Binding(get: { @Sendable in isOn }, set: { _ in action() })
             )
             .toggleStyle(.switch)
             .controlSize(.mini)

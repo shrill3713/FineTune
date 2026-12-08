@@ -174,7 +174,7 @@ private struct VUMeterBar: View {
                     VUMeter(level: level)
 
                     Slider(value: Binding(
-                        get: { Double(level) },
+                        get: { @Sendable [source = $level] in Double(source.wrappedValue) },
                         set: { level = Float($0) }
                     ))
                 }

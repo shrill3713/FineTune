@@ -156,7 +156,7 @@ struct DeviceDetailSheet: View {
     /// OFF writes `nil` (clears the pin, re-runs auto-detect); ON pins `.software`.
     private var useSoftwareBinding: Binding<Bool> {
         Binding(
-            get: { currentOverride == .some(.software) },
+            get: { @Sendable [enabled = currentOverride == .some(.software)] in enabled },
             set: { newValue in
                 Self.logger.debug("Toggle flipped: uid=\(device.uid, privacy: .public) useSoftware=\(newValue, privacy: .public)")
                 onOverrideChange(newValue ? .some(.software) : nil)

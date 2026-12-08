@@ -6,6 +6,21 @@ import AppKit
 @Suite("MenuBarPopupController", .serialized)
 @MainActor
 struct MenuBarPopupControllerTests {
+    @Test("Dock presentation reuses and reopens the existing panel")
+    func dockReopensSamePanel() {
+        let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 300, height: 400),
+                            styleMask: [.titled, .nonactivatingPanel], backing: .buffered, defer: false)
+        defer { panel.orderOut(nil) }
+        let controller = MenuBarPopupController(popupWindow: { panel })
+        controller.showFromDock()
+        #expect(panel.isVisible)
+        controller.showFromDock()
+        #expect(panel.isVisible)
+        panel.orderOut(nil)
+        controller.showFromDock()
+        #expect(panel.isVisible)
+    }
+
     @Test("toggle is a no-op when no matching status item exists")
     func noMatchingItem() {
         // Use a deliberately unique accessibility title so no real status item

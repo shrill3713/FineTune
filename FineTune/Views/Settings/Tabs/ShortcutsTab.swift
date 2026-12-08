@@ -30,7 +30,7 @@ struct ShortcutsTab: View {
     }
 
     private func gestureBinding(_ key: WritableKeyPath<AppSettings, Bool>) -> Binding<Bool> {
-        Binding(get: { settings.appSettings[keyPath: key] }, set: { enabled in
+        Binding(get: { @Sendable [enabled = settings.appSettings[keyPath: key]] in enabled }, set: { enabled in
             settings.appSettings[keyPath: key] = enabled
             if enabled && !accessibility.isTrusted { accessibility.requestAccess() }
             barScrollMonitor.reconcile()

@@ -69,3 +69,13 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 - Measured current output through CoreAudio: MacBook Pro Speakers, approximately 30% hardware volume before gesture testing.
 - Automated menu-bar scroll actions did not change the measured volume; their raw input classification was not established. The current HID inventory showed only the internal trackpad, which Preview 4 intentionally excludes. Physical mouse-wheel acceptance tests remain pending.
 - Installer follow-up: obsolete app backups are now verified ZIP archives in Trash instead of selectable app bundles. A temporary fixture check verified archive payload preservation and refusal to archive the official FineTune identity.
+
+## Preview 5: Dock access and crash regression
+
+- Installed **FineTune Scroll — Preview 5**, version 1.9.1/build 5, at the canonical Applications path. Previous preview was replaced and archived; generated app copies and old installers were cleaned. Official FineTune remains unchanged.
+- Release manifest records clean source `cd0efb40f73d67c23dc74dc266e63f096aa940d7`. Universal app and DMG signatures and disk-image checksum verified. No publication performed.
+- Reproduced the crash with asynchronous reads of the same computed-binding pattern used by the device percentage control. The failing test generated the same `_dispatch_assert_queue_fail` / Swift actor-isolation trap as the live report. After making getter conversions nonisolated and capturing source bindings/display values, both regressions pass. Full non-UI suite: **769 passed, zero failed**. All 322 localization keys and extracted coverage checks pass.
+- App metadata now enables a normal Dock icon. Launch/reopen delegates present the existing FluidMenuBarExtra panel without needing a visible status button. A test verifies presenting, repeated presenting, dismissing, and reopening the same panel.
+- Installed-app inspection verified the popover at launch, gear-to-Settings, Audio and Shortcuts tabs, visible Classic/Tahoe choices, both saved gesture toggles enabled, and no Accessibility warning. The keyboard shortcut ⌘, opens Settings. Reopening via the app in Applications restored the popover after dismissal and with Settings already open.
+- One canonical installed instance remained running through these checks (more than 90 seconds); no new crash reports appeared after installation. The computer-use interface cannot inspect the Dock's windowless native surface, so a direct physical Dock-icon click remains a user check; the same application-reopen route was exercised through Applications.
+- Physical wheel, HDMI, full-screen Zoom, multi-display and language-layout acceptance gates remain pending. These checks do not establish all gesture functionality.

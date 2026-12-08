@@ -51,3 +51,12 @@ No fork changes or binary assets have been pushed or uploaded. The checkout's pu
 - All functionality and publication gates remain in force. No source push or binary upload was performed.
 
 Build 3 follow-up verification: the full non-UI suite passed **766 tests**, including the two permission-refresh regressions and URL dispatch. All 322 keys still pass five-language coverage and placeholder checks. The signed universal build 3 was installed locally. The live OS-permission mismatch remained after restarting; the user was asked to renew only the installed app's Accessibility entry before gesture acceptance testing. No effective-permission or live-gesture success is claimed yet.
+
+## Preview 4: unambiguous local installation
+
+- Installed display name: **FineTune Scroll — Preview 4**, version 1.9.1/build 4.
+- Canonical installed path remains `/Applications/FineTune Scroll.app`; bundle identity and preference directory remain stable.
+- About and Settings identify the build. Development display names are distinct from signed previews.
+- Installer verifies the DMG checksum, exact fork identity, build metadata, and code signature before replacing the old installation. The previous installed copy is moved to Trash before the new copy takes its fixed path.
+- Removed six duplicate generated app/test-runner/old-DMG copies to Trash; official FineTune 1.9.0 was not modified. Future packaging uses disposable staging and removes the raw release app copy afterward.
+- Signed universal preview 4 installed and launched successfully. This cleanup does not claim that the unresolved OS Accessibility mismatch or live gestures passed.

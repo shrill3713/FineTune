@@ -67,6 +67,31 @@ struct MediaKeyMonitorHandlerTests {
         return (monitor, hud, popup, settings)
     }
 
+    @Test("gesture actions use a fixed slider step, unmute, clamp, and present resulting volume")
+    func gestureOutputAction() {
+        let (monitor, _, _, settings) = makeMonitor()
+        settings.appSettings.volumeHotkeyStep = .coarse
+        var written: Float = -1
+        var mute: Bool?
+        var displayed: Double?
+        monitor.applyOutputAction(action: .increase(repeating: false), deviceID: 1,
+                                  tier: .software, deviceName: "HDMI", currentVolume: 0.25,
+                                  currentMute: true, sliderStep: 0.05,
+                                  present: { displayed = $0; #expect(!$1); #expect($2 == "HDMI") },
+                                  setVolume: { _, value in written = value },
+                                  setMute: { _, value in mute = value })
+        #expect(abs(written - 0.3025) < 0.00001)
+        #expect(mute == false)
+        #expect(abs((displayed ?? 0) - 0.55) < 0.00001)
+        monitor.applyOutputAction(action: .decrease(repeating: false), deviceID: 1,
+                                  tier: .hardware, deviceName: "Headphones", currentVolume: 0.01,
+                                  currentMute: false, sliderStep: 0.05,
+                                  present: { value, muted, _ in displayed = value; #expect(muted) },
+                                  setVolume: { _, value in written = value },
+                                  setMute: { _, value in mute = value })
+        #expect(written == 0 && mute == true && displayed == 0)
+    }
+
     // MARK: - Volume step arithmetic
 
     @Test("volumeUp on software tier steps in slider domain (x² taper)")

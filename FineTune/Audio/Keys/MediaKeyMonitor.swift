@@ -18,6 +18,21 @@ protocol MediaKeyIconFlashing: AnyObject {
     func flashDevice()
 }
 
+/// An output-volume command independent of its input device.
+enum OutputVolumeAction {
+    case increase(repeating: Bool)
+    case decrease(repeating: Bool)
+    case toggleMute
+
+    init(_ event: MediaKeyEvent) {
+        switch event {
+        case .volumeUp(let value): self = .increase(repeating: value)
+        case .volumeDown(let value): self = .decrease(repeating: value)
+        case .muteToggle: self = .toggleMute
+        }
+    }
+}
+
 /// Intercepts F10/F11/F12 via a `CGEventTap`, swallows them so the native HUD
 /// does not double-fire, and drives the default output device.
 @MainActor
@@ -223,21 +238,46 @@ final class MediaKeyMonitor {
 
     /// Applies a decoded `MediaKeyEvent` to the default output device.
     func handle(_ event: MediaKeyEvent, shiftHeld: Bool = false, optionHeld: Bool = false) {
+        applyToCurrentOutput(.init(event), shiftHeld: shiftHeld, optionHeld: optionHeld)
+    }
+
+    /// Returns false when no controllable output is available, so scroll can pass through.
+    @discardableResult
+    func stepOutputVolume(detents: Int, present: @escaping (Double, Bool, String) -> Void) -> Bool {
+        guard detents != 0 else { return false }
+        return applyToCurrentOutput(
+            detents > 0 ? .increase(repeating: false) : .decrease(repeating: false),
+            sliderStep: min(1, Double(abs(detents)) * 0.05),
+            present: present
+        )
+    }
+
+    @discardableResult
+    private func applyToCurrentOutput(
+        _ action: OutputVolumeAction,
+        shiftHeld: Bool = false,
+        optionHeld: Bool = false,
+        sliderStep: Double? = nil,
+        present: ((Double, Bool, String) -> Void)? = nil
+    ) -> Bool {
         let volumeMonitor = audioEngine.deviceVolumeMonitor
         let deviceID = volumeMonitor.defaultDeviceID
         guard deviceID.isValid else {
             logger.debug("Ignoring media key: no valid default output device")
-            return
+            return false
         }
+        guard volumeMonitor.volumes[deviceID] != nil else { return false }
         let tier = volumeMonitor.outputVolumeBackend(for: deviceID)
         let deviceName = audioEngine.deviceMonitor.outputDevices.first { $0.id == deviceID }?.name ?? ""
-        handleCore(
-            event: event,
+        applyOutputAction(
+            action: action,
             deviceID: deviceID,
             tier: tier,
             deviceName: deviceName,
             currentVolume: volumeMonitor.volumes[deviceID] ?? 0,
             currentMute: volumeMonitor.muteStates[deviceID] ?? false,
+            sliderStep: sliderStep,
+            present: present,
             setVolume: { id, vol in volumeMonitor.setVolume(for: id, to: vol) },
             setMute:   { id, mute in volumeMonitor.setMute(for: id, to: mute) },
             playFeedback: { gain in
@@ -248,6 +288,7 @@ final class MediaKeyMonitor {
                 )
             }
         )
+        return true
     }
 
     /// `.ddc` tier coalesces repeats to an 80 ms floor; hardware/software pass them through.
@@ -264,12 +305,32 @@ final class MediaKeyMonitor {
         setMute: (AudioDeviceID, Bool) -> Void,
         playFeedback: (Float) -> Void = { _ in }
     ) {
+        applyOutputAction(action: .init(event), deviceID: deviceID, tier: tier,
+                          deviceName: deviceName, currentVolume: currentVolume,
+                          currentMute: currentMute, setVolume: setVolume,
+                          setMute: setMute, playFeedback: playFeedback)
+    }
+
+    func applyOutputAction(
+        action: OutputVolumeAction,
+        deviceID: AudioDeviceID,
+        tier: VolumeControlTier,
+        deviceName: String,
+        currentVolume: Float,
+        currentMute: Bool,
+        sliderStep: Double? = nil,
+        present: ((Double, Bool, String) -> Void)? = nil,
+        setVolume: (AudioDeviceID, Float) -> Void,
+        setMute: (AudioDeviceID, Bool) -> Void,
+        playFeedback: (Float) -> Void = { _ in }
+    ) {
         let shouldShowHUD = !popupVisibility.isVisible
-        let sliderDelta = settingsManager.appSettings.volumeHotkeyStep.sliderDelta
+        let show = present ?? { self.hudController.show(sliderFraction: $0, mute: $1, deviceName: $2) }
+        let sliderDelta = sliderStep ?? settingsManager.appSettings.volumeHotkeyStep.sliderDelta
         let currentSlider = VolumeMapping.sliderFraction(forSystemGain: currentVolume, tier: tier)
 
-        switch event {
-        case .volumeUp(let isRepeat):
+        switch action {
+        case .increase(let isRepeat):
             if isRepeat && tier == .ddc && isDDCRepeatCoalesced() {
                 logger.debug("DDC repeat coalesced")
                 return
@@ -283,11 +344,11 @@ final class MediaKeyMonitor {
             setVolume(deviceID, newVolume)
             playFeedback(VolumeFeedback.gain(tier: tier, sliderFraction: nextSlider))
             if shouldShowHUD {
-                hudController.show(sliderFraction: nextSlider, mute: false, deviceName: deviceName)
+                show(nextSlider, false, deviceName)
             }
             iconCoordinator?.flashDevice()
 
-        case .volumeDown(let isRepeat):
+        case .decrease(let isRepeat):
             if isRepeat && tier == .ddc && isDDCRepeatCoalesced() {
                 logger.debug("DDC repeat coalesced")
                 return
@@ -304,15 +365,15 @@ final class MediaKeyMonitor {
             setVolume(deviceID, newVolume)
             playFeedback(VolumeFeedback.gain(tier: tier, sliderFraction: nextSlider))
             if shouldShowHUD {
-                hudController.show(sliderFraction: nextSlider, mute: willBeSilent, deviceName: deviceName)
+                show(nextSlider, willBeSilent, deviceName)
             }
             iconCoordinator?.flashDevice()
 
-        case .muteToggle:
+        case .toggleMute:
             let newMute = !currentMute
             setMute(deviceID, newMute)
             if shouldShowHUD {
-                hudController.show(sliderFraction: currentSlider, mute: newMute, deviceName: deviceName)
+                show(currentSlider, newMute, deviceName)
             }
             iconCoordinator?.flashDevice()
         }

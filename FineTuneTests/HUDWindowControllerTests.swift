@@ -134,9 +134,23 @@ struct HUDWindowControllerTimerTests {
         let popup = PopupVisibilityService()
         popup.isVisible = popupVisible
         let hud = HUDWindowController(settingsManager: settings, mediaKeyStatus: status, popupVisibility: popup)
+        hud.fullscreenProvider = { false }
         // Stub out frame to avoid real NSScreen in tests.
         hud.frameProvider = { NSRect(x: 0, y: 23, width: 1440, height: 877) }
         return hud
+    }
+
+    @Test("gesture square bypasses fullscreen and centers on the pointer display")
+    func gestureOverFullscreen() {
+        let hud = makeController()
+        hud.fullscreenProvider = { true }
+        hud.gestureFrameProvider = { NSRect(x: -1920, y: 0, width: 1920, height: 1080) }
+        hud.show(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
+        #expect(!hud.showDidUpdatePanel)
+        hud.showGestureVolume(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
+        #expect(hud.showDidUpdatePanel)
+        #expect(hud.presentationFrame == NSRect(x: -1060, y: 440, width: 200, height: 200))
+        hud.shutdown()
     }
 
     @Test("showCallCount increments on each show()")

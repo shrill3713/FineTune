@@ -26,6 +26,12 @@ final class HUDWindowController: MediaKeyHUDPresenting {
 
     var hideDelayOverride: Duration?
     var frameProvider: () -> NSRect? = { NSScreen.main?.visibleFrame ?? NSScreen.screens.first?.visibleFrame }
+    var fullscreenProvider: (() -> Bool)?
+    var gestureFrameProvider: () -> NSRect? = {
+        let pointer = NSEvent.mouseLocation
+        return NSScreen.screens.first { $0.frame.contains(pointer) }?.frame
+    }
+    var presentationFrame: NSRect? { panel?.frame }
     private(set) var showCallCount: Int = 0
     private(set) var showDidUpdatePanel: Bool = false
 
@@ -71,10 +77,21 @@ final class HUDWindowController: MediaKeyHUDPresenting {
 
     /// Displays the HUD. Skipped when the foreground app is fullscreen or the popup is visible.
     func show(sliderFraction: Double, mute: Bool, deviceName: String) {
+        presentOutput(sliderFraction: sliderFraction, mute: mute, deviceName: deviceName)
+    }
+
+    /// Explicit gestures show a square HUD even over full-screen applications.
+    func showGestureVolume(sliderFraction: Double, mute: Bool, deviceName: String) {
+        presentOutput(sliderFraction: sliderFraction, mute: mute, deviceName: deviceName,
+                      gestureFrame: gestureFrameProvider() ?? frameProvider())
+    }
+
+    private func presentOutput(sliderFraction: Double, mute: Bool, deviceName: String,
+                               gestureFrame: NSRect? = nil) {
         showCallCount += 1
         showDidUpdatePanel = false
 
-        guard !isForegroundAppFullscreen() else {
+        guard gestureFrame != nil || !(fullscreenProvider?() ?? isForegroundAppFullscreen()) else {
             logger.debug("Skipping HUD show: foreground app is fullscreen")
             return
         }
@@ -83,10 +100,11 @@ final class HUDWindowController: MediaKeyHUDPresenting {
             return
         }
 
-        let style = settingsManager.appSettings.hudStyle
+        let style: HUDStyle = gestureFrame != nil ? .classic : settingsManager.appSettings.hudStyle
         let appearance = settingsManager.appSettings.appearance
         styleAtLastShow = style
         let panel = ensurePanel()
+        panel.level = gestureFrame != nil ? .statusBar : .floating
         // Refresh on every show so a preference change between invocations
         // takes effect immediately.
         panel.appearance = appearance.nsAppearance
@@ -134,7 +152,11 @@ final class HUDWindowController: MediaKeyHUDPresenting {
         showDidUpdatePanel = true
 
         panel.setContentSize(size)
-        panel.setFrameOrigin(position(for: style, size: size))
+        if let frame = gestureFrame {
+            panel.setFrameOrigin(NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2))
+        } else {
+            panel.setFrameOrigin(position(for: style, size: size))
+        }
 
         if panel.isVisible {
             panel.orderFrontRegardless()
@@ -172,7 +194,7 @@ final class HUDWindowController: MediaKeyHUDPresenting {
     func showPerAppNotControlledHUD(displayName: String?, bundleID: String?, icon: NSImage?) {
         let title = displayName?.nilIfEmpty
             ?? bundleID?.nilIfEmpty
-            ?? "FineTune isn't controlling this app yet"
+            ?? String(localized: "FineTune isn't controlling this app yet")
         presentPerApp(
             icon: icon,
             title: title,
@@ -354,21 +376,21 @@ final class HUDWindowController: MediaKeyHUDPresenting {
     }
 
     private func accessibilityDescription(sliderFraction: Double, mute: Bool, deviceName: String) -> String {
-        let device = deviceName.isEmpty ? "Unknown device" : deviceName
-        if mute { return "\(device), muted" }
+        let device = deviceName.isEmpty ? String(localized: "Unknown device") : deviceName
+        if mute { return String(localized: "\(device), muted") }
         let clamped = max(0, min(1, sliderFraction))
-        return "\(device), volume \(Int((clamped * 100).rounded())) percent"
+        return String(localized: "\(device), volume \(Int((clamped * 100).rounded())) percent")
     }
 
     private func postPerAppAccessibilityAnnouncement(panel: NSPanel, title: String, content: PerAppHUDContent) {
         let description: String
         switch content {
         case .volume(let sliderFraction):
-            description = "\(title), volume \(Int((sliderFraction * 100).rounded())) percent"
+            description = String(localized: "\(title), volume \(Int((sliderFraction * 100).rounded())) percent")
         case .mute(let isMuted):
-            description = isMuted ? "\(title), muted" : "\(title), unmuted"
+            description = isMuted ? String(localized: "\(title), muted") : String(localized: "\(title), unmuted")
         case .notControlled:
-            description = "\(title), not controlled by FineTune"
+            description = String(localized: "\(title), not controlled by FineTune")
         }
         NSAccessibility.post(
             element: panel,
@@ -494,11 +516,11 @@ private struct PerAppHUD: View {
     private var accessibilityDescription: String {
         switch content {
         case .volume:
-            return "\(title), volume \(Int((displayLevel * 100).rounded())) percent"
+            return String(localized: "\(title), volume \(Int((displayLevel * 100).rounded())) percent")
         case .mute(let isMuted):
-            return isMuted ? "\(title), muted" : "\(title), unmuted"
+            return isMuted ? String(localized: "\(title), muted") : String(localized: "\(title), unmuted")
         case .notControlled:
-            return "\(title), not controlled by FineTune"
+            return String(localized: "\(title), not controlled by FineTune")
         }
     }
 
@@ -574,7 +596,7 @@ private struct PerAppHUD: View {
                                      ? DesignTokens.Colors.mutedIndicator
                                      : DesignTokens.Colors.hudTileActive)
                     .frame(width: 18, height: 18, alignment: .center)
-                Text(isMuted ? "Muted" : "Unmuted")
+                Text(isMuted ? String(localized: "Muted") : String(localized: "Unmuted"))
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(DesignTokens.Colors.textSecondary)
                 Spacer(minLength: 0)

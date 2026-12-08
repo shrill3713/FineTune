@@ -9,6 +9,7 @@ struct SettingsRootView: View {
     @Bindable var accessibility: AccessibilityPermissionService
     @Bindable var mediaKeyStatus: MediaKeyStatus
     let mediaKeyMonitor: MediaKeyMonitor
+    let barScrollMonitor: BarScrollMonitor
     let shortcutsRegistry: ShortcutsRegistry
     @ObservedObject var updateManager: UpdateManager
 
@@ -28,7 +29,7 @@ struct SettingsRootView: View {
                     deviceVolumeMonitor.setSystemFollowDefault()
                 }
             )
-            .tabItem { Label("General", systemImage: "gearshape") }
+            .tabItem { Label(String(localized: "General"), systemImage: "gearshape") }
             .tag(Section.general)
 
             AudioTab(
@@ -36,7 +37,7 @@ struct SettingsRootView: View {
                 audioEngine: audioEngine,
                 deviceVolumeMonitor: deviceVolumeMonitor
             )
-            .tabItem { Label("Audio", systemImage: "speaker.wave.2") }
+            .tabItem { Label(String(localized: "Audio"), systemImage: "speaker.wave.2") }
             .tag(Section.audio)
 
             ShortcutsTab(
@@ -44,22 +45,23 @@ struct SettingsRootView: View {
                 accessibility: accessibility,
                 mediaKeyStatus: mediaKeyStatus,
                 mediaKeyMonitor: mediaKeyMonitor,
+                barScrollMonitor: barScrollMonitor,
                 shortcutsRegistry: shortcutsRegistry
             )
-            .tabItem { Label("Shortcuts", systemImage: "command") }
+            .tabItem { Label(String(localized: "Shortcuts"), systemImage: "command") }
             .tag(Section.shortcuts)
 
             UpdatesTab(updateManager: updateManager)
-                .tabItem { Label("Updates", systemImage: "arrow.triangle.2.circlepath") }
+                .tabItem { Label(String(localized: "Updates"), systemImage: "arrow.triangle.2.circlepath") }
                 .tag(Section.updates)
 
             AboutTab()
-                .tabItem { Label("About", systemImage: "info.circle") }
+                .tabItem { Label(String(localized: "About"), systemImage: "info.circle") }
                 .tag(Section.about)
         }
         .frame(width: 720, height: 560)
         .preferredColorScheme(settings.appSettings.appearance.swiftUIColorScheme)
         .background(WindowAppearanceBridge(appearance: settings.appSettings.appearance.nsAppearance))
-        .background(WindowTitleBridge(title: "FineTune Settings"))
+        .background(WindowTitleBridge(title: String(localized: "FineTune Scroll Settings")))
     }
 }

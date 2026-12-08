@@ -45,6 +45,7 @@ struct FineTuneApp: App {
     @State private var popupVisibility: PopupVisibilityService
     @State private var hudController: HUDWindowController
     @State private var mediaKeyMonitor: MediaKeyMonitor
+    @State private var barScrollMonitor: BarScrollMonitor
     @State private var feedbackPlayer: VolumeFeedbackPlayer
     @State private var iconCoordinator: MenuBarIconCoordinator
     @State private var menuBarPopupController: MenuBarPopupController
@@ -69,6 +70,7 @@ struct FineTuneApp: App {
                 accessibility: accessibility,
                 mediaKeyStatus: mediaKeyStatus,
                 mediaKeyMonitor: mediaKeyMonitor,
+                barScrollMonitor: barScrollMonitor,
                 shortcutsRegistry: shortcutsRegistry,
                 updateManager: updateManager
             )
@@ -101,15 +103,32 @@ struct FineTuneApp: App {
     }
 
     init() {
+        let isTestHost = ProcessInfo.processInfo.environment["FINETUNE_TEST_HOST"] == "1"
+            || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || NSClassFromString("XCTestCase") != nil
+        if !isTestHost {
+            // Never tear down or compete with another FineTune installation's audio taps.
+            if NSWorkspace.shared.runningApplications.contains(where: {
+                $0.bundleIdentifier == "com.finetuneapp.FineTune"
+            }) {
+                let alert = NSAlert()
+                alert.messageText = String(localized: "Quit the official FineTune first")
+                alert.informativeText = String(localized: "FineTune Scroll and FineTune must not process audio at the same time. Quit FineTune, then reopen FineTune Scroll.")
+                alert.addButton(withTitle: String(localized: "OK"))
+                alert.runModal()
+                exit(0)
+            }
+        }
         // Install crash handler to clean up aggregate devices on abnormal exit
-        CrashGuard.install()
+        if !isTestHost { CrashGuard.install() }
         // Destroy any orphaned aggregate devices from previous crashes
-        OrphanedTapCleanup.destroyOrphanedDevices()
+        if !isTestHost { OrphanedTapCleanup.destroyOrphanedDevices() }
 
         let settings = SettingsManager()
         let profileManager = AutoEQProfileManager()
         let permission = AudioRecordingPermission()
-        let engine = AudioEngine(permission: permission, settingsManager: settings, autoEQProfileManager: profileManager)
+        let engine = AudioEngine(permission: permission, settingsManager: settings, autoEQProfileManager: profileManager,
+                                 startMonitorsAutomatically: !isTestHost)
         _audioEngine = State(initialValue: engine)
 
         // Media keys / HUD services — instantiated at app scope so the tap
@@ -153,6 +172,9 @@ struct FineTuneApp: App {
             popupVisibility: popupService,
             mediaKeyStatus: statusService
         )
+        let scrollMonitor = BarScrollMonitor(settings: settings, accessibility: accessibilityService,
+                                             volume: monitor, hud: hud)
+        _barScrollMonitor = State(initialValue: scrollMonitor)
         monitor.feedbackPlayer = feedbackPlayer
         _accessibility = State(initialValue: accessibilityService)
         _mediaKeyStatus = State(initialValue: statusService)
@@ -196,11 +218,15 @@ struct FineTuneApp: App {
         // the monitor to reconcile its tap state whenever trust changes — this
         // is the single source of truth for retroactive start/stop (a `.onChange`
         // inside MenuBarPopupView would miss flips when the popup is closed).
-        accessibilityService.onTrustChanged = { [weak monitor] _ in
+        accessibilityService.onTrustChanged = { [weak monitor, weak scrollMonitor] _ in
             monitor?.reconcile()
+            scrollMonitor?.reconcile()
         }
-        accessibilityService.start()
-        monitor.reconcile()
+        if !isTestHost {
+            accessibilityService.start()
+            monitor.reconcile()
+            scrollMonitor.reconcile()
+        }
 
         // Global hotkeys (KeyboardShortcuts SPM, Carbon-backed; no Accessibility
         // permission required for the hotkey itself). Registry start() is deferred
@@ -210,7 +236,7 @@ struct FineTuneApp: App {
         let resolver = TargetAppResolver(
             ownBundleID: Bundle.main.bundleIdentifier ?? "com.finetuneapp.FineTune"
         )
-        resolver.start()
+        if !isTestHost { resolver.start() }
         let registry = ShortcutsRegistry(
             settings: settings,
             popupController: popupController,
@@ -225,7 +251,7 @@ struct FineTuneApp: App {
         // Pass engine to AppDelegate
         _appDelegate.wrappedValue.audioEngine = engine
 
-        if permission.status == .unknown {
+        if !isTestHost && permission.status == .unknown {
             permission.request()
         }
 
@@ -236,11 +262,13 @@ struct FineTuneApp: App {
         UNUserNotificationCenter.current().delegate = _appDelegate.wrappedValue
 
         // Request notification authorization (for device disconnect alerts)
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert]) { granted, error in
-            if let error {
-                logger.error("Notification authorization error: \(error.localizedDescription)")
+        if !isTestHost {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert]) { granted, error in
+                if let error {
+                    logger.error("Notification authorization error: \(error.localizedDescription)")
+                }
+                // If not granted, notifications will silently not appear.
             }
-            // If not granted, notifications will silently not appear - acceptable behavior
         }
 
         // Flush debounced settings + tear down the CGEventTap before dealloc.
@@ -248,10 +276,11 @@ struct FineTuneApp: App {
             forName: NSApplication.willTerminateNotification,
             object: nil,
             queue: .main
-        ) { [settings, monitor, accessibilityService, hud, coordinator] _ in
+        ) { [settings, monitor, scrollMonitor, accessibilityService, hud, coordinator] _ in
             MainActor.assumeIsolated {
                 coordinator.stop()
                 monitor.stop()
+                scrollMonitor.stop()
                 accessibilityService.stop()
                 hud.shutdown()
                 settings.flushSync()

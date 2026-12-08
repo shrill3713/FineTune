@@ -25,7 +25,7 @@ final class AutoEQFetcher {
 
     private static var cacheDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-            .appendingPathComponent("FineTune")
+            .appendingPathComponent("FineTune Scroll")
     }
 
     private static var catalogCacheURL: URL {
@@ -95,7 +95,7 @@ final class AutoEQFetcher {
         } catch {
             // Keep existing cached catalog if we have one
             if catalog.isEmpty {
-                catalogState = .error("Network error: \(error.localizedDescription)")
+                catalogState = .error(String(localized: "Network error: \(error.localizedDescription)"))
             }
             logger.error("Catalog fetch failed: \(error.localizedDescription)")
         }
@@ -327,10 +327,10 @@ final class AutoEQFetcher {
 
         var errorDescription: String? {
             switch self {
-            case .invalidURL: return "Invalid profile URL"
-            case .profileNotFound(let name): return "Profile not found: \(name)"
-            case .invalidData: return "Invalid profile data"
-            case .parseFailed(let name): return "Failed to parse profile: \(name)"
+            case .invalidURL: return String(localized: "Invalid profile URL")
+            case .profileNotFound(let name): return String(localized: "Profile not found: \(name)")
+            case .invalidData: return String(localized: "Invalid profile data")
+            case .parseFailed(let name): return String(localized: "Failed to parse profile: \(name)")
             }
         }
     }

@@ -1,0 +1,26 @@
+# FineTune Scroll
+
+FineTune Scroll controls audio output and per-app volume, with optional mouse-wheel gestures over macOS bars.
+
+## Language
+
+**Current output**:
+The audio device currently selected as the macOS default output. It can change while FineTune Scroll is running.
+_Avoid_: selected app, fixed output
+
+**Menu bar**:
+The macOS bar containing application menus and status icons.
+_Avoid_: navigation bar, nav bar
+
+**Dock**:
+The visible macOS application launcher, including its icons and background.
+
+**Bar gesture**:
+A discrete mouse-wheel scroll over an enabled, visible **Menu bar** or **Dock** that adjusts the **Current output** volume.
+
+**Volume indicator**:
+The temporary square display showing the resulting volume after a **Bar gesture**.
+_Avoid_: permanent panel, popover
+
+**Preview**:
+A signed, unnotarized build used to confirm functionality before public distribution.

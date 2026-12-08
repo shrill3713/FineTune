@@ -122,7 +122,7 @@ final class AutoEQProfileManager {
             let entry = AutoEQCatalogEntry(
                 id: profile.id,
                 name: profile.name,
-                measuredBy: "Imported",
+                measuredBy: String(localized: "Imported"),
                 relativePath: ""
             )
             entries.append(entry)

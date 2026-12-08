@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, finetune-scroll-preview]
   pull_request:
     branches: [main]
 
@@ -22,6 +22,9 @@ jobs:
         uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+
+      - name: Check translations
+        run: python3 scripts/check_localizations.py
 
       - name: Build
         run: |

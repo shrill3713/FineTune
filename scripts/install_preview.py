@@ -35,6 +35,22 @@ def trash(path):
     return destination
 
 
+
+def archive_app_backup(app):
+    """Archived backups remain recoverable without appearing as grantable apps."""
+    allowed = FORK_IDS | {'com.finetuneapp.FineTuneUITests.xctrunner'}
+    if app.suffix != '.app' or info(app).get('CFBundleIdentifier') not in allowed:
+        raise ValueError('Refusing to archive an unrelated application')
+    archive = app.with_suffix('.app.zip')
+    if archive.exists():
+        raise FileExistsError(archive)
+    unregister(app)
+    subprocess.run(['ditto', '-c', '-k', '--sequesterRsrc', '--keepParent', str(app), str(archive)], check=True)
+    subprocess.run(['unzip', '-tq', str(archive)], check=True, stdout=subprocess.DEVNULL)
+    shutil.rmtree(app)
+    return archive
+
+
 def remove_duplicate_apps():
     roots = [Path('/Applications'), Path.home() / 'Applications',
              ROOT / 'build/preview/staging',
@@ -53,13 +69,13 @@ def remove_duplicate_apps():
             if identifier not in FORK_IDS:
                 continue
             unregister(app)
-            trash(app)
+            archive_app_backup(trash(app))
             removed.append(str(app))
     # Remove the generated UI test runner, not an installed or official application.
     runner = Path('/tmp/finetune-scroll-baseline/Build/Products/Debug/FineTuneUITests-Runner.app')
     if runner.is_dir() and info(runner).get('CFBundleIdentifier') == 'com.finetuneapp.FineTuneUITests.xctrunner':
         unregister(runner)
-        trash(runner)
+        archive_app_backup(trash(runner))
         removed.append(str(runner))
     return removed
 
@@ -102,6 +118,8 @@ def main():
                 raise
     finally:
         subprocess.run(['hdiutil', 'detach', str(mount)], check=True, stdout=subprocess.DEVNULL)
+    if backup is not None and backup.exists():
+        archive_app_backup(backup)
     removed = remove_duplicate_apps()
     for old in output.glob('FineTune-Scroll-*-preview.*.dmg'):
         if old != dmg:

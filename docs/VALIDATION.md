@@ -60,3 +60,12 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 - Installer verifies the DMG checksum, exact fork identity, build metadata, and code signature before replacing the old installation. The previous installed copy is moved to Trash before the new copy takes its fixed path.
 - Removed six duplicate generated app/test-runner/old-DMG copies to Trash; official FineTune 1.9.0 was not modified. Future packaging uses disposable staging and removes the raw release app copy afterward.
 - Signed universal preview 4 installed and launched successfully. This cleanup does not claim that the unresolved OS Accessibility mismatch or live gestures passed.
+
+## Preview 4 live permission check
+
+- Removed the obsolete disabled Accessibility entry after the user completed macOS authentication.
+- The permission picker initially resolved the old build 3 app in Trash. Archived that exact old copy as a ZIP and removed the selectable app bundle; the picker then selected `/Applications/FineTune Scroll.app`.
+- After explicit user approval, added the installed app. macOS showed its Accessibility switch on and the live Preview 4 process logged an Accessibility trust refresh followed by `Media key tap installed`, establishing effective access.
+- Measured current output through CoreAudio: MacBook Pro Speakers, approximately 30% hardware volume before gesture testing.
+- Automated menu-bar scroll actions did not change the measured volume; their raw input classification was not established. The current HID inventory showed only the internal trackpad, which Preview 4 intentionally excludes. Physical mouse-wheel acceptance tests remain pending.
+- Installer follow-up: obsolete app backups are now verified ZIP archives in Trash instead of selectable app bundles. A temporary fixture check verified archive payload preservation and refusal to archive the official FineTune identity.

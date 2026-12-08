@@ -124,7 +124,10 @@ struct FineTuneApp: App {
         // Destroy any orphaned aggregate devices from previous crashes
         if !isTestHost { OrphanedTapCleanup.destroyOrphanedDevices() }
 
-        let settings = SettingsManager()
+        let testSettingsDirectory = isTestHost
+            ? FileManager.default.temporaryDirectory.appendingPathComponent("FineTuneScroll-tests-\(UUID().uuidString)")
+            : nil
+        let settings = SettingsManager(directory: testSettingsDirectory)
         let profileManager = AutoEQProfileManager()
         let permission = AudioRecordingPermission()
         let engine = AudioEngine(permission: permission, settingsManager: settings, autoEQProfileManager: profileManager,

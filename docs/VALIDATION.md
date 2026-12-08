@@ -39,3 +39,15 @@ Only discrete mouse-wheel events are accepted. Devices reporting continuous scro
 ## Publication hold
 
 No fork changes or binary assets have been pushed or uploaded. The checkout's push URL is disabled pending functionality approval. An unchanged public upstream fork was created during initial setup before the publication hold; GitHub rejects making a public fork private, and the current CLI token lacks repository-deletion permission. It contains only upstream history, not this implementation.
+
+## Follow-up: permission and HUD regression
+
+- Reproduced the live HUD row missing with gesture toggles on and an Accessibility warning.
+- Confirmed macOS's FineTune Scroll Accessibility switch was on; the app still reported untrusted after a restart. Refresh alone did not resolve the OS permission mismatch.
+- The permission service now checks on activation, after requesting access, and periodically. Regression tests cover activation without the distributed notification and grants while the menu-bar app remains inactive.
+- Verified in the installed build that both Classic and Tahoe buttons remain visible even while the app reports untrusted.
+- Development/test builds now have a separate bundle identity and URL scheme; test-host settings use a temporary directory.
+- Auditing found and fixed a fork URL-scheme dispatch regression, covered by a test that failed before the fix.
+- All functionality and publication gates remain in force. No source push or binary upload was performed.
+
+Build 3 follow-up verification: the full non-UI suite passed **766 tests**, including the two permission-refresh regressions and URL dispatch. All 322 keys still pass five-language coverage and placeholder checks. The signed universal build 3 was installed locally. The live OS-permission mismatch remained after restarting; the user was asked to renew only the installed app's Accessibility entry before gesture acceptance testing. No effective-permission or live-gesture success is claimed yet.

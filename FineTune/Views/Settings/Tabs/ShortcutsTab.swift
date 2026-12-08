@@ -14,9 +14,9 @@ struct ShortcutsTab: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                gesturesSection
                 volumeSection
                 mediaKeysSection
+                gesturesSection
                 hotkeysSection
             }
             .padding(.horizontal, 20)
@@ -108,14 +108,13 @@ struct ShortcutsTab: View {
                 .padding(.vertical, 12)
             }
 
-            if settings.appSettings.mediaKeyControlEnabled && accessibility.isTrustedCached {
-                SettingsRowDivider()
-                SettingsRow(
-                    String(localized: "HUD Style"),
-                    description: String(localized: "How the volume indicator appears")
-                ) {
-                    HUDStyleSegmentedControl(selection: $settings.appSettings.hudStyle)
-                }
+            SettingsRowDivider()
+            SettingsRow(
+                String(localized: "HUD Style"),
+                description: String(localized: "How the volume indicator appears")
+            ) {
+                HUDStyleSegmentedControl(selection: $settings.appSettings.hudStyle)
+                    .accessibilityIdentifier("hud-style-picker")
             }
         }
     }

@@ -1,0 +1,39 @@
+# FineTune Scroll changes from official FineTune 1.9.0
+
+Compared against upstream `main` (`2285279`) and tag `v1.9.0`; their app source and Xcode project are identical. This audit distinguishes removed functionality from separate preferences and added behavior.
+
+## HUD and gesture diagnosis
+
+The live settings window showed both gesture toggles on, an Accessibility warning, and no HUD Style row. macOS System Settings simultaneously showed FineTune Scroll's Accessibility switch on. The permission service relied on a distributed notification and could fail to refresh cached trust or reconcile event taps. A regression test reproduces a grant followed by app activation without that notification; it fails before the fix and passes after it. However, after fixing refresh and restarting, the live permission API still reported false despite the enabled system toggle. The notification fix alone did not resolve the live permission mismatch. System logs also showed unsigned Debug/test copies using the installed app's identifier; Debug now uses a distinct Development identifier and URL scheme, and test-host settings are isolated. Renewal of the installed app's OS permission entry and actual gesture acceptance remain pending.
+
+The HUD selector inherited an upstream condition requiring both media-key control and cached Accessibility trust. It was hidden, not deleted. Live inspection of the installed build confirmed that the fix keeps Classic and Tahoe choices visible regardless of permission or whether media-key interception is enabled, and restores the existing Volume/Media Keys sections ahead of the added gesture section. Permission checks now refresh on app activation, after requesting access, and every second, without prompting during polling.
+
+A throwaway NSHostingView unit-test attempt returned an empty accessibility tree and was discarded because it could not distinguish this UI regression. The actual installed app's accessibility tree is used to verify the visible selector instead.
+
+## Removed or replaced
+
+- Upstream Sparkle automatic checking, automatic downloading, update installation, and the update feed are disabled. Their automatic-update control and last-checked display were replaced with a manual link to this fork's GitHub Releases. This was explicitly planned to prevent an upstream binary replacing the fork.
+- The original `finetune://` URL scheme is replaced by `finetune-scroll://` for the fork. The audit caught a regression: the handler still rejected the renamed scheme. A failing dispatch regression test caught this and the handler now accepts the schemes registered by its actual app bundle. Existing links targeting the original scheme still target the official app. Development uses `finetune-scroll-development://`.
+- Running the official app and this fork simultaneously is refused to prevent competing audio processing. Both installations may remain on disk.
+
+## Retained
+
+- Both Classic and Tahoe HUDs, media-key handling, and configured global app-volume/mute shortcuts.
+- Per-app volume, mute, boosts, routing and multi-output controls.
+- EQ presets, custom presets, AutoEQ profile import/search, and loudness processing.
+- Output/input selectors, device details, software volume for HDMI, hardware/DDC backends, priority, Bluetooth connections, input lock, system sounds, alert volume, and disconnect notifications.
+- Appearance, icon style, popup size, launch-at-login and reset controls.
+
+Most edits in these controls only replace visible English strings with localized resources. The media-key volume arithmetic was shared with the new gesture caller; audio processing algorithms were not removed.
+
+## Separate saved state
+
+The fork uses its own bundle ID and Application Support directory. Official FineTune's saved app volumes, routing, EQ settings, custom profiles, shortcuts, HUD preference, and other settings were not copied into the new directory. They remain in the official app's directory. In particular, the official configuration selects Classic while the fork initially selected the upstream default, Tahoe. This is a fresh configuration, not deletion of the saved original data.
+
+## Added behavior
+
+- Independent opt-in menu-bar and Dock gestures, accepting discrete wheel events only.
+- Gesture volume changes follow the current macOS default output, using a fixed 5-point step and a square HUD on the pointer's display, including full-screen applications. Gesture HUDs deliberately use Classic; the media-key HUD still uses the saved style.
+- Five complete app localization catalogs and localized accessibility/permission text.
+- Separate aggregate-audio-device naming and cleanup, so fork startup does not destroy official FineTune's devices.
+- Signed, unnotarized local DMG preparation. Public publication remains on hold.

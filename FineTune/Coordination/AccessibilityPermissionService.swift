@@ -11,8 +11,8 @@ protocol AccessibilityTrustProviding: AnyObject {
     func refresh()
 }
 
-/// Tracks AX trust via `AXIsProcessTrusted()` plus the
-/// `com.apple.accessibility.api` distributed notification (250ms debounce).
+/// Tracks AX trust on activation and by polling, as well as distributed notifications.
+/// macOS does not reliably deliver its distributed AX notification after a grant.
 @Observable
 @MainActor
 final class AccessibilityPermissionService: AccessibilityTrustProviding {
@@ -22,23 +22,28 @@ final class AccessibilityPermissionService: AccessibilityTrustProviding {
     /// `.onChange` in a view is insufficient because the popup may not be mounted.
     var onTrustChanged: ((Bool) -> Void)?
 
+    private let trustProvider: () -> Bool
+
     private var trustObserver: NSObjectProtocol?
+    private var activationObserver: NSObjectProtocol?
+    private var trustTimer: Timer?
     private var debounceTask: Task<Void, Never>?
 
     private let logger = Logger(subsystem: "com.finetuneapp.FineTune", category: "AccessibilityPermissionService")
 
     var refreshDidFinish: (() -> Void)?
 
-    init() {
-        self.isTrustedCached = AXIsProcessTrusted()
+    init(trustProvider: @escaping () -> Bool = { AXIsProcessTrusted() }) {
+        self.trustProvider = trustProvider
+        self.isTrustedCached = trustProvider()
     }
 
     var isTrusted: Bool {
-        AXIsProcessTrusted()
+        trustProvider()
     }
 
     func refresh() {
-        let current = AXIsProcessTrusted()
+        let current = trustProvider()
         guard current != isTrustedCached else {
             refreshDidFinish?()
             return
@@ -49,9 +54,19 @@ final class AccessibilityPermissionService: AccessibilityTrustProviding {
         refreshDidFinish?()
     }
 
-    /// Idempotent. Subscribes to `com.apple.accessibility.api`.
+    /// Idempotent. No permission prompt: these checks only observe current trust.
     func start() {
         guard trustObserver == nil else { return }
+        refresh()
+        activationObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refresh() }
+        }
+        trustTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refresh() }
+        }
+        if let trustTimer { RunLoop.main.add(trustTimer, forMode: .common) }
         trustObserver = DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("com.apple.accessibility.api"),
             object: nil,
@@ -67,6 +82,10 @@ final class AccessibilityPermissionService: AccessibilityTrustProviding {
     func stop() {
         debounceTask?.cancel()
         debounceTask = nil
+        trustTimer?.invalidate()
+        trustTimer = nil
+        if let activationObserver { NotificationCenter.default.removeObserver(activationObserver) }
+        activationObserver = nil
         if let observer = trustObserver {
             DistributedNotificationCenter.default().removeObserver(observer)
             trustObserver = nil
@@ -104,6 +123,7 @@ final class AccessibilityPermissionService: AccessibilityTrustProviding {
     /// Registers in the AX list and opens System Settings as a cross-version fallback.
     func requestAccess() {
         let trusted = promptForTrust()
+        refresh()
         if !trusted {
             openSystemSettings()
         }

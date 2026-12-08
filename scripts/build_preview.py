@@ -60,6 +60,7 @@ def main():
     info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
     assert info['CFBundleIdentifier'] == 'io.github.shrill3713.FineTuneScroll'
     assert 'SUFeedURL' not in info
+    assert info['CFBundleURLTypes'][0]['CFBundleURLSchemes'] == ['finetune-scroll']
     locales = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'ru']
     for locale in locales[1:]:
         assert (app / f'Contents/Resources/{locale}.lproj/Localizable.strings').is_file(), locale
@@ -74,7 +75,7 @@ def main():
         'Only discrete mouse wheels are supported. Hidden bars must be revealed first.\n'
         'This local preview has not been approved for public distribution.\n')
     version = info['CFBundleShortVersionString']
-    dmg = output / f'FineTune-Scroll-{version}-preview.1-{args.arch}.dmg'
+    dmg = output / f'FineTune-Scroll-{version}-preview.{info["CFBundleVersion"]}-{args.arch}.dmg'
     if dmg.exists():
         dmg.unlink()
     run('hdiutil', 'create', '-volname', 'FineTune Scroll', '-srcfolder', staging,

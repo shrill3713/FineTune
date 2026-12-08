@@ -44,7 +44,7 @@ Packaging requires a Developer ID Application identity in the keychain. If more 
 
 The manually triggered GitHub workflow prepares a signed artifact using `APPLE_CERTIFICATE_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, and `KEYCHAIN_PASSWORD` repository secrets. It does not publish a release. After functionality is approved, publish only a clean, tagged source revision matching the artifact's manifest, together with its DMG and checksum.
 
-See [validation status](docs/VALIDATION.md), [terminology](GLOSSARY.md), and [the identity/update decision](docs/adr/0001-independent-fork.md).
+See [the upstream change audit](docs/UPSTREAM-CHANGE-AUDIT.md), [validation status](docs/VALIDATION.md), [terminology](GLOSSARY.md), and [the identity/update decision](docs/adr/0001-independent-fork.md).
 
 ## Attribution and license
 

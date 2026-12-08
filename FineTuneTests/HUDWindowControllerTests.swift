@@ -126,10 +126,11 @@ struct HUDWindowControllerPositionTests {
 @MainActor
 struct HUDWindowControllerTimerTests {
 
-    private func makeController(popupVisible: Bool = false) -> HUDWindowController {
+    private func makeController(popupVisible: Bool = false, style: HUDStyle = .tahoe, settings suppliedSettings: SettingsManager? = nil) -> HUDWindowController {
         let tempDir = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
-        let settings = SettingsManager(directory: tempDir)
+        let settings = suppliedSettings ?? SettingsManager(directory: tempDir)
+        settings.appSettings.hudStyle = style
         let status = MediaKeyStatus()
         let popup = PopupVisibilityService()
         popup.isVisible = popupVisible
@@ -140,9 +141,22 @@ struct HUDWindowControllerTimerTests {
         return hud
     }
 
+    @Test("gesture uses the selected Tahoe control instead of forcing the Classic square")
+    func gestureHonorsTahoeSelection() {
+        let hud = makeController(style: .tahoe)
+        hud.fullscreenProvider = { true }
+        hud.gestureFrameProvider = { NSRect(x: -1920, y: 0, width: 1920, height: 1080) }
+        hud.gestureVisibleFrameProvider = { NSRect(x: -1920, y: 40, width: 1920, height: 1015) }
+        hud.showGestureVolume(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
+        #expect(hud.showDidUpdatePanel)
+        #expect(hud.presentationFrame == NSRect(x: -308, y: 975, width: 300, height: 72))
+        #expect(hud.presentationAcceptsMouseEvents)
+        hud.shutdown()
+    }
+
     @Test("gesture square bypasses fullscreen and centers on the pointer display")
     func gestureOverFullscreen() {
-        let hud = makeController()
+        let hud = makeController(style: .classic)
         hud.fullscreenProvider = { true }
         hud.gestureFrameProvider = { NSRect(x: -1920, y: 0, width: 1920, height: 1080) }
         hud.show(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
@@ -150,6 +164,37 @@ struct HUDWindowControllerTimerTests {
         hud.showGestureVolume(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
         #expect(hud.showDidUpdatePanel)
         #expect(hud.presentationFrame == NSRect(x: -1060, y: 440, width: 200, height: 200))
+        #expect(!hud.presentationAcceptsMouseEvents)
+        hud.shutdown()
+    }
+
+    @Test("gesture picks up style changes at the next wheel event")
+    func gestureStyleChangesImmediately() {
+        let settings = SettingsManager(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        let hud = makeController(settings: settings)
+        hud.gestureFrameProvider = { NSRect(x: 0, y: 0, width: 1440, height: 900) }
+        hud.gestureVisibleFrameProvider = { NSRect(x: 0, y: 40, width: 1440, height: 830) }
+        hud.showGestureVolume(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
+        #expect(hud.presentationFrame?.size == NSSize(width: 300, height: 72))
+        settings.appSettings.hudStyle = .classic
+        hud.showGestureVolume(sliderFraction: 0.55, mute: false, deviceName: "HDMI")
+        #expect(hud.presentationFrame == NSRect(x: 620, y: 350, width: 200, height: 200))
+        #expect(!hud.presentationAcceptsMouseEvents)
+        settings.appSettings.hudStyle = .tahoe
+        hud.showGestureVolume(sliderFraction: 0.6, mute: false, deviceName: "HDMI")
+        #expect(hud.presentationFrame == NSRect(x: 1132, y: 790, width: 300, height: 72))
+        #expect(hud.presentationAcceptsMouseEvents)
+        hud.shutdown()
+    }
+
+    @Test("gesture HUD stays suppressed while the volume popover is open", arguments: HUDStyle.allCases)
+    func gestureRespectsPopupVisibility(style: HUDStyle) {
+        let hud = makeController(popupVisible: true, style: style)
+        hud.fullscreenProvider = { true }
+        hud.gestureFrameProvider = { NSRect(x: 0, y: 0, width: 1440, height: 900) }
+        hud.showGestureVolume(sliderFraction: 0.5, mute: false, deviceName: "HDMI")
+        #expect(!hud.showDidUpdatePanel)
+        #expect(hud.presentationFrame == nil)
         hud.shutdown()
     }
 

@@ -19,7 +19,7 @@ The visible macOS application launcher, including its icons and background.
 A discrete mouse-wheel scroll over an enabled, visible **Menu bar** or **Dock** that adjusts the **Current output** volume.
 
 **Volume indicator**:
-The temporary square display showing the resulting volume after a **Bar gesture**.
+The temporary display showing the resulting volume after a **Bar gesture**, using the selected Classic square or interactive Tahoe control.
 _Avoid_: permanent panel, popover
 
 **Preview**:

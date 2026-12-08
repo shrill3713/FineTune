@@ -33,7 +33,7 @@ The fork uses its own bundle ID and Application Support directory. Official Fine
 ## Added behavior
 
 - Independent opt-in menu-bar and Dock gestures, accepting discrete wheel events only.
-- Gesture volume changes follow the current macOS default output, using a fixed 5-point step and a square HUD on the pointer's display, including full-screen applications. Gesture HUDs deliberately use Classic; the media-key HUD still uses the saved style.
+- Gesture volume changes follow the current macOS default output, using a fixed 5-point step and the selected HUD style on the pointer's display, including full-screen applications. As of Preview 7, Classic remains centered and Tahoe provides its interactive control near the menu bar; the original gesture-only Classic override was removed.
 - Five complete app localization catalogs and localized accessibility/permission text.
 - Separate aggregate-audio-device naming and cleanup, so fork startup does not destroy official FineTune's devices.
 - Signed, unnotarized local DMG preparation. Public publication remains on hold.

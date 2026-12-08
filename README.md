@@ -6,7 +6,7 @@ A FineTune fork that adds mouse-wheel volume control over the macOS menu bar and
 
 ## What it does
 
-Enable **Menu bar scrolling**, **Dock scrolling**, or both in **Settings → Shortcuts**. Both are off by default. Scroll upward with a discrete mouse wheel to raise the current output's volume by 5 percentage points; scroll downward to lower it. The gesture follows the selected macOS output, including FineTune's HDMI software-volume backend, and shows a temporary square volume indicator on the pointer's display.
+Enable **Menu bar scrolling**, **Dock scrolling**, or both in **Settings → Shortcuts**. Both are off by default. Scroll upward with a discrete mouse wheel to raise the current output's volume by 5 percentage points; scroll downward to lower it. The gesture follows the selected macOS output, including FineTune's HDMI software-volume backend, and shows the selected HUD style on the pointer's display: Classic is a centered square, and Tahoe is an interactive volume control near the menu bar.
 
 The gestures use visible bars, including icons. Reveal an auto-hidden bar first. Trackpads, continuous/smooth scrolling, momentum, horizontal scrolling, open menus, and Dock panels retain normal behavior. Uncertain bar detection leaves scrolling untouched; hovering briefly allows detection before the first scroll.
 

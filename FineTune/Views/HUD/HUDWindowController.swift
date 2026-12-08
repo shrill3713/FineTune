@@ -31,7 +31,12 @@ final class HUDWindowController: MediaKeyHUDPresenting {
         let pointer = NSEvent.mouseLocation
         return NSScreen.screens.first { $0.frame.contains(pointer) }?.frame
     }
+    var gestureVisibleFrameProvider: () -> NSRect? = {
+        let pointer = NSEvent.mouseLocation
+        return NSScreen.screens.first { $0.frame.contains(pointer) }?.visibleFrame
+    }
     var presentationFrame: NSRect? { panel?.frame }
+    var presentationAcceptsMouseEvents: Bool { panel?.ignoresMouseEvents == false }
     private(set) var showCallCount: Int = 0
     private(set) var showDidUpdatePanel: Bool = false
 
@@ -80,14 +85,16 @@ final class HUDWindowController: MediaKeyHUDPresenting {
         presentOutput(sliderFraction: sliderFraction, mute: mute, deviceName: deviceName)
     }
 
-    /// Explicit gestures show a square HUD even over full-screen applications.
+    /// Gestures honor the selected HUD style on the pointer display, including
+    /// over full-screen applications. Tahoe retains its slider and hover control.
     func showGestureVolume(sliderFraction: Double, mute: Bool, deviceName: String) {
         presentOutput(sliderFraction: sliderFraction, mute: mute, deviceName: deviceName,
-                      gestureFrame: gestureFrameProvider() ?? frameProvider())
+                      gestureFrame: gestureFrameProvider() ?? frameProvider(),
+                      gestureVisibleFrame: gestureVisibleFrameProvider())
     }
 
     private func presentOutput(sliderFraction: Double, mute: Bool, deviceName: String,
-                               gestureFrame: NSRect? = nil) {
+                               gestureFrame: NSRect? = nil, gestureVisibleFrame: NSRect? = nil) {
         showCallCount += 1
         showDidUpdatePanel = false
 
@@ -100,7 +107,7 @@ final class HUDWindowController: MediaKeyHUDPresenting {
             return
         }
 
-        let style: HUDStyle = gestureFrame != nil ? .classic : settingsManager.appSettings.hudStyle
+        let style = settingsManager.appSettings.hudStyle
         let appearance = settingsManager.appSettings.appearance
         styleAtLastShow = style
         let panel = ensurePanel()
@@ -153,7 +160,13 @@ final class HUDWindowController: MediaKeyHUDPresenting {
 
         panel.setContentSize(size)
         if let frame = gestureFrame {
-            panel.setFrameOrigin(NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2))
+            if style == .classic {
+                panel.setFrameOrigin(NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2))
+            } else {
+                panel.setFrameOrigin(Self.computePosition(
+                    style: style, size: size, visibleFrame: gestureVisibleFrame ?? frame,
+                    suppressionDegraded: false))
+            }
         } else {
             panel.setFrameOrigin(position(for: style, size: size))
         }

@@ -37,14 +37,42 @@ final class MenuBarPopupController: MenuBarPopupControlling {
     /// argument we pass to `FluidMenuBarExtra(...)` in `FineTuneApp`.
     private let accessibilityTitle: String
     private let popupWindow: () -> NSWindow?
+    private let dockVisibleFrameProvider: () -> NSRect?
+    private weak var observedWindow: NSWindow?
+    private var dockVisibleFrame: NSRect?
+    private var windowObservers: [NSObjectProtocol] = []
+    private var statusButtonMonitor: Any?
+    private var placementUpdateScheduled = false
+    private var applyingPlacement = false
 
-    init(accessibilityTitle: String = "FineTune", popupWindow: (() -> NSWindow?)? = nil) {
+    init(accessibilityTitle: String = "FineTune", popupWindow: (() -> NSWindow?)? = nil,
+         dockVisibleFrameProvider: @escaping () -> NSRect? = {
+             (NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }
+                 ?? NSScreen.main)?.visibleFrame
+         }) {
         self.accessibilityTitle = accessibilityTitle
+        self.dockVisibleFrameProvider = dockVisibleFrameProvider
         self.popupWindow = popupWindow ?? {
             NSApp.windows.first {
                 $0.title == accessibilityTitle && $0.className.contains("FluidMenuBarExtraWindow")
             }
         }
+        // Physical status-button clicks must restore the library's icon anchor,
+        // including clicks after a Dock presentation. Never consume the event.
+        statusButtonMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+            MainActor.assumeIsolated {
+                if let self, let eventWindow = event.window,
+                   eventWindow === self.findStatusItem()?.button?.window {
+                    self.useMenuBarPlacement()
+                }
+            }
+            return event
+        }
+    }
+
+    isolated deinit {
+        if let statusButtonMonitor { NSEvent.removeMonitor(statusButtonMonitor) }
+        for observer in windowObservers { NotificationCenter.default.removeObserver(observer) }
     }
 
     /// Present the very same panel owned by FluidMenuBarExtra. This path does not
@@ -55,20 +83,59 @@ final class MenuBarPopupController: MenuBarPopupControlling {
             return
         }
         NSApp.activate(ignoringOtherApps: true)
-        if !window.isVisible {
-            let screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }
-                ?? NSScreen.main
-            if let screen {
-                let visible = screen.visibleFrame
-                window.setFrameOrigin(NSPoint(
-                    x: visible.midX - window.frame.width / 2,
-                    y: visible.midY - window.frame.height / 2))
-            }
-        }
+        observePlacement(of: window)
+        dockVisibleFrame = dockVisibleFrameProvider()
+        applyDockPlacement()
         window.makeKeyAndOrderFront(nil)
     }
 
+    /// AppKit screen coordinates have their origin at the bottom-left. Keep the
+    /// top and right edges fixed as the content grows, including offset displays.
+    static func dockFrame(for size: NSSize, in visibleFrame: NSRect) -> NSRect {
+        let usable = visibleFrame.insetBy(dx: 8, dy: 8)
+        let fitted = NSSize(width: min(size.width, usable.width), height: min(size.height, usable.height))
+        return NSRect(x: usable.maxX - fitted.width, y: usable.maxY - fitted.height,
+                      width: fitted.width, height: fitted.height)
+    }
+
+    func useMenuBarPlacement() {
+        dockVisibleFrame = nil
+    }
+
+    private func observePlacement(of window: NSWindow) {
+        guard observedWindow !== window else { return }
+        for observer in windowObservers { NotificationCenter.default.removeObserver(observer) }
+        observedWindow = window
+        windowObservers = [NSWindow.didResizeNotification, NSWindow.didMoveNotification].map { name in
+            NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.scheduleDockPlacement() }
+            }
+        }
+    }
+
+    private func scheduleDockPlacement() {
+        guard dockVisibleFrame != nil, !applyingPlacement, !placementUpdateScheduled else { return }
+        placementUpdateScheduled = true
+        // FluidMenuBarExtra also positions the panel during content-size changes.
+        // Apply our Dock anchor after its update, without replacing its delegate.
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.placementUpdateScheduled = false
+            self.applyDockPlacement()
+        }
+    }
+
+    private func applyDockPlacement() {
+        guard let window = observedWindow, let visible = dockVisibleFrame else { return }
+        let frame = Self.dockFrame(for: window.frame.size, in: visible)
+        guard frame != window.frame else { return }
+        applyingPlacement = true
+        window.setFrame(frame, display: true, animate: false)
+        applyingPlacement = false
+    }
+
     func toggle() {
+        useMenuBarPlacement()
         guard let statusItem = findStatusItem() else {
             Self.logger.debug("toggle: no status item found yet (cold-launch race?); ignoring")
             return

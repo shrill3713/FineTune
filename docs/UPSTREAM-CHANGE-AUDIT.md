@@ -43,3 +43,7 @@ The fork uses its own bundle ID and Application Support directory. Official Fine
 The app now keeps a normal Dock icon. Launching or clicking that icon presents the existing FluidMenuBarExtra panel, independently of status-button visibility; the menu-bar icon, gear button, and Settings scene remain. Closing Settings or dismissing the panel does not terminate audio control.
 
 Crash reports identified an actor-isolated computed volume binding read by SwiftUI's asynchronous renderer. A regression test reproduced the actor trap before the fix. Volume projections now capture the source binding in nonisolated conversions; other computed binding getters capture state bindings or current display values without capturing the actor-isolated View. UI action setters keep their existing behavior. Concurrency checks remain enabled.
+
+## Preview 6: Dock placement near the menu bar
+
+Dock launches and reopens now position the same volume panel at the top-right of the pointer display's usable frame, inset by 8 points. A window-specific move/resize observer preserves that anchor during content-size updates. Physical status-button clicks and the existing popup hotkey release the Dock anchor so FluidMenuBarExtra retains its normal icon-relative placement. Every Dock invocation selects the current pointer display again, including when the panel is already visible. Panel size is bounded to the usable frame on smaller displays.

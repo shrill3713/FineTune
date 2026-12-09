@@ -140,3 +140,9 @@ The user additionally tested Zoom and multiple windows and confirmed that both H
 ## Preview 10: direct Dock Settings access
 
 Added a localized Settings… item to the native Dock menu. Tests invoke its real NSMenu action and verify that it opens Settings without opening the volume popup, that left-click reopen remains routed to the popup, and that a cold request completes exactly once when SwiftUI supplies the Settings action. Targeted Dock-menu, popup, and bar-hit tests passed; all 322 translation keys pass coverage/placeholder checks. No gesture or HUD implementation changed. Local packaging and installation follow below.
+
+### Preview 10 installation
+
+- **16 targeted tests passed**, including native Dock-menu action dispatch, launch-time Settings requests, popup reopening, and bar-hit isolation/containment. Translation checks pass for all 322 keys.
+- Signed universal Preview 10 installed at the canonical Applications path, replacing Preview 9 and removing three generated app/old-installer copies. Initial packaging encountered a missing signing timestamp; a clean retry succeeded. App/DMG signatures and checksum verified. Binary source is clean commit `f2b1bbe84dcf727b30141da4a6e5a8a21f18cc72`. No publication performed.
+- Live UI inspection verified startup and the existing Settings scene through ⌘,, with the build 10 title. Closed Settings and dismissed the popup; one installed instance remained running with no new crash report during inspection. The shared scene action is the one registered for the Dock menu; direct physical right-click dispatch remains a user UI check because the available native tool cannot address the windowless Dock surface.

@@ -1,5 +1,7 @@
 # Preview 13 GitHub publication review
 
+Superseded by [Preview 14 publication review](GITHUB-PREVIEW14-REVIEW.md). This is a historical candidate, not the current publication proposal.
+
 **Status: prepared locally; publication approval still required.** No pushes, tags, uploaded assets, hosted workflow runs, releases, or upstream submissions were performed.
 
 ## Exact proposed publication

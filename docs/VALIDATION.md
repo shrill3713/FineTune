@@ -4,9 +4,9 @@ Public publication is on hold pending the user's functionality confirmation. No 
 
 ## Current acceptance snapshot — 2026-12-09
 
-Signed, intentionally unnotarized **Preview 13** is installed locally. Keyboard volume steps now default to **Extra-Fine (1.56%)**, preserving explicitly saved choices; Menu bar/Dock gestures remain at 5 points. The README leads with these complementary controls. The full available non-UI suite passes **792 tests**, and **335 catalog keys** plus three permission prompts pass five-language coverage/placeholder audits. Native popup arrow testing measured exactly 1/64 and restored the original volume. See [Preview 13 validation](LOCAL-VALIDATION-PREVIEW13.md).
+Signed, intentionally unnotarized **Preview 14** is installed locally. The duplicate Settings command is fixed: native inspection confirms one entry, including after a controlled cold relaunch. The menu, Command-comma and popup gear open the real Settings window; Dock-action regressions pass. The README credits FineTune v1.9.0 near the top and explains offline functionality and manual downloads. Full available non-UI suite: **792 passed**. All **335 catalog keys** plus three permission prompts pass five-language coverage and placeholder audits. See [Preview 14 validation](LOCAL-VALIDATION-PREVIEW14.md).
 
-Preview 12's installed language-selector/restart review remains applicable: language code and resources are unchanged. The user has confirmed the prior build's features and appearance; broader hardware scenarios below remain distinct. [Preview 13 GitHub review materials](GITHUB-PREVIEW13-REVIEW.md) and release assets are ready locally; publication still requires final approval. Nothing was pushed or published, and no upstream contributions were prepared.
+Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD behavior are retained. Saved settings match the pre-install snapshot. [Preview 14 GitHub review](GITHUB-PREVIEW14-REVIEW.md) and release assets are prepared locally; publication still requires final approval. Broader hardware scenarios below remain distinct. Nothing was pushed or published, and no upstream contributions were prepared.
 
 ## Initial automated and local checks (historical)
 
@@ -164,3 +164,7 @@ Added the macOS-backed language module, native-name picker, deferred restart/pen
 ## Preview 13: keyboard fine tuning and README
 
 Changed fresh/missing/reset step defaults to Extra-Fine, preserving explicit saved choices. Expanded compatibility/action tests; full suite **792 passed**. The README highlights quick 5-point bar scrolling and fine 1.56% keyboard adjustments, with the original README separately linked. Signed universal Preview 13 is installed and native popup arrow increments verified. See [validation](LOCAL-VALIDATION-PREVIEW13.md) and [current release review](GITHUB-PREVIEW13-REVIEW.md). Nothing published.
+
+## Preview 14: single Settings command and upstream credit
+
+Suppressed commands from the popup library’s placeholder Settings scene while retaining the app’s real settings scene. Native inspection verifies one Settings entry before and after relaunch, with menu, shortcut and gear access intact. Added the requested upstream credit and Internet/updates explanation. Full suite **792 passed**; signatures, checksum and saved preferences verified. See [validation](LOCAL-VALIDATION-PREVIEW14.md) and [current publication review](GITHUB-PREVIEW14-REVIEW.md). Nothing published.

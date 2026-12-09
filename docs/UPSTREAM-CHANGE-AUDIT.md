@@ -47,3 +47,9 @@ Crash reports identified an actor-isolated computed volume binding read by Swift
 ## Preview 6: Dock placement near the menu bar
 
 Dock launches and reopens now position the same volume panel at the top-right of the pointer display's usable frame, inset by 8 points. A window-specific move/resize observer preserves that anchor during content-size updates. Physical status-button clicks and the existing popup hotkey release the Dock anchor so FluidMenuBarExtra retains its normal icon-relative placement. Every Dock invocation selects the current pointer display again, including when the panel is already visible. Panel size is bounded to the usable frame on smaller displays.
+
+## Preview 8: local Accessibility hit-test isolation
+
+The newer crash report `FineTune-2026-12-09-114848.ips` preserves the original stack: `FineTuneScroll.bar-hit-test` → `AXUIElementCopyElementAtPosition` → this app's `NSHostingView.accessibilityHitTest` → the Tahoe slider binding → main-actor assertion. The gesture poller was using the system-wide AX object on a worker, allowing a query over FineTune's own HUD or popup to synchronously enter SwiftUI off the main thread. This also explains the earlier startup failure while the pointer was over the initial popup.
+
+The detector now resolves the topmost owner using WindowServer metadata, scopes each AX query to its application, and routes this process's queries to the main actor. Foreign queries remain on the worker, outside the event-tap callback. If a system broker returns a local element, attribute traversal is retried on the main actor. Unknown targets fail open. Geometry chooses only the query recipient; AX roles still decide whether the pointer is over a visible bar or an open menu/panel. No actor checks were disabled and no HUD controls were removed.

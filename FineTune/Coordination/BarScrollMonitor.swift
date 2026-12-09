@@ -19,9 +19,11 @@ private struct BarHit: Sendable {
     let point: CGPoint
     let bar: ScrollBar?
     let time: TimeInterval
+    var requiresLocalRetry = false
 }
 
-/// AX queries run on a worker, never inside the synchronous event-tap callback.
+/// Foreign AX queries run on a worker; self-queries use the main actor.
+/// No AX query runs inside the synchronous event-tap callback.
 /// A stale/uncertain hit fails open. No guessed screen-edge rectangles are used.
 @Observable @MainActor
 final class BarScrollMonitor {
@@ -123,12 +125,24 @@ final class BarScrollMonitor {
         guard accessibility.isTrusted else { accessibility.refresh(); reconcile(); return }
         guard !queryInFlight, let point = CGEvent(source: nil)?.location else { return }
         queryInFlight = true
+        let frontmostProcessID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        let ownProcessID = ProcessInfo.processInfo.processIdentifier
         worker.async { [weak self] in
-            let hit = Self.hitTest(point)
-            Task { @MainActor [weak self] in
-                self?.lastHit = hit
-                self?.queryInFlight = false
+            guard let processID = BarHitTesting.targetProcess(at: point, frontmostProcessID: frontmostProcessID) else {
+                Task { @MainActor [weak self] in
+                    self?.lastHit = nil
+                    self?.queryInFlight = false
+                }
+                return
             }
+            BarHitTesting.query(processID: processID, ownProcessID: ownProcessID,
+                                work: { Self.hitTest(point, processID: processID) },
+                                completion: { [weak self] hit in
+                // A broker (for example Control Center) can return an AX
+                // element owned by this process. Retry that walk locally.
+                self?.lastHit = hit.requiresLocalRetry ? Self.hitTest(point, processID: ownProcessID) : hit
+                self?.queryInFlight = false
+            })
         }
     }
 
@@ -162,16 +176,24 @@ final class BarScrollMonitor {
         isOffline = isEnabled && accessibility.isTrusted
     }
 
-    nonisolated private static func hitTest(_ point: CGPoint) -> BarHit {
+    nonisolated private static func hitTest(_ point: CGPoint, processID: pid_t) -> BarHit {
         let start = ProcessInfo.processInfo.systemUptime
         func result(_ bar: ScrollBar?) -> BarHit { BarHit(point: point, bar: bar, time: start) }
-        let system = AXUIElementCreateSystemWide()
-        AXUIElementSetMessagingTimeout(system, 0.04)
+        // Defense in depth: never enter our own AppKit/SwiftUI AX callbacks
+        // from the worker, even if a future caller bypasses the routing helper.
+        guard processID != ProcessInfo.processInfo.processIdentifier || Thread.isMainThread else { return result(nil) }
+        let application = AXUIElementCreateApplication(processID)
+        AXUIElementSetMessagingTimeout(application, 0.04)
         var element: AXUIElement?
-        guard AXUIElementCopyElementAtPosition(system, Float(point.x), Float(point.y), &element) == .success,
+        guard AXUIElementCopyElementAtPosition(application, Float(point.x), Float(point.y), &element) == .success,
               var current = element else { return result(nil) }
         var candidate: ScrollBar?
         for _ in 0..<14 {
+            var owner: pid_t = 0
+            guard AXUIElementGetPid(current, &owner) == .success else { return result(nil) }
+            if owner == ProcessInfo.processInfo.processIdentifier && !Thread.isMainThread {
+                return BarHit(point: point, bar: nil, time: start, requiresLocalRetry: true)
+            }
             AXUIElementSetMessagingTimeout(current, 0.04)
             var roleValue: CFTypeRef?
             guard AXUIElementCopyAttributeValue(current, "AXRole" as CFString, &roleValue) == .success,

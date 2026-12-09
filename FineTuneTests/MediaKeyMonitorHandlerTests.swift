@@ -35,6 +35,8 @@ struct MediaKeyMonitorHandlerTests {
         let settings = SettingsManager(directory: tempDir)
         var appSettings = settings.appSettings
         appSettings.mediaKeyControlEnabled = true
+        // These arithmetic fixtures intentionally exercise the selectable Normal step.
+        appSettings.volumeHotkeyStep = .normal
         settings.updateAppSettings(appSettings)
 
         let deviceMonitor = MockAudioDeviceMonitor()
@@ -70,7 +72,7 @@ struct MediaKeyMonitorHandlerTests {
     @Test("gesture actions use a fixed slider step, unmute, clamp, and present resulting volume")
     func gestureOutputAction() {
         let (monitor, _, _, settings) = makeMonitor()
-        settings.appSettings.volumeHotkeyStep = .coarse
+        settings.appSettings.volumeHotkeyStep = .extraFine
         var written: Float = -1
         var mute: Bool?
         var displayed: Double?
@@ -93,6 +95,23 @@ struct MediaKeyMonitorHandlerTests {
     }
 
     // MARK: - Volume step arithmetic
+
+    @Test("Fresh keyboard default uses 1/64 while explicit gesture steps remain 5 points")
+    func extraFineDefaultKeyboardAction() {
+        let (monitor, _, _, settings) = makeMonitor()
+        settings.appSettings = AppSettings()
+        var written: Float = -1
+        monitor.handleCore(event: .volumeUp(isRepeat: false), deviceID: 1,
+                           tier: .hardware, deviceName: "Speakers", currentVolume: 0.5,
+                           currentMute: false, setVolume: { _, value in written = value },
+                           setMute: { _, _ in })
+        #expect(written == 0.515625)
+        monitor.applyOutputAction(action: .increase(repeating: false), deviceID: 1,
+                                  tier: .hardware, deviceName: "Speakers", currentVolume: 0.5,
+                                  currentMute: false, sliderStep: 0.05,
+                                  setVolume: { _, value in written = value }, setMute: { _, _ in })
+        #expect(abs(written - 0.55) < 0.00001)
+    }
 
     @Test("volumeUp on software tier steps in slider domain (x² taper)")
     func volumeUpStep() {

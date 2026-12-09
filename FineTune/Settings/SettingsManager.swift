@@ -43,7 +43,7 @@ nonisolated struct AppSettings: Codable, Equatable {
     // Media Keys & HUD
     var hudStyle: HUDStyle = .tahoe                // Visual style of the volume HUD
     var mediaKeyControlEnabled: Bool = true        // Intercept F10/F11/F12 to drive the default output device
-    var volumeHotkeyStep: VolumeHotkeyStep = .normal  // Slider-domain step per keypress; user-configurable
+    var volumeHotkeyStep: VolumeHotkeyStep = .extraFine  // 1/64 slider-domain step; user-configurable
 
     // Scroll gestures (independent of media-key control)
     var menuBarScrollEnabled: Bool = false
@@ -78,7 +78,7 @@ nonisolated struct AppSettings: Codable, Equatable {
         loudnessEqualizationEnabled = try c.decodeIfPresent(Bool.self, forKey: .loudnessEqualizationEnabled) ?? false
         hudStyle = try c.decodeIfPresent(HUDStyle.self, forKey: .hudStyle) ?? .tahoe
         mediaKeyControlEnabled = try c.decodeIfPresent(Bool.self, forKey: .mediaKeyControlEnabled) ?? true
-        volumeHotkeyStep = try c.decodeIfPresent(VolumeHotkeyStep.self, forKey: .volumeHotkeyStep) ?? .normal
+        volumeHotkeyStep = try c.decodeIfPresent(VolumeHotkeyStep.self, forKey: .volumeHotkeyStep) ?? .extraFine
         menuBarScrollEnabled = try c.decodeIfPresent(Bool.self, forKey: .menuBarScrollEnabled) ?? false
         dockScrollEnabled = try c.decodeIfPresent(Bool.self, forKey: .dockScrollEnabled) ?? false
         customShortcuts = try c.decodeIfPresent([String: ShortcutCodable].self, forKey: .customShortcuts) ?? [:]

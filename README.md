@@ -1,16 +1,45 @@
 # FineTune Scroll
 
-A FineTune fork that adds mouse-wheel volume control over the macOS menu bar and Dock, with full app localization in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Russian.
+**The fastest way to adjust your Mac’s volume—scroll over the Menu bar or Dock.**
 
-**Local preview under validation. No fork release is approved for public download yet.**
+A simple utility that lets you adjust volume with your mouse wheel, without opening a volume slider. Based on FineTune, with Menu bar and Dock gestures, keyboard fine tuning, and five app translations alongside English.
 
-## What it does
+**Preview 13 is prepared locally. Public downloads are awaiting final approval.**
 
-Enable **Menu bar scrolling**, **Dock scrolling**, or both in **Settings → Shortcuts**. Both are off by default. Scroll upward with a discrete mouse wheel to raise the current output's volume by 5 percentage points; scroll downward to lower it. The gesture follows the selected macOS output, including FineTune's HDMI software-volume backend, and shows the selected HUD style on the pointer's display: Classic is a centered square, and Tahoe is an interactive volume control near the menu bar.
+## Functionality
 
-The gestures use visible bars, including icons. Reveal an auto-hidden bar first. Trackpads, continuous/smooth scrolling, momentum, horizontal scrolling, open menus, and Dock panels retain normal behavior. Uncertain bar detection leaves scrolling untouched; hovering briefly allows detection before the first scroll.
+With your cursor over the visible **Menu bar** or **Dock**, including its icons:
 
-**Settings → General → Language** offers System Default, English, 简体中文, 繁體中文, 日本語, 한국어, and Русский. Changes are saved immediately and take effect after restarting; choose **Restart Now** or **Later**. Restarting briefly interrupts audio processing. A pending notice remains until relaunch. System Default clears the app-specific override and follows macOS’s preferred languages, with English fallback. The selector shares the preference used by **System Settings → General → Language & Region → Applications**. Resetting audio settings preserves language. Preview translations are machine-assisted and welcome fluent-speaker corrections.
+- **Scroll up:** Raise the current output’s volume by 5 percentage points.
+- **Scroll down:** Lower the current output’s volume by 5 percentage points.
+- **Choose your area:** Enable Menu bar scrolling, Dock scrolling, or both.
+- **See the result:** Choose the centered Classic HUD or the interactive Tahoe control near the menu bar.
+
+Enable the gestures in **Settings → Shortcuts** and grant Accessibility access when prompted. Both scrolling controls are off by default. The gestures follow the current macOS output through FineTune’s hardware, DDC, or software-volume handling.
+
+Reveal auto-hidden bars first. Use a discrete mouse wheel; trackpads, continuous/smooth scrolling, momentum, and horizontal scrolling are excluded. Open menus and Dock panels keep their normal scrolling behavior. If bar detection is uncertain, scrolling passes through; hover briefly before the first scroll. Volume feedback follows the macOS **Play feedback when volume is changed** setting.
+
+### Keyboard fine tuning
+
+**Quick adjustments with the wheel; fine adjustments with the keyboard.**
+
+Media keys, configured volume shortcuts, and the popup’s arrow-key controls use **Extra-Fine (1.56%) steps by default**. The exact step is 1/64 of the volume slider, or 1.5625 percentage points. Menu bar and Dock scrolling remain at 5 percentage points per detent.
+
+Choose **Extra-Fine (1.56%)**, **Fine (3.13%)**, **Normal (6.25%)**, or **Coarse (12.5%)** under **Settings → Shortcuts → Volume Step**. Enable **Media Keys Control** to use the volume keys through FineTune, and record any custom volume shortcuts you want to use. Media keys adjust the current output; configured App Volume shortcuts adjust the targeted app. In the popup, use ↑/↓ to select a row and ←/→ to adjust its volume; Shift doubles the arrow-key step.
+
+The Extra-Fine default applies to new installations, older settings with no saved step, and settings resets. Existing saved step choices are preserved. This setting does not change mouse-wheel increments over the bars.
+
+### Dock access
+
+- **Click the Dock icon:** Open individual app and device volume controls near the top-right Menu bar area.
+- **Right-click the Dock icon → Settings…:** Open preferences directly, even when the Menu bar is crowded.
+- **Open Settings from the volume panel:** Click the gear or press **⌘,**.
+
+### Languages
+
+**Settings → General → Language** offers System Default, English, 简体中文, 繁體中文, 日本語, 한국어, and Русский. Changes take effect after restarting; choose **Restart Now** or **Later**. Restarting briefly interrupts audio processing, and a pending notice remains until relaunch.
+
+System Default follows macOS’s preferred languages, with English fallback. The selector shares macOS’s app-specific language preference. Resetting audio settings preserves language. Translations are machine-assisted; fluent-speaker corrections are welcome.
 
 ## Requirements
 
@@ -48,6 +77,6 @@ The manually triggered GitHub workflow prepares a signed artifact using `APPLE_C
 
 See [the upstream change audit](docs/UPSTREAM-CHANGE-AUDIT.md), [validation status](docs/VALIDATION.md), [terminology](GLOSSARY.md), and [the identity/update decision](docs/adr/0001-independent-fork.md).
 
-## Attribution and license
+## About this fork
 
 Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsingh10/FineTune). FineTune's audio controls, EQ, routing, and indicator designs remain upstream work. This fork adds bar gestures, localization, and separate distribution identity. Licensed under [GPL-3.0](LICENSE); retain the original copyright and license notices. See the [upstream README](README.upstream.md) and existing third-party notices for upstream features and dependencies.

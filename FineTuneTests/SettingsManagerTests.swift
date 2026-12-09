@@ -268,26 +268,44 @@ struct AppSettingsDefaultTests {
         #expect(manager.appSettings.loudnessEqualizationEnabled == true)
     }
 
-    @Test("volumeHotkeyStep defaults to .normal")
+    @Test("volumeHotkeyStep defaults to .extraFine")
     func volumeHotkeyStepDefault() {
         let settings = AppSettings()
-        #expect(settings.volumeHotkeyStep == .normal)
+        #expect(settings.volumeHotkeyStep == .extraFine)
+        #expect(settings.volumeHotkeyStep.sliderDelta == 1.0 / 64.0)
     }
 
-    @Test("volumeHotkeyStep round-trips through JSON")
-    func volumeHotkeyStepRoundTrip() throws {
+    @Test("Explicit volume step choices survive JSON decoding", arguments: VolumeHotkeyStep.allCases)
+    func volumeHotkeyStepRoundTrip(step: VolumeHotkeyStep) throws {
         var settings = AppSettings()
-        settings.volumeHotkeyStep = .fine
+        settings.volumeHotkeyStep = step
         let data = try JSONEncoder().encode(settings)
         let decoded = try JSONDecoder().decode(AppSettings.self, from: data)
-        #expect(decoded.volumeHotkeyStep == .fine)
+        #expect(decoded.volumeHotkeyStep == step)
     }
 
-    @Test("Missing volumeHotkeyStep key decodes to .normal")
+    @Test("Missing volumeHotkeyStep key decodes to .extraFine")
     func volumeHotkeyStepMissingKeyDefault() throws {
         let json = "{}".data(using: .utf8)!
         let decoded = try JSONDecoder().decode(AppSettings.self, from: json)
-        #expect(decoded.volumeHotkeyStep == .normal)
+        #expect(decoded.volumeHotkeyStep == .extraFine)
+    }
+
+    @Test("Fresh storage and settings reset use Extra-Fine while saved choices are preserved")
+    @MainActor
+    func volumeStepStorageAndReset() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let manager = SettingsManager(directory: directory)
+        #expect(manager.appSettings.volumeHotkeyStep == .extraFine)
+        manager.appSettings.volumeHotkeyStep = .normal
+        manager.flushSync()
+        let reopened = SettingsManager(directory: directory)
+        #expect(reopened.appSettings.volumeHotkeyStep == .normal)
+        reopened.resetAllSettings()
+        #expect(reopened.appSettings.volumeHotkeyStep == .extraFine)
+        reopened.flushSync()
+        #expect(SettingsManager(directory: directory).appSettings.volumeHotkeyStep == .extraFine)
     }
 
 }

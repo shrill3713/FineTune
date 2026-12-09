@@ -34,7 +34,7 @@ struct ShortcutsRegistryTests {
 
         registry.dispatch(.targetAppVolumeUp)
 
-        let nextSlider = sqrt(0.5) + 1.0 / 16.0
+        let nextSlider = sqrt(0.5) + 1.0 / 64.0
         let expected = Float(nextSlider * nextSlider)
         #expect(engine.setVolumeCalls.count == 1)
         #expect(engine.setVolumeCalls.first?.app.bundleID == "com.test.app")
@@ -110,7 +110,7 @@ struct ShortcutsRegistryTests {
     @Test("dispatch(.targetAppVolumeDown) auto-mutes an unmuted app when volume hits zero")
     func dispatchVolumeDownAutoMutesAtZero() {
         let app = makeAudioApp(id: 1, bundleID: "com.test.app")
-        let engine = RecordingAudioEngine(apps: [app], initialVolume: 0.001, initialMuted: false)
+        let engine = RecordingAudioEngine(apps: [app], initialVolume: 0.0001, initialMuted: false)
         let registry = makeRegistry(
             resolver: StubTargetResolver(target: "com.test.app"),
             audioEngine: engine,

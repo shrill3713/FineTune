@@ -1,6 +1,6 @@
 # Preview validation
 
-Public publication is on hold pending the user's functionality confirmation. No release should imply that the unchecked hardware scenarios below passed.
+Preview 14 is a public prerelease following the user's functionality confirmation. See [the latest stable-readiness checks](STABLE-READINESS-2026-12-09.md) for local fixes and outstanding acceptance work. Older sections below are historical; unchecked hardware scenarios must not be represented as passed.
 
 ## Current acceptance snapshot — 2026-12-09
 
@@ -36,13 +36,15 @@ Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD
 - [ ] Sleep/wake and session switching restore interception without swallowing unrelated input.
 - [ ] All five languages render without missing text or clipped settings/action labels.
 - [ ] Signed DMG installs through macOS's documented Open Anyway flow on a separate tester machine.
-- [ ] User explicitly confirms functionality before any fork source push or public download publication.
+- [x] User explicitly confirmed functionality and approved Preview 14 publication on 2026-12-09.
 
 ## Known limits
 
 Only discrete mouse-wheel events are accepted. Devices reporting continuous scrolling are excluded. AX hit testing is sampled outside the event callback; uncertain, stale, or freshly moved pointer targets pass through. Hover briefly before the first scroll. DDC-backed volume changes follow upstream's asynchronous device handling. Native-speaker translation review and macOS 15.4 hardware testing remain separate validation work.
 
-## Publication hold
+## Initial publication hold (historical)
+
+This section records the initial hold, superseded by the approved public Preview 14 release.
 
 No fork changes or binary assets have been pushed or uploaded. The checkout's push URL is disabled pending functionality approval. An unchanged public upstream fork was created during initial setup before the publication hold; GitHub rejects making a public fork private, and the current CLI token lacks repository-deletion permission. It contains only upstream history, not this implementation.
 

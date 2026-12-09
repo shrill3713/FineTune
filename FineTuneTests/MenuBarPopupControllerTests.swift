@@ -56,18 +56,27 @@ struct MenuBarPopupControllerTests {
         let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 300, height: 400),
                             styleMask: [.titled, .nonactivatingPanel], backing: .buffered, defer: false)
         defer { panel.orderOut(nil) }
-        let visible = NSRect(x: 0, y: 40, width: 1440, height: 830)
+        // AppKit constrains real titled windows to the attached screen, even
+        // when an injected display frame says otherwise. Keep integration-test
+        // frames inside the actual usable area (including smaller CI displays).
+        // Synthetic/offset displays are covered by dockPlacementOnDisplays.
+        let visible = NSScreen.main!.visibleFrame
+        let resizedSize = NSSize(width: min(500, (visible.width / 2).rounded(.down)),
+                                 height: min(600, (visible.height / 2).rounded(.down)))
         let controller = MenuBarPopupController(popupWindow: { panel }, dockVisibleFrameProvider: { visible })
         controller.showFromDock()
         // Simulate FluidMenuBarExtra's size update also moving the panel to its status item.
-        panel.setFrame(NSRect(x: 100, y: 100, width: 500, height: 600), display: true)
+        panel.setFrame(NSRect(origin: NSPoint(x: visible.minX + 20, y: visible.minY + 20),
+                              size: resizedSize), display: true)
         await flushPlacement()
         #expect(panel.frame == MenuBarPopupController.dockFrame(for: panel.frame.size, in: visible))
         // The real status-button event monitor clears the Dock mode before the
         // library positions the panel. A pending Dock correction must also stop.
-        panel.setFrameOrigin(NSPoint(x: 200, y: 100))
+        panel.setFrameOrigin(NSPoint(x: visible.minX + 40, y: visible.minY + 20))
         controller.useMenuBarPlacement()
-        let menuBarFrame = NSRect(x: 650, y: 200, width: 500, height: 600)
+        let menuBarFrame = NSRect(x: (visible.midX - resizedSize.width / 2).rounded(.down),
+                                  y: (visible.midY - resizedSize.height / 2).rounded(.down),
+                                  width: resizedSize.width, height: resizedSize.height)
         panel.setFrame(menuBarFrame, display: true)
         await flushPlacement()
         #expect(panel.frame == menuBarFrame)

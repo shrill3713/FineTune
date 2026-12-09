@@ -1,0 +1,3 @@
+# Share macOS app language preferences and apply changes on restart
+
+The in-app language selector uses the same app-specific language preference as macOS Language & Region, without duplicating it in audio settings. Language changes take effect after a user-controlled restart so native menus, bundle strings, notifications, and SwiftUI share one language; a SwiftUI-only live switch would leave other surfaces inconsistent. System Default clears the app override, audio settings reset preserves language, and the language module has no dependency on fork identity or audio internals so it can be contributed upstream later.

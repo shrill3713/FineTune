@@ -4,6 +4,8 @@ import SwiftUI
 @MainActor
 struct SettingsRootView: View {
     @Bindable var settings: SettingsManager
+    let languageSettings: AppLanguageSettings
+    let restartForLanguage: () throws -> Void
     @Bindable var audioEngine: AudioEngine
     @Bindable var deviceVolumeMonitor: DeviceVolumeMonitor
     @Bindable var accessibility: AccessibilityPermissionService
@@ -24,6 +26,8 @@ struct SettingsRootView: View {
         TabView(selection: $selection) {
             GeneralTab(
                 settings: settings,
+                languageSettings: languageSettings,
+                onRestartForLanguage: restartForLanguage,
                 onResetAll: {
                     audioEngine.handleSettingsReset()
                     deviceVolumeMonitor.setSystemFollowDefault()

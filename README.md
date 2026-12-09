@@ -10,7 +10,7 @@ Enable **Menu bar scrolling**, **Dock scrolling**, or both in **Settings → Sho
 
 The gestures use visible bars, including icons. Reveal an auto-hidden bar first. Trackpads, continuous/smooth scrolling, momentum, horizontal scrolling, open menus, and Dock panels retain normal behavior. Uncertain bar detection leaves scrolling untouched; hovering briefly allows detection before the first scroll.
 
-The app follows macOS's preferred application language. Use **System Settings → General → Language & Region → Applications** for an app-specific language. Preview translations are machine-assisted and welcome fluent-speaker corrections.
+**Settings → General → Language** offers System Default, English, 简体中文, 繁體中文, 日本語, 한국어, and Русский. Changes are saved immediately and take effect after restarting; choose **Restart Now** or **Later**. Restarting briefly interrupts audio processing. A pending notice remains until relaunch. System Default clears the app-specific override and follows macOS’s preferred languages, with English fallback. The selector shares the preference used by **System Settings → General → Language & Region → Applications**. Resetting audio settings preserves language. Preview translations are machine-assisted and welcome fluent-speaker corrections.
 
 ## Requirements
 

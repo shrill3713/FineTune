@@ -24,3 +24,12 @@ _Avoid_: permanent panel, popover
 
 **Preview**:
 A signed, unnotarized build used to confirm functionality before public distribution.
+
+**App language**:
+The language used by the app's interface and accessibility text after launch.
+
+**System Default**:
+The **App language** choice that follows macOS's preferred languages without an app-specific override.
+
+**Pending language change**:
+A saved **App language** preference that will take effect after the app restarts.

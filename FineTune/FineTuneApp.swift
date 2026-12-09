@@ -95,6 +95,7 @@ struct FineTuneApp: App {
     @State private var resolver: TargetAppResolver
     @StateObject private var updateManager = UpdateManager()
     @State private var showMenuBarExtra = true
+    @State private var languageSettings = AppLanguageSettings()
 
     /// Snapshot icon computed at launch from the user's chosen style and the current
     /// default-device volume/mute. The coordinator keeps it in sync afterwards.
@@ -107,6 +108,8 @@ struct FineTuneApp: App {
         Settings {
             SettingsRootView(
                 settings: audioEngine.settingsManager,
+                languageSettings: languageSettings,
+                restartForLanguage: { try AppLanguageRelauncher().restart() },
                 audioEngine: audioEngine,
                 deviceVolumeMonitor: audioEngine.deviceVolumeMonitor as! DeviceVolumeMonitor,
                 accessibility: accessibility,

@@ -124,3 +124,9 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 - New failing regressions reproduced the missing bar-bounds constraint and required main-thread position resolution. They fail before the correction and pass afterward. Fixtures cover bottom/left/right Dock bounds, menu-bar bounds, ordinary content, secondary-display coordinates, and missing/non-finite geometry.
 - Removed app-scoped positional lookup and CG window-owner routing. Restored true system-wide positional resolution on main, leaving foreign ancestry traversal on the worker and retrying local ancestry only on main. Added real AX frame containment and generation invalidation for stale asynchronous results.
 - Targeted hit-testing, scroll policy and HUD checks passed. Full-suite results and installed-build verification follow below. No publication performed.
+
+### Preview 9 installation
+
+- Full non-UI suite passed: **780 tests, zero failures**. All 322 translation keys still pass coverage/placeholder validation.
+- Installed signed universal **FineTune Scroll — Preview 9**, version 1.9.1/build 9, replacing Preview 8 at the canonical Applications path. Archived the previous app and cleaned three generated app/old-DMG copies; official FineTune was unchanged. Binary source is clean commit `83529351a40860fa05ca4331d2796a967d0b217c`. Signature and DMG checksum verified; intentionally unnotarized. Nothing published.
+- Native inspection showed the Preview 9 volume panel, then exercised a pointer-over-header hit and dismissed the popup with Escape. One installed instance remained running with no new crash report during inspection. The installed app's real physical-wheel tests of Menu bar, Dock, and ordinary page content were requested from the user; no pass is inferred until confirmed.

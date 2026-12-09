@@ -51,8 +51,8 @@ class Repository:
 
     def release_sources(self):
         if self.revision:
-            return {p for p in self.paths if re.fullmatch(r'docs/releases/preview-[^/]+\.md', p)}
-        return {str(p.relative_to(self.root)) for p in (self.root / 'docs/releases').glob('preview-*.md')}
+            return {p for p in self.paths if re.fullmatch(r'docs/releases/[^/]+\.md', p)}
+        return {str(p.relative_to(self.root)) for p in (self.root / 'docs/releases').glob('*.md')}
 
 
 def parse(text):

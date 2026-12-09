@@ -19,7 +19,7 @@ jobs:
       - name: Check complete documentation translations
         run: python3 scripts/check_docs_translations.py --revision HEAD
       - name: Test documentation validation and release rendering
-        run: python3 -m unittest discover -s tests -p 'test_docs_translations.py' -v
+        run: python3 -m unittest discover -s tests -v
       - name: Check application translation catalog
         run: python3 scripts/check_localizations.py
 

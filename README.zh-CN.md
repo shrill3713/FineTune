@@ -1,5 +1,5 @@
 <!-- doc-language: zh-CN -->
-<!-- source-sha256: 4cbd9b0c17e491cbfe7641209c5606bb9514bd682999317dee7f1d05b6c36ea6 -->
+<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
 
 <!-- l10n:r00 -->
 # FineTune Scroll
@@ -17,7 +17,10 @@
 基于 Ronit Singh 与贡献者们出色的 **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** 项目构建。
 
 <!-- l10n:r04 -->
-**预览版 14（预发布版本）**——[下载已签名的通用 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14)。
+**版本 1.9.1**——[下载已签名的通用 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll)。
+
+<!-- l10n:release-build -->
+**下载版本：**本次发布沿用已签名的预览版 14 下载文件，内容未变。应用和安装程序仍保留预览版 14 的构建标识，未重新构建。
 
 <!-- l10n:review-notice -->
 **翻译由机器辅助完成，尚待人工审核。欢迎熟练使用该语言的读者提出修正。**
@@ -80,6 +83,9 @@
 - 能产生离散滚轮事件的鼠标。部分平滑滚动鼠标不在支持范围内。
 - 栏手势和媒体键拦截需要辅助功能权限。
 - FineTune 的按应用音频处理需要音频录制权限。
+
+<!-- l10n:platform-verification -->
+**平台验证：**新增功能仅在 Apple Silicon（M 系列）Mac 上经过测试，尚未验证 Intel Mac 上的功能。下载包包含两种架构的二进制文件。
 
 <!-- l10n:r22 -->
 运行此分支前，请退出官方 FineTune。两款应用可以同时安装，但不能同时处理音频。本分支使用独立的程序包标识符、偏好、设置目录和 URL 方案（`finetune-scroll://`）。

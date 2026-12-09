@@ -1,5 +1,5 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: 4cbd9b0c17e491cbfe7641209c5606bb9514bd682999317dee7f1d05b6c36ea6 -->
+<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
 
 <!-- l10n:r00 -->
 # FineTune Scroll
@@ -17,7 +17,10 @@
 Ronit Singh와 기여자들이 만든 훌륭한 **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** 프로젝트를 기반으로 합니다.
 
 <!-- l10n:r04 -->
-**미리 보기 14 사전 릴리스** — [서명된 유니버설 DMG 다운로드](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14).
+**버전 1.9.1** — [서명된 유니버설 DMG 다운로드](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll).
+
+<!-- l10n:release-build -->
+**다운로드 빌드:** 이 릴리스는 서명된 미리 보기 14 다운로드를 변경 없이 재사용합니다. 앱과 설치 프로그램에는 미리 보기 14 빌드 표시가 그대로 남아 있으며 다시 빌드하지 않았습니다.
 
 <!-- l10n:review-notice -->
 **번역은 기계의 도움을 받아 작성했으며 아직 사람의 검토를 기다리고 있습니다. 해당 언어에 능숙한 분들의 수정을 환영합니다.**
@@ -80,6 +83,9 @@ Ronit Singh와 기여자들이 만든 훌륭한 **[FineTune v1.9.0](https://gith
 - 단계식 휠 이벤트를 보내는 마우스. 일부 부드러운 스크롤 마우스는 제외됩니다.
 - 막대 제스처 및 미디어 키 가로채기에는 손쉬운 사용 권한이 필요합니다.
 - FineTune의 앱별 오디오 처리에는 오디오 녹음 권한이 필요합니다.
+
+<!-- l10n:platform-verification -->
+**플랫폼 검증:** 추가 기능은 Apple Silicon(M 시리즈) Mac에서만 테스트했습니다. Intel Mac에서의 동작은 아직 검증되지 않았습니다. 다운로드에는 두 아키텍처의 바이너리가 포함됩니다.
 
 <!-- l10n:r22 -->
 이 포크를 실행하기 전에 공식 FineTune을 종료하세요. 두 앱을 함께 설치할 수 있지만 동시에 오디오를 처리해서는 안 됩니다. 이 포크는 별도의 번들 ID, 환경설정, 설정 폴더 및 URL 스킴(`finetune-scroll://`)을 사용합니다.

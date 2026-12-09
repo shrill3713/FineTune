@@ -1,5 +1,5 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: 4cbd9b0c17e491cbfe7641209c5606bb9514bd682999317dee7f1d05b6c36ea6 -->
+<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
 
 <!-- l10n:r00 -->
 # FineTune Scroll
@@ -17,7 +17,10 @@
 基於 Ronit Singh 與貢獻者們出色的 **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** 專案建置。
 
 <!-- l10n:r04 -->
-**預覽版 14（預發布版本）**——[下載已簽署的通用版 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14)。
+**版本 1.9.1**——[下載已簽署的通用版 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll)。
+
+<!-- l10n:release-build -->
+**下載版本：**本次發布沿用已簽署的預覽版 14 下載檔案，內容未變。App 和安裝程式仍保留預覽版 14 的建置標示，未重新建置。
 
 <!-- l10n:review-notice -->
 **翻譯由機器輔助完成，尚待人工審核。歡迎熟練使用該語言的讀者提出修正。**
@@ -80,6 +83,9 @@
 - 能產生離散滾輪事件的滑鼠。部分平滑滾動滑鼠不在支援範圍內。
 - 欄手勢和媒體鍵攔截需要輔助使用權限。
 - FineTune 的按 App 音訊處理需要音訊錄製權限。
+
+<!-- l10n:platform-verification -->
+**平台驗證：**新增功能僅在 Apple Silicon（M 系列）Mac 上經過測試，尚未驗證 Intel Mac 上的功能。下載套件包含兩種架構的二進位檔案。
 
 <!-- l10n:r22 -->
 執行此分支前，請結束官方 FineTune。兩款 App 可以同時安裝，但不能同時處理音訊。本分支使用獨立的套件識別碼、偏好、設定目錄和 URL 方案（`finetune-scroll://`）。

@@ -74,7 +74,7 @@ class DocumentationParityTests(unittest.TestCase):
         self.assertTrue(any('changed numbers' in e for e in self.errors()))
 
     def test_new_release_requires_registration(self):
-        (self.root / 'docs/releases/preview-15.md').write_text('# New release\n')
+        (self.root / 'docs/releases/1.9.2-scroll.md').write_text('# New release\n')
         self.assertTrue(any('new release requires' in e for e in self.errors()))
 
     def git(self, *args):
@@ -118,7 +118,7 @@ class DocumentationParityTests(unittest.TestCase):
 
     def test_current_release_render_is_complete_and_ordered(self):
         repo = Repository(ROOT)
-        body = render(repo, 'preview-14')
+        body = render(repo, '1.9.1-scroll')
         self.assertEqual(body.count('<details>'), 5)
         self.assertEqual(body.count('</details>'), 5)
         for label in ['简体中文','繁體中文','日本語','한국어','Русский']:

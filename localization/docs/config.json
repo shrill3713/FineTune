@@ -43,6 +43,30 @@
         "change-5",
         "change-6"
       ]
+    },
+    {
+      "id": "1.9.1-scroll",
+      "source": "docs/releases/1.9.1-scroll.md",
+      "tag": "v1.9.1-scroll",
+      "translations": {
+        "zh-CN": "docs/releases/zh-CN/1.9.1-scroll.md",
+        "zh-TW": "docs/releases/zh-TW/1.9.1-scroll.md",
+        "ja": "docs/releases/ja/1.9.1-scroll.md",
+        "ko": "docs/releases/ko/1.9.1-scroll.md",
+        "ru": "docs/releases/ru/1.9.1-scroll.md"
+      },
+      "invariantBlocks": [
+        "q00",
+        "q15"
+      ],
+      "firstChanges": [
+        "change-7",
+        "change-5",
+        "change-6"
+      ],
+      "title": "FineTune Scroll 1.9.1",
+      "binarySource": "d4582ded3862be194731831bdb422dcc0a2d26b4",
+      "assetSourceTag": "v1.9.1-scroll-preview.14"
     }
   ],
   "archivedReleases": [

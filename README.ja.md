@@ -1,5 +1,5 @@
 <!-- doc-language: ja -->
-<!-- source-sha256: 4cbd9b0c17e491cbfe7641209c5606bb9514bd682999317dee7f1d05b6c36ea6 -->
+<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
 
 <!-- l10n:r00 -->
 # FineTune Scroll
@@ -17,7 +17,10 @@
 Ronit Singh とコントリビュータによる素晴らしい **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** を基に開発しています。
 
 <!-- l10n:r04 -->
-**プレビュー 14・プレリリース** — [署名済みユニバーサル DMG をダウンロード](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14)。
+**バージョン 1.9.1** — [署名済みユニバーサル DMG をダウンロード](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll)。
+
+<!-- l10n:release-build -->
+**配布ビルド：**このリリースは署名済みのプレビュー 14 のダウンロードを変更せずに再利用します。アプリとインストーラのプレビュー 14 というビルド表記はそのままで、再ビルドは行っていません。
 
 <!-- l10n:review-notice -->
 **翻訳には機械支援を使用しており、人による確認はまだ完了していません。各言語に詳しい方からの修正を歓迎します。**
@@ -80,6 +83,9 @@ Ronit Singh とコントリビュータによる素晴らしい **[FineTune v1.9
 - 段階的なホイールイベントを送るマウス。一部の滑らかなスクロールを行うマウスは対象外です。
 - バーのジェスチャとメディアキーの取得にはアクセシビリティの許可が必要です。
 - FineTune のアプリ別音声処理には音声収録の許可が必要です。
+
+<!-- l10n:platform-verification -->
+**動作確認環境：**追加機能は Apple Silicon（M シリーズ）Mac でのみテスト済みです。Intel Mac での動作はまだ検証していません。ダウンロードには両アーキテクチャのバイナリが含まれます。
 
 <!-- l10n:r22 -->
 このフォークを起動する前に公式の FineTune を終了してください。両方をインストールできますが、同時に音声処理を行うことはできません。このフォークは独自のバンドル ID、環境設定、設定フォルダ、URL スキーム（`finetune-scroll://`）を使用します。

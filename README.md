@@ -16,7 +16,10 @@ A simple utility that lets you adjust volume with your mouse wheel, without open
 Built on the amazing **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** by Ronit Singh and contributors.
 
 <!-- l10n:r04 -->
-**Preview 14 prerelease** — [Download the signed universal DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14).
+**Version 1.9.1** — [Download the signed universal DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll).
+
+<!-- l10n:release-build -->
+**Download build:** This release reuses the signed Preview 14 download unchanged. The app and installer retain their Preview 14 build labels; no rebuild was performed.
 
 <!-- l10n:review-notice -->
 **Translations are machine-assisted and await human review. Corrections from fluent speakers are welcome.**
@@ -79,6 +82,9 @@ System Default follows macOS’s preferred languages, with English fallback. The
 - A mouse producing discrete scroll-wheel events. Some smooth-scrolling mice are excluded.
 - Accessibility permission for bar gestures and media-key interception.
 - Audio-recording permission for FineTune's per-app audio processing.
+
+<!-- l10n:platform-verification -->
+**Platform verification:** The added features have been tested only on Apple Silicon (M-series) Macs. Intel functionality has not yet been verified. The download includes binaries for both architectures.
 
 <!-- l10n:r22 -->
 Quit the official FineTune before running this fork. Both apps can be installed, but they must not process audio simultaneously. The fork uses its own bundle ID, preferences, settings folder, and URL scheme (`finetune-scroll://`).

@@ -4,9 +4,9 @@ Public publication is on hold pending the user's functionality confirmation. No 
 
 ## Current acceptance snapshot — 2026-12-09
 
-Signed, intentionally unnotarized **Preview 12** is installed locally with a macOS-backed in-app language selector and user-controlled restart. The full available non-UI suite passes **790 tests**, and **335 catalog keys** plus three permission prompts pass five-language coverage and placeholder checks. All six language choices and System Default were exercised through the installed selector; new selector, restart, and pending layouts were inspected in each language. See [Preview 12 validation](LOCAL-VALIDATION-PREVIEW12.md) for exact scope and evidence.
+Signed, intentionally unnotarized **Preview 13** is installed locally. Keyboard volume steps now default to **Extra-Fine (1.56%)**, preserving explicitly saved choices; Menu bar/Dock gestures remain at 5 points. The README leads with these complementary controls. The full available non-UI suite passes **792 tests**, and **335 catalog keys** plus three permission prompts pass five-language coverage/placeholder audits. Native popup arrow testing measured exactly 1/64 and restored the original volume. See [Preview 13 validation](LOCAL-VALIDATION-PREVIEW13.md).
 
-The user previously confirmed basic Menu bar/Dock gestures, scrolling elsewhere remaining unaffected, both HUDs with Zoom/multiple windows, Dock popup placement, and direct Dock Settings access. The broader hardware matrix below remains pending. [GitHub review materials](GITHUB-PREVIEW12-REVIEW.md) and release assets are ready locally; publication still requires the user's approval. Nothing was pushed or published, and no upstream contributions were prepared.
+Preview 12's installed language-selector/restart review remains applicable: language code and resources are unchanged. The user has confirmed the prior build's features and appearance; broader hardware scenarios below remain distinct. [Preview 13 GitHub review materials](GITHUB-PREVIEW13-REVIEW.md) and release assets are ready locally; publication still requires final approval. Nothing was pushed or published, and no upstream contributions were prepared.
 
 ## Initial automated and local checks (historical)
 
@@ -160,3 +160,7 @@ See [Local validation — 2026-12-09](LOCAL-VALIDATION-2026-12-09.md). Corrected
 ## Preview 12: app language selector
 
 Added the macOS-backed language module, native-name picker, deferred restart/pending flow, and safe relaunch helper. Language survives audio reset; external preferences are refreshed without duplicating settings. Final full suite: **790 passed**. All **335 keys** pass localization/extraction checks. Signed universal Preview 12 is installed, normal English/System Default restored, and final signature/checksum verified. See [the detailed report](LOCAL-VALIDATION-PREVIEW12.md) and [publication review](GITHUB-PREVIEW12-REVIEW.md). Nothing published.
+
+## Preview 13: keyboard fine tuning and README
+
+Changed fresh/missing/reset step defaults to Extra-Fine, preserving explicit saved choices. Expanded compatibility/action tests; full suite **792 passed**. The README highlights quick 5-point bar scrolling and fine 1.56% keyboard adjustments, with the original README separately linked. Signed universal Preview 13 is installed and native popup arrow increments verified. See [validation](LOCAL-VALIDATION-PREVIEW13.md) and [current release review](GITHUB-PREVIEW13-REVIEW.md). Nothing published.

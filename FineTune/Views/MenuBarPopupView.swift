@@ -29,6 +29,7 @@ struct MenuBarPopupView: View {
     /// handled globally via `AccessibilityPermissionService.onTrustChanged`
     /// wired in `FineTuneApp.init`.
     let mediaKeyMonitor: MediaKeyMonitor
+    var settingsOpenerReady: ((OpenSettingsAction) -> Void)? = nil
 
     /// Memoized sorted output devices - only recomputed when device list or default changes
     @State private var sortedDevices: [AudioDevice] = []
@@ -147,6 +148,7 @@ struct MenuBarPopupView: View {
         .preferredColorScheme(audioEngine.settingsManager.appSettings.appearance.swiftUIColorScheme)
         .environment(\.appearancePreference, audioEngine.settingsManager.appSettings.appearance)
         .onAppear {
+            settingsOpenerReady?(openSettings)
             updateSortedDevices()
             updateSortedInputDevices()
             pairedDevices = audioEngine.bluetoothDeviceMonitor.pairedDevices

@@ -136,3 +136,7 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 The user confirmed that Menu bar and Dock scrolling both adjust volume, and scrolling elsewhere no longer changes volume. This confirms the installed Preview 9 bar-boundary correction. Other hardware/layout scenarios in the acceptance checklist remain separate checks. The user explicitly requested that commits and builds remain local; the publication hold remains in effect.
 
 The user additionally tested Zoom and multiple windows and confirmed that both HUD styles always appeared. This records successful HUD visibility in those tested conditions. Full-screen mode, multiple displays, and focus retention were not explicitly specified in this report, so their distinct checklist items remain pending.
+
+## Preview 10: direct Dock Settings access
+
+Added a localized Settings… item to the native Dock menu. Tests invoke its real NSMenu action and verify that it opens Settings without opening the volume popup, that left-click reopen remains routed to the popup, and that a cold request completes exactly once when SwiftUI supplies the Settings action. Targeted Dock-menu, popup, and bar-hit tests passed; all 322 translation keys pass coverage/placeholder checks. No gesture or HUD implementation changed. Local packaging and installation follow below.

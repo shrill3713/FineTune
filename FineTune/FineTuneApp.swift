@@ -11,6 +11,38 @@ private let logger = Logger(subsystem: "com.finetuneapp.FineTune", category: "Ap
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     var audioEngine: AudioEngine?
     var showDockPopover: (() -> Void)?
+    private var settingsOpener: (() -> Void)?
+    private var pendingDockSettingsRequest = false
+
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        let settings = NSMenuItem(title: String(localized: "Settings") + "…",
+                                  action: #selector(openSettingsFromDock(_:)), keyEquivalent: "")
+        settings.target = self
+        menu.addItem(settings)
+        return menu
+    }
+
+    /// SwiftUI supplies its supported Settings action when the popup content mounts.
+    func registerSettingsOpener(_ opener: @escaping () -> Void) {
+        settingsOpener = opener
+        if pendingDockSettingsRequest {
+            pendingDockSettingsRequest = false
+            DispatchQueue.main.async { [weak self] in self?.openSettingsFromDock(nil) }
+        }
+    }
+
+    @objc private func openSettingsFromDock(_ sender: NSMenuItem?) {
+        guard let settingsOpener else {
+            pendingDockSettingsRequest = true
+            // Materialize the scene environment if a Dock action wins the launch race.
+            showDockPopover?()
+            return
+        }
+        NSApp.keyWindow?.resignKey()
+        NSApp.activate(ignoringOtherApps: true)
+        settingsOpener()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         DispatchQueue.main.async { [weak self] in self?.showDockPopover?() }
@@ -71,7 +103,7 @@ struct FineTuneApp: App {
     var body: some Scene {
         // Declared before FluidMenuBarExtra so this Settings scene wins over
         // FluidMenuBarExtra's `Settings {}` placeholder. Both ⌘, and the
-        // gear button route here via openSettings().
+        // gear button and Dock Settings item route here via openSettings().
         Settings {
             SettingsRootView(
                 settings: audioEngine.settingsManager,
@@ -104,7 +136,10 @@ struct FineTuneApp: App {
             mediaKeyStatus: mediaKeyStatus,
             popupVisibility: popupVisibility,
             hudController: hudController,
-            mediaKeyMonitor: mediaKeyMonitor
+            mediaKeyMonitor: mediaKeyMonitor,
+            settingsOpenerReady: { action in
+                appDelegate.registerSettingsOpener { action() }
+            }
         )
         .task {
             // Idempotent: subsequent task runs (popup re-open) are no-ops inside start().

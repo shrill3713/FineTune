@@ -2,7 +2,13 @@
 
 Public publication is on hold pending the user's functionality confirmation. No release should imply that the unchecked hardware scenarios below passed.
 
-## Automated and local checks
+## Current acceptance snapshot — 2026-12-09
+
+Signed, intentionally unnotarized **Preview 11** is installed locally. The complete available non-UI suite passes **783 tests**, and **324 UI keys** plus three permission prompts pass five-language coverage and placeholder checks. Native visual review of all five languages found no clipping in the popup and Settings screens inspected. Event-tap teardown was corrected and verified in the live registry. See [the detailed local report](LOCAL-VALIDATION-2026-12-09.md) for scope, fixes, and evidence.
+
+The user confirmed basic Menu bar/Dock gestures, scrolling elsewhere remaining unaffected, both HUDs with Zoom/multiple windows, Dock popup placement, and direct Dock Settings access. Those confirmations do not complete the broader hardware matrix below. All source and builds remain local; no implementation was pushed or published.
+
+## Initial automated and local checks (historical)
 
 - Baseline: unmodified upstream built successfully with Xcode 27.2 on macOS 26.7.3.
 - Follow-up debug build and full non-UI suite: **763 tests passed, zero failures**.
@@ -26,7 +32,7 @@ Public publication is on hold pending the user's functionality confirmation. No 
 - [ ] HDMI software volume changes audibly while playing browser/Zoom audio.
 - [ ] Square indicator appears on the pointer's display above windowed and full-screen Zoom without focus changes.
 - [ ] Permission denial/revocation fails open; granting permission and retry restore gestures.
-- [ ] Both toggles off remove interception; settings survive relaunch.
+- [x] Both toggles off remove interception; settings survive relaunch (Preview 11 live registry and repeated launches).
 - [ ] Sleep/wake and session switching restore interception without swallowing unrelated input.
 - [ ] All five languages render without missing text or clipped settings/action labels.
 - [ ] Signed DMG installs through macOS's documented Open Anyway flow on a separate tester machine.
@@ -146,3 +152,7 @@ Added a localized Settings… item to the native Dock menu. Tests invoke its rea
 - **16 targeted tests passed**, including native Dock-menu action dispatch, launch-time Settings requests, popup reopening, and bar-hit isolation/containment. Translation checks pass for all 322 keys.
 - Signed universal Preview 10 installed at the canonical Applications path, replacing Preview 9 and removing three generated app/old-installer copies. Initial packaging encountered a missing signing timestamp; a clean retry succeeded. App/DMG signatures and checksum verified. Binary source is clean commit `f2b1bbe84dcf727b30141da4a6e5a8a21f18cc72`. No publication performed.
 - Live UI inspection verified startup and the existing Settings scene through ⌘,, with the build 10 title. Closed Settings and dismissed the popup; one installed instance remained running with no new crash report during inspection. The shared scene action is the one registered for the Dock menu; direct physical right-click dispatch remains a user UI check because the available native tool cannot address the windowless Dock surface.
+
+## Preview 11: local full-suite and translation review
+
+See [Local validation — 2026-12-09](LOCAL-VALIDATION-2026-12-09.md). Corrected two dynamic localization gaps, refined Chinese/Russian wording, and explicitly invalidated gesture/media-key event-tap resources on teardown. Full suite: **783 passed, zero failures**. Signed universal Preview 11 replaced Preview 10 locally; signature and checksum verified. All five locale Settings layouts were inspected, then normal English launch restored. No source push, tag, upload, workflow run, or release was performed.

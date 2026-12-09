@@ -4,9 +4,9 @@ Public publication is on hold pending the user's functionality confirmation. No 
 
 ## Current acceptance snapshot — 2026-12-09
 
-Signed, intentionally unnotarized **Preview 11** is installed locally. The complete available non-UI suite passes **783 tests**, and **324 UI keys** plus three permission prompts pass five-language coverage and placeholder checks. Native visual review of all five languages found no clipping in the popup and Settings screens inspected. Event-tap teardown was corrected and verified in the live registry. See [the detailed local report](LOCAL-VALIDATION-2026-12-09.md) for scope, fixes, and evidence.
+Signed, intentionally unnotarized **Preview 12** is installed locally with a macOS-backed in-app language selector and user-controlled restart. The full available non-UI suite passes **790 tests**, and **335 catalog keys** plus three permission prompts pass five-language coverage and placeholder checks. All six language choices and System Default were exercised through the installed selector; new selector, restart, and pending layouts were inspected in each language. See [Preview 12 validation](LOCAL-VALIDATION-PREVIEW12.md) for exact scope and evidence.
 
-The user confirmed basic Menu bar/Dock gestures, scrolling elsewhere remaining unaffected, both HUDs with Zoom/multiple windows, Dock popup placement, and direct Dock Settings access. Those confirmations do not complete the broader hardware matrix below. All source and builds remain local; no implementation was pushed or published.
+The user previously confirmed basic Menu bar/Dock gestures, scrolling elsewhere remaining unaffected, both HUDs with Zoom/multiple windows, Dock popup placement, and direct Dock Settings access. The broader hardware matrix below remains pending. [GitHub review materials](GITHUB-PREVIEW12-REVIEW.md) and release assets are ready locally; publication still requires the user's approval. Nothing was pushed or published, and no upstream contributions were prepared.
 
 ## Initial automated and local checks (historical)
 
@@ -156,3 +156,7 @@ Added a localized Settings… item to the native Dock menu. Tests invoke its rea
 ## Preview 11: local full-suite and translation review
 
 See [Local validation — 2026-12-09](LOCAL-VALIDATION-2026-12-09.md). Corrected two dynamic localization gaps, refined Chinese/Russian wording, and explicitly invalidated gesture/media-key event-tap resources on teardown. Full suite: **783 passed, zero failures**. Signed universal Preview 11 replaced Preview 10 locally; signature and checksum verified. All five locale Settings layouts were inspected, then normal English launch restored. No source push, tag, upload, workflow run, or release was performed.
+
+## Preview 12: app language selector
+
+Added the macOS-backed language module, native-name picker, deferred restart/pending flow, and safe relaunch helper. Language survives audio reset; external preferences are refreshed without duplicating settings. Final full suite: **790 passed**. All **335 keys** pass localization/extraction checks. Signed universal Preview 12 is installed, normal English/System Default restored, and final signature/checksum verified. See [the detailed report](LOCAL-VALIDATION-PREVIEW12.md) and [publication review](GITHUB-PREVIEW12-REVIEW.md). Nothing published.

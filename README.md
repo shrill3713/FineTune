@@ -4,7 +4,9 @@
 
 A simple utility that lets you adjust volume with your mouse wheel, without opening a volume slider. Based on FineTune, with Menu bar and Dock gestures, keyboard fine tuning, and five app translations alongside English.
 
-**Preview 13 is prepared locally. Public downloads are awaiting final approval.**
+Built on the amazing **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** by Ronit Singh and contributors.
+
+**Preview 14 is prepared locally. Public downloads are awaiting final approval.**
 
 ## Functionality
 
@@ -60,6 +62,14 @@ Quit the official FineTune before running this fork. Both apps can be installed,
 6. For an HDMI output whose slider does not work, enable FineTune's software-volume control in that device's details.
 
 Automatic updates are disabled. Once public distribution is approved, source and downloads will be hosted at [the fork repository](https://github.com/shrill3713/FineTune) and [GitHub Releases](https://github.com/shrill3713/FineTune/releases). The app's Downloads tab opens that releases page; it never installs an upstream FineTune update.
+
+## Internet and updates
+
+Core volume control, Menu bar and Dock gestures, HUDs, keyboard shortcuts, translations, routing, and local EQ processing work **offline**.
+
+AutoEQ uses the internet to download its headphone catalog and uncached profiles. It can fetch the catalog at startup when no cache exists, or refresh a cache older than seven days. Downloaded and imported profiles are stored locally for offline use.
+
+**Settings → Updates → Open GitHub Releases** opens the fork’s manual download page. It does not compare versions, run automatic update checks, or install updates. Downloading releases and opening external project/support links require internet access.
 
 ## Build and verify locally
 

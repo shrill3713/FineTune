@@ -102,9 +102,8 @@ struct FineTuneApp: App {
     private let launchIconImage: NSImage
 
     var body: some Scene {
-        // Declared before FluidMenuBarExtra so this Settings scene wins over
-        // FluidMenuBarExtra's `Settings {}` placeholder. Both ⌘, and the
-        // gear button and Dock Settings item route here via openSettings().
+        // Own the Settings command here. The library's placeholder scene below
+        // has its commands removed; ⌘,, the gear and Dock action all route here.
         Settings {
             SettingsRootView(
                 settings: audioEngine.settingsManager,
@@ -123,6 +122,7 @@ struct FineTuneApp: App {
         FluidMenuBarExtra("FineTune", image: launchIconImage, isInserted: $showMenuBarExtra) {
             menuBarContent
         }
+        .commandsRemoved()
     }
 
     @ViewBuilder

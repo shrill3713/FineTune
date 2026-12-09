@@ -6,7 +6,7 @@ Public publication is on hold pending the user's functionality confirmation. No 
 
 Signed, intentionally unnotarized **Preview 14** is installed locally. The duplicate Settings command is fixed: native inspection confirms one entry, including after a controlled cold relaunch. The menu, Command-comma and popup gear open the real Settings window; Dock-action regressions pass. The README credits FineTune v1.9.0 near the top and explains offline functionality and manual downloads. Full available non-UI suite: **792 passed**. All **335 catalog keys** plus three permission prompts pass five-language coverage and placeholder audits. See [Preview 14 validation](LOCAL-VALIDATION-PREVIEW14.md).
 
-Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD behavior are retained. Saved settings match the pre-install snapshot. [Preview 14 GitHub review](GITHUB-PREVIEW14-REVIEW.md) and release assets are prepared locally; publication still requires final approval. Broader hardware scenarios below remain distinct. Nothing was pushed or published, and no upstream contributions were prepared.
+Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD behavior are retained. Saved settings match the pre-install snapshot. [Preview 14 GitHub review](GITHUB-PREVIEW14-REVIEW.md) and release assets are prepared locally; the user approved publication on 2026-12-09 after testing the final DMG. Broader hardware scenarios below remain distinct. This report records local validation before publication. See [the approved release](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14). No upstream contributions were prepared.
 
 ## Initial automated and local checks (historical)
 

@@ -39,7 +39,7 @@ Automatic updates are disabled. Download future versions manually from this fork
 
 Based on FineTune by Ronit Singh and contributors, under GPL-3.0. This is an independent fork.
 
-Proposed source tag: `v1.9.1-scroll-preview.14`
+Source tag: `v1.9.1-scroll-preview.14`
 
 Exact binary source: `d4582ded3862be194731831bdb422dcc0a2d26b4`
 

@@ -6,7 +6,7 @@ A simple utility that lets you adjust volume with your mouse wheel, without open
 
 Built on the amazing **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** by Ronit Singh and contributors.
 
-**Preview 14 is prepared locally. Public downloads are awaiting final approval.**
+**Preview 14 prerelease** — [Download the signed universal DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14).
 
 ## Functionality
 
@@ -61,7 +61,7 @@ Quit the official FineTune before running this fork. Both apps can be installed,
 5. Enable the desired gestures in **Settings → Shortcuts**. Grant Accessibility access when requested; if needed, quit and reopen the app after granting permission.
 6. For an HDMI output whose slider does not work, enable FineTune's software-volume control in that device's details.
 
-Automatic updates are disabled. Once public distribution is approved, source and downloads will be hosted at [the fork repository](https://github.com/shrill3713/FineTune) and [GitHub Releases](https://github.com/shrill3713/FineTune/releases). The app's Downloads tab opens that releases page; it never installs an upstream FineTune update.
+Automatic updates are disabled. Source and versioned downloads are hosted at [the fork repository](https://github.com/shrill3713/FineTune) and [GitHub Releases](https://github.com/shrill3713/FineTune/releases). The app's Downloads tab opens that releases page; it never installs an upstream FineTune update.
 
 ## Internet and updates
 

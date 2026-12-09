@@ -16,7 +16,7 @@ Match macOS, or lock to Light or Dark|跟随 macOS，或固定为浅色或深色
 Device Disconnect Alerts|设备断开提醒|裝置中斷連線提示|デバイス切断通知|기기 연결 해제 알림|Уведомления об отключении устройств
 Show notification when an audio device disconnects|音频设备断开时显示通知|音訊裝置中斷連線時顯示通知|オーディオデバイスの切断時に通知|오디오 기기 연결 해제 시 알림 표시|Уведомлять об отключении аудиоустройства
 Menu Bar|菜单栏|選單列|メニューバー|메뉴 막대|Строка меню
-Icon Style|图标样式|圖像樣式|アイコンのスタイル|아이콘 스타일|Стиль значка
+Icon Style|图标样式|圖示樣式|アイコンのスタイル|아이콘 스타일|Стиль значка
 How FineTune appears in your menu bar|FineTune 在菜单栏中的外观|FineTune 在選單列中的外觀|メニューバーでの FineTune の表示|메뉴 막대의 FineTune 표시 방식|Вид FineTune в строке меню
 Popup Size|弹出面板大小|彈出面板大小|ポップアップのサイズ|팝업 크기|Размер панели
 Smaller fits more on screen; larger leaves more breathing room.|小尺寸显示更多内容，大尺寸提供更宽松的间距。|小尺寸顯示更多內容，大尺寸提供更寬鬆的間距。|小さいサイズは多くの項目を表示し、大きいサイズは余白を広げます。|작게 하면 더 많은 항목을 표시하고, 크게 하면 여백을 넓힙니다.|Меньше — больше содержимого; больше — свободнее расположение.
@@ -69,10 +69,10 @@ Dark|深色|深色|ダーク|다크|Тёмная
 Compact|紧凑|緊密|コンパクト|작게|Компактная
 Comfortable|适中|適中|標準|보통|Обычная
 Spacious|宽松|寬鬆|ゆったり|넓게|Просторная
-Coarse (12.5%)|大幅（12.5%）|大幅（12.5%）|大（12.5%）|크게 (12.5%)|Крупный (12.5%)
-Normal (6.25%)|正常（6.25%）|正常（6.25%）|標準（6.25%）|보통 (6.25%)|Обычный (6.25%)
-Fine (3.13%)|精细（3.13%）|精細（3.13%）|小（3.13%）|작게 (3.13%)|Мелкий (3.13%)
-Extra-Fine (1.56%)|微调（1.56%）|微調（1.56%）|微小（1.56%）|아주 작게 (1.56%)|Очень мелкий (1.56%)
+Coarse (12.5%)|大幅（12.5%）|大幅（12.5%）|大（12.5%）|크게 (12.5%)|Крупный (12,5 %)
+Normal (6.25%)|正常（6.25%）|正常（6.25%）|標準（6.25%）|보통 (6.25%)|Обычный (6,25 %)
+Fine (3.13%)|精细（3.13%）|精細（3.13%）|小（3.13%）|작게 (3.13%)|Мелкий (3,13 %)
+Extra-Fine (1.56%)|微调（1.56%）|微調（1.56%）|微小（1.56%）|아주 작게 (1.56%)|Очень мелкий (1,56 %)
 Default|默认|預設|デフォルト|기본값|По умолчанию
 Speaker|扬声器|揚聲器|スピーカー|스피커|Динамик
 Device|设备|裝置|デバイス|기기|Устройство
@@ -137,7 +137,7 @@ Set as default|设为默认|設為預設|デフォルトに設定|기본값으�
 Cannot hide the default device|无法隐藏默认设备|無法隱藏預設裝置|デフォルトのデバイスは非表示にできません|기본 기기는 숨길 수 없음|Нельзя скрыть основное устройство
 Hide from main view|在主视图中隐藏|在主畫面中隱藏|メイン画面で非表示|기본 화면에서 숨기기|Скрыть на главной панели
 Show in main view|在主视图中显示|在主畫面中顯示|メイン画面で表示|기본 화면에 표시|Показать на главной панели
-Change icon|更改图标|更改圖像|アイコンを変更|아이콘 변경|Изменить значок
+Change icon|更改图标|更改圖示|アイコンを変更|아이콘 변경|Изменить значок
 Collapse device details|收起设备详情|收合裝置詳細資訊|デバイスの詳細を折りたたむ|기기 세부사항 접기|Свернуть сведения об устройстве
 Expand device details|展开设备详情|展開裝置詳細資訊|デバイスの詳細を展開|기기 세부사항 펼치기|Развернуть сведения об устройстве
 Device inspector|设备检查器|裝置檢查器|デバイスの詳細|기기 정보|Сведения об устройстве
@@ -161,9 +161,9 @@ Software|软件|軟體|ソフトウェア|소프트웨어|Программное
 Use FineTune's software volume|使用 FineTune 软件音量|使用 FineTune 軟體音量|FineTune のソフトウェア音量を使用|FineTune 소프트웨어 음량 사용|Использовать программную громкость FineTune
 Turn on only if the volume slider doesn't work. FineTune remembers this for each device.|仅在音量滑块无效时启用。FineTune 会分别记住每个设备的设置。|僅在音量滑桿無效時啟用。FineTune 會分別記住每個裝置的設定。|音量スライダが機能しない場合のみ有効にしてください。設定はデバイスごとに保存されます。|음량 슬라이더가 작동하지 않을 때만 켜세요. FineTune은 기기별로 설정을 저장합니다.|Включайте, только если ползунок громкости не работает. FineTune сохраняет настройку для каждого устройства.
 Suggested|建议|建議|おすすめ|추천|Рекомендуемые
-Search icons|搜索图标|搜尋圖像|アイコンを検索|아이콘 검색|Поиск значков
+Search icons|搜索图标|搜尋圖示|アイコンを検索|아이콘 검색|Поиск значков
 Restore Default|恢复默认|回復預設|デフォルトに戻す|기본값 복원|Восстановить по умолчанию
-No matching icons|没有匹配的图标|沒有符合的圖像|一致するアイコンはありません|일치하는 아이콘 없음|Подходящие значки не найдены
+No matching icons|没有匹配的图标|沒有符合的圖示|一致するアイコンはありません|일치하는 아이콘 없음|Подходящие значки не найдены
 Connect|连接|連線|接続|연결|Подключить
 Connection timed out|连接超时|連線逾時|接続がタイムアウトしました|연결 시간 초과|Время подключения истекло
 Unknown device|未知设备|未知裝置|不明なデバイス|알 수 없는 기기|Неизвестное устройство
@@ -229,9 +229,9 @@ Loading headphone catalog...|正在加载耳机目录…|正在載入耳機目�
 Type to search headphones|输入以搜索耳机|輸入以搜尋耳機|入力してヘッドフォンを検索|입력하여 헤드폰 검색|Введите название наушников
 FAVORITES|收藏|喜好項目|お気に入り|즐겨찾기|ИЗБРАННОЕ
 No profiles found|未找到配置文件|找不到描述檔|プロファイルが見つかりません|프로필을 찾을 수 없음|Профили не найдены
-Imported|已导入|已輸入|読み込み済み|가져옴|Импортированные
-Import ParametricEQ.txt...|导入 ParametricEQ.txt…|輸入 ParametricEQ.txt…|ParametricEQ.txt を読み込む…|ParametricEQ.txt 가져오기…|Импортировать ParametricEQ.txt…
-Import custom profile|导入自定义配置文件|輸入自訂描述檔|カスタムプロファイルを読み込む|사용자 지정 프로필 가져오기|Импортировать свой профиль
+Imported|已导入|已匯入|読み込み済み|가져옴|Импортированные
+Import ParametricEQ.txt...|导入 ParametricEQ.txt…|匯入 ParametricEQ.txt…|ParametricEQ.txt を読み込む…|ParametricEQ.txt 가져오기…|Импортировать ParametricEQ.txt…
+Import custom profile|导入自定义配置文件|匯入自訂描述檔|カスタムプロファイルを読み込む|사용자 지정 프로필 가져오기|Импортировать свой профиль
 Opens file picker for ParametricEQ.txt files|打开 ParametricEQ.txt 文件选择器|開啟 ParametricEQ.txt 檔案選擇器|ParametricEQ.txt ファイルの選択画面を開きます|ParametricEQ.txt 파일 선택 창 열기|Открывает выбор файлов ParametricEQ.txt
 Select an AutoEQ ParametricEQ.txt file|选择 AutoEQ ParametricEQ.txt 文件|選擇 AutoEQ ParametricEQ.txt 檔案|AutoEQ ParametricEQ.txt ファイルを選択|AutoEQ ParametricEQ.txt 파일 선택|Выберите файл AutoEQ ParametricEQ.txt
 Could not read profile — check file format|无法读取配置文件，请检查文件格式|無法讀取描述檔，請檢查檔案格式|プロファイルを読み込めません。形式を確認してください|프로필을 읽을 수 없습니다. 파일 형식을 확인하세요|Не удалось прочитать профиль — проверьте формат файла
@@ -239,7 +239,7 @@ DEFAULT|默认|預設|デフォルト|기본값|ОСНОВНОЕ
 FineTune needs access to control volume levels for individual applications.|FineTune 需要权限来控制各应用的音量。|FineTune 需要權限來控制各 App 的音量。|アプリごとの音量を調整するためにアクセスが必要です。|앱별 음량 조절을 위해 접근 권한이 필요합니다.|FineTune нужен доступ для управления громкостью отдельных приложений.
 FineTune needs microphone access to capture audio from apps using input-capable devices.|FineTune 需要麦克风权限来捕获使用输入设备的应用音频。|FineTune 需要麥克風權限來擷取使用輸入裝置的 App 音訊。|入力対応デバイスを使うアプリの音声収録にはマイクへのアクセスが必要です。|입력 지원 기기를 사용하는 앱의 오디오 캡처에 마이크 권한이 필요합니다.|FineTune нужен доступ к микрофону для захвата звука приложений с устройствами ввода.
 FineTune uses Bluetooth to connect paired audio devices from the menu bar.|FineTune 使用蓝牙从菜单栏连接已配对的音频设备。|FineTune 使用藍牙從選單列連接已配對的音訊裝置。|メニューバーからペアリング済みのオーディオデバイスに接続するため Bluetooth を使用します。|메뉴 막대에서 페어링된 오디오 기기를 연결하기 위해 Bluetooth를 사용합니다.|FineTune использует Bluetooth для подключения сопряжённых аудиоустройств из строки меню.
-Headphones & Earbuds|头戴式耳机与耳塞|頭戴式耳機與耳塞|ヘッドフォンとイヤフォン|헤드폰 및 이어버드|Наушники и вкладыши
+Headphones & Earbuds|头戴式与耳塞式耳机|頭戴式與耳塞式耳機|ヘッドフォンとイヤフォン|헤드폰 및 이어버드|Наушники и вкладыши
 Speakers|扬声器|揚聲器|スピーカー|스피커|Динамики
 Computers & Displays|电脑与显示器|電腦與顯示器|コンピュータとディスプレイ|컴퓨터 및 디스플레이|Компьютеры и дисплеи
 Microphones|麦克风|麥克風|マイク|마이크|Микрофоны
@@ -251,14 +251,14 @@ Invalid profile URL|配置文件网址无效|描述檔網址無效|プロファ�
 Invalid profile data|配置文件数据无效|描述檔資料無效|プロファイルデータが無効です|잘못된 프로필 데이터|Недопустимые данные профиля
 FineTune Scroll needs Accessibility permission for volume keys and scroll gestures.|FineTune Scroll 需要辅助功能权限来处理音量键和滚轮手势。|FineTune Scroll 需要輔助使用權限來處理音量鍵與滾輪手勢。|音量キーとスクロールジェスチャにはアクセシビリティの許可が必要です。|음량 키와 스크롤 제스처에 손쉬운 사용 권한이 필요합니다.|Для клавиш громкости и жестов прокрутки FineTune Scroll нужен универсальный доступ.
 "%@" disconnected. %lld app(s) switched to %@|“%@”已断开。%lld 个应用已切换至 %@|「%@」已中斷連線。%lld 個 App 已切換至 %@|「%@」が切断されました。%lld 個のアプリを %@ に切り替えました|“%@” 연결이 해제되었습니다. 앱 %lld개가 %@ 기기로 전환되었습니다|«%1$@» отключено. Переключено приложений: %2$lld. Устройство: %3$@
-"%@" is back. %lld app(s) switched back.|“%@”已重新连接。%lld 个应用已切换回该设备。|「%@」已重新連線。%lld 個 App 已切換回該裝置。|「%@」が再接続されました。%lld 個のアプリを元に戻しました。|“%@” 기기가 다시 연결되었습니다. 앱 %lld개가 원래 기기로 전환되었습니다.|«%@» снова подключено. Вернулись к нему приложений: %lld.
+"%@" is back. %lld app(s) switched back.|“%@”已重新连接。%lld 个应用已切换回该设备。|「%@」已重新連線。%lld 個 App 已切換回該裝置。|「%@」が再接続されました。%lld 個のアプリを元に戻しました。|“%@” 기기가 다시 연결되었습니다. 앱 %lld개가 원래 기기로 전환되었습니다.|Снова подключено: «%@». Приложений переключено обратно: %lld.
 %lld app(s) switched to "%@"|%lld 个应用已切换至“%@”|%lld 個 App 已切換至「%@」|%lld 個のアプリを「%@」に切り替えました|앱 %lld개가 “%@” 기기로 전환되었습니다|Переключено приложений: %lld. Устройство: «%@»
 %@ (off)|%@（已关闭）|%@（已關閉）|%@（オフ）|%@ (끔)|%@ (выкл.)
 %@ correction profile|%@ 校正配置文件|%@ 校正描述檔|%@ 補正プロファイル|%@ 보정 프로필|Профиль коррекции %@
 %@, muted|%@，已静音|%@，已靜音|%@、消音中|%@, 음소거됨|%@, звук выключен
 %@, unmuted|%@，已取消静音|%@，已取消靜音|%@、消音解除|%@, 음소거 해제됨|%@, звук включён
-%@, muted, volume at %lld percent|%@，已静音，音量 %lld%%|%@，已靜音，音量 %lld%%|%@、消音中、音量 %lld パーセント|%@, 음소거됨, 음량 %lld퍼센트|%@, звук выключен, громкость %lld процентов
-%@, volume %lld percent|%@，音量 %lld%%|%@，音量 %lld%%|%@、音量 %lld パーセント|%@, 음량 %lld퍼센트|%@, громкость %lld процентов
+%@, muted, volume at %lld percent|%@，已静音，音量 %lld%%|%@，已靜音，音量 %lld%%|%@、消音中、音量 %lld パーセント|%@, 음소거됨, 음량 %lld퍼센트|%@, звук выключен, громкость %lld%%
+%@, volume %lld percent|%@，音量 %lld%%|%@，音量 %lld%%|%@、音量 %lld パーセント|%@, 음량 %lld퍼센트|%@, громкость %lld%%
 %@, not controlled by FineTune|%@，未由 FineTune 控制|%@，未由 FineTune 控制|%@、FineTune の制御対象外|%@, FineTune에서 제어하지 않음|%@, не управляется FineTune
 %lld devices|%lld 个设备|%lld 個裝置|%lld 台のデバイス|기기 %lld개|Устройств: %lld
 %lld ignored|已忽略 %lld 个|已忽略 %lld 個|%lld 個を除外中|%lld개 제외됨|Исключено: %lld
@@ -286,7 +286,7 @@ Selected: %@|已选择：%@|已選取：%@|選択中：%@|선택됨: %@|Выбр
 Selected: %lld devices|已选择 %lld 个设备|已選取 %lld 個裝置|%lld 台のデバイスを選択中|기기 %lld개 선택됨|Выбрано устройств: %lld
 Showing %lld of %lld results|显示 %lld 个，共 %lld 个结果|顯示 %lld 個，共 %lld 個結果|%lld 件を表示（全 %lld 件）|결과 %lld개 표시 중 (전체 %lld개)|Показано %lld из %lld результатов
 Version %@ (%@)|版本 %@（%@）|版本 %@（%@）|バージョン %@（%@）|버전 %@ (%@)|Версия %@ (%@)
-Volume %lld percent|音量 %lld%%|音量 %lld%%|音量 %lld パーセント|음량 %lld퍼센트|Громкость %lld процентов
+Volume %lld percent|音量 %lld%%|音量 %lld%%|音量 %lld パーセント|음량 %lld퍼센트|Громкость %lld%%
 Volume boost %@|音量增强 %@|音量增強 %@|音量ブースト %@|음량 증폭 %@|Усиление громкости %@
 Volume boost: %@|音量增强：%@|音量增強：%@|音量ブースト：%@|음량 증폭: %@|Усиление громкости: %@
 Volume:|音量：|音量：|音量：|음량:|Громкость:
@@ -295,7 +295,7 @@ Quit the official FineTune first|请先退出官方 FineTune|請先結束官方 
 FineTune Scroll and FineTune must not process audio at the same time. Quit FineTune, then reopen FineTune Scroll.|FineTune Scroll 和 FineTune 不应同时处理音频。请退出 FineTune，然后重新打开 FineTune Scroll。|FineTune Scroll 與 FineTune 不應同時處理音訊。請結束 FineTune，再重新開啟 FineTune Scroll。|FineTune Scroll と FineTune は同時に音声処理できません。FineTune を終了してから FineTune Scroll を開き直してください。|FineTune Scroll과 FineTune은 동시에 오디오를 처리하면 안 됩니다. FineTune을 종료한 후 FineTune Scroll을 다시 여세요.|FineTune Scroll и FineTune не должны обрабатывать звук одновременно. Закройте FineTune, затем снова откройте FineTune Scroll.
 OK|好|好|OK|확인|ОК
 Headphones|头戴式耳机|頭戴式耳機|ヘッドフォン|헤드폰|Наушники
-Earbuds|耳塞|耳塞|イヤフォン|이어버드|Вкладыши
+Earbuds|耳塞式耳机|耳塞式耳機|イヤフォン|이어버드|Вкладыши
 Hearing|助听设备|助聽裝置|補聴器|보청기|Слуховой аппарат
 Laptop|笔记本电脑|筆記型電腦|ノートパソコン|노트북|Ноутбук
 Display|显示器|顯示器|ディスプレイ|디스플레이|Дисплей
@@ -321,3 +321,5 @@ Tuning|音叉|音叉|音叉|소리굽쇠|Камертон
 Cd|光盘|光碟|CD|CD|Компакт-диск
 Radio|收音机|收音機|ラジオ|라디오|Радио
 Receiver|接收器|接收器|レシーバー|리시버|Ресивер
+Not controlled by FineTune|未由 FineTune 控制|未由 FineTune 控制|FineTune の制御対象外|FineTune에서 제어하지 않음|Не управляется FineTune
+Hip-Hop|嘻哈|嘻哈|ヒップホップ|힙합|Хип-хоп

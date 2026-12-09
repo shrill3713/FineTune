@@ -64,7 +64,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» снова подключено. Вернулись к нему приложений: %lld."
+            "value": "Снова подключено: «%@». Приложений переключено обратно: %lld."
           }
         }
       }
@@ -200,7 +200,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, звук выключен, громкость %lld процентов"
+            "value": "%@, звук выключен, громкость %lld%%"
           }
         }
       }
@@ -302,7 +302,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, громкость %lld процентов"
+            "value": "%@, громкость %lld%%"
           }
         }
       }
@@ -1576,7 +1576,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改圖像"
+            "value": "更改圖示"
           }
         },
         "ja": {
@@ -1866,7 +1866,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Крупный (12.5%)"
+            "value": "Крупный (12,5 %)"
           }
         }
       }
@@ -3304,13 +3304,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "耳塞"
+            "value": "耳塞式耳机"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "耳塞"
+            "value": "耳塞式耳機"
           }
         },
         "ja": {
@@ -3566,7 +3566,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очень мелкий (1.56%)"
+            "value": "Очень мелкий (1,56 %)"
           }
         }
       }
@@ -3702,7 +3702,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Мелкий (3.13%)"
+            "value": "Мелкий (3,13 %)"
           }
         }
       }
@@ -4460,13 +4460,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "头戴式耳机与耳塞"
+            "value": "头戴式与耳塞式耳机"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "頭戴式耳機與耳塞"
+            "value": "頭戴式與耳塞式耳機"
           }
         },
         "ja": {
@@ -4587,6 +4587,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скрыть на главной панели"
+          }
+        }
+      }
+    },
+    "Hip-Hop": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嘻哈"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嘻哈"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヒップホップ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힙합"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хип-хоп"
           }
         }
       }
@@ -4738,7 +4772,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "圖像樣式"
+            "value": "圖示樣式"
           }
         },
         "ja": {
@@ -4840,7 +4874,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "輸入 ParametricEQ.txt…"
+            "value": "匯入 ParametricEQ.txt…"
           }
         },
         "ja": {
@@ -4874,7 +4908,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "輸入自訂描述檔"
+            "value": "匯入自訂描述檔"
           }
         },
         "ja": {
@@ -4908,7 +4942,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已輸入"
+            "value": "已匯入"
           }
         },
         "ja": {
@@ -6608,7 +6642,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有符合的圖像"
+            "value": "沒有符合的圖示"
           }
         },
         "ja": {
@@ -6694,7 +6728,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обычный (6.25%)"
+            "value": "Обычный (6,25 %)"
           }
         }
       }
@@ -6729,6 +6763,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Недоступно в режиме нескольких устройств"
+          }
+        }
+      }
+    },
+    "Not controlled by FineTune": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未由 FineTune 控制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未由 FineTune 控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FineTune の制御対象外"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FineTune에서 제어하지 않음"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не управляется FineTune"
           }
         }
       }
@@ -8682,7 +8750,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "搜尋圖像"
+            "value": "搜尋圖示"
           }
         },
         "ja": {
@@ -10638,7 +10706,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Громкость %lld процентов"
+            "value": "Громкость %lld%%"
           }
         }
       }

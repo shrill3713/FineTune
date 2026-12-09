@@ -489,7 +489,7 @@ private struct PerAppHUD: View {
     private static let barHeight: CGFloat = 4
 
     private var subtitleText: String? {
-        if case .notControlled = content { return "Not controlled by FineTune" }
+        if case .notControlled = content { return String(localized: "Not controlled by FineTune") }
         return nil
     }
 

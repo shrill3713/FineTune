@@ -77,7 +77,7 @@ enum EQPreset: String, CaseIterable, Identifiable {
         case .electronic: return String(localized: "Electronic")
         case .jazz: return String(localized: "Jazz")
         case .classical: return String(localized: "Classical")
-        case .hipHop: return "Hip-Hop"
+        case .hipHop: return String(localized: "Hip-Hop")
         case .rnb: return "R&B"
         case .deep: return String(localized: "Deep")
         case .acoustic: return String(localized: "Acoustic")

@@ -69,7 +69,7 @@ final class BarScrollMonitor {
     isolated deinit {
         timer?.invalidate()
         if let tap { CGEvent.tapEnable(tap: tap, enable: false) }
-        if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
+        EventTapResources.invalidate(tap: tap, source: source)
         for observer in observers { NSWorkspace.shared.notificationCenter.removeObserver(observer) }
     }
 
@@ -122,7 +122,7 @@ final class BarScrollMonitor {
         invalidateHit()
         nextPositionQueryTime = 0
         if let tap { CGEvent.tapEnable(tap: tap, enable: false) }
-        if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
+        EventTapResources.invalidate(tap: tap, source: source)
         tap = nil
         source = nil
     }

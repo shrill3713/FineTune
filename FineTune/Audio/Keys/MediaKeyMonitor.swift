@@ -98,9 +98,7 @@ final class MediaKeyMonitor {
         if let tap = tap {
             CGEvent.tapEnable(tap: tap, enable: false)
         }
-        if let source = runLoopSource {
-            CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)
-        }
+        EventTapResources.invalidate(tap: tap, source: runLoopSource)
         let nc = NSWorkspace.shared.notificationCenter
         for observer in workspaceObservers { nc.removeObserver(observer) }
     }
@@ -225,10 +223,8 @@ final class MediaKeyMonitor {
         if let tap = tap {
             CGEvent.tapEnable(tap: tap, enable: false)
         }
-        if let source = runLoopSource {
-            CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)
-            onRunLoopSourceRemoved?()
-        }
+        EventTapResources.invalidate(tap: tap, source: runLoopSource)
+        if runLoopSource != nil { onRunLoopSourceRemoved?() }
         tap = nil
         runLoopSource = nil
         logger.info("Media key tap removed")

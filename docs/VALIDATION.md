@@ -134,3 +134,5 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 ### Preview 9 user acceptance — 2026-12-09
 
 The user confirmed that Menu bar and Dock scrolling both adjust volume, and scrolling elsewhere no longer changes volume. This confirms the installed Preview 9 bar-boundary correction. Other hardware/layout scenarios in the acceptance checklist remain separate checks. The user explicitly requested that commits and builds remain local; the publication hold remains in effect.
+
+The user additionally tested Zoom and multiple windows and confirmed that both HUD styles always appeared. This records successful HUD visibility in those tested conditions. Full-screen mode, multiple displays, and focus retention were not explicitly specified in this report, so their distinct checklist items remain pending.

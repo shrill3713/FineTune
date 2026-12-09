@@ -1,0 +1,4 @@
+#!/bin/sh
+# FineTune documentation translation check
+root=$(git rev-parse --show-toplevel) || exit 1
+exec python3 "$root/scripts/check_docs_translations.py" --pre-push

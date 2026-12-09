@@ -1,0 +1,52 @@
+{
+  "locales": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "ru": "Русский"
+  },
+  "publishedBranch": "finetune-scroll-preview",
+  "documents": [
+    {
+      "id": "readme",
+      "source": "README.md",
+      "translations": {
+        "zh-CN": "README.zh-CN.md",
+        "zh-TW": "README.zh-TW.md",
+        "ja": "README.ja.md",
+        "ko": "README.ko.md",
+        "ru": "README.ru.md"
+      },
+      "invariantBlocks": [
+        "r00",
+        "r31",
+        "language-nav"
+      ]
+    },
+    {
+      "id": "preview-14",
+      "source": "docs/releases/preview-14.md",
+      "tag": "v1.9.1-scroll-preview.14",
+      "translations": {
+        "zh-CN": "docs/releases/zh-CN/preview-14.md",
+        "zh-TW": "docs/releases/zh-TW/preview-14.md",
+        "ja": "docs/releases/ja/preview-14.md",
+        "ko": "docs/releases/ko/preview-14.md",
+        "ru": "docs/releases/ru/preview-14.md"
+      },
+      "invariantBlocks": [
+        "q15"
+      ],
+      "firstChanges": [
+        "change-7",
+        "change-5",
+        "change-6"
+      ]
+    }
+  ],
+  "archivedReleases": [
+    "preview-12",
+    "preview-13"
+  ]
+}

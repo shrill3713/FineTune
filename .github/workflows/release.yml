@@ -14,6 +14,8 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+      - name: Check documentation translation parity
+        run: python3 scripts/check_docs_translations.py --revision HEAD
       - name: Check translations
         run: python3 scripts/check_localizations.py
       - name: Import Developer ID certificate

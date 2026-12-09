@@ -4,14 +4,27 @@ on:
   push:
     branches: [main, finetune-scroll-preview]
   pull_request:
-    branches: [main]
+    branches: [main, finetune-scroll-preview]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  documentation-translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check complete documentation translations
+        run: python3 scripts/check_docs_translations.py --revision HEAD
+      - name: Test documentation validation and release rendering
+        run: python3 -m unittest discover -s tests -p 'test_docs_translations.py' -v
+      - name: Check application translation catalog
+        run: python3 scripts/check_localizations.py
+
   build-and-test:
+    needs: documentation-translations
     runs-on: macos-26
     timeout-minutes: 15
     steps:
@@ -32,8 +45,12 @@ jobs:
             -project FineTune.xcodeproj \
             -scheme FineTune \
             -configuration Debug \
+            -derivedDataPath build/DerivedData \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGNING_REQUIRED=NO
+
+      - name: Audit compiler-extracted UI translations
+        run: python3 scripts/check_localizations.py --stringsdata build/DerivedData/Build/Intermediates.noindex
 
       - name: Test
         run: |
@@ -41,6 +58,7 @@ jobs:
             -project FineTune.xcodeproj \
             -scheme FineTune \
             -configuration Debug \
+            -derivedDataPath build/DerivedData \
             -skip-testing:FineTuneUITests \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGNING_REQUIRED=NO \

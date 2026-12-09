@@ -1,3 +1,5 @@
+> Archived upstream FineTune documentation. Its downloads install official FineTune, not FineTune Scroll. See [the current fork README](README.md).
+
 <img src="assets/icon.png" width="170" height="170" alt="FineTune app icon" align="left"/>
 
 <h3>FineTune</h3>
@@ -18,7 +20,7 @@ Control the volume of every app independently, boost quiet ones up to 4x, route 
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.upstream.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">

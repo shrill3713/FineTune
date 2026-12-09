@@ -114,7 +114,6 @@ struct GeneralTab: View {
                     }
                 }
                 .labelsHidden()
-                .accessibilityLabel(String(localized: "Language"))
                 .frame(maxWidth: 220)
             }
             if languageSettings.isRestartRequired {

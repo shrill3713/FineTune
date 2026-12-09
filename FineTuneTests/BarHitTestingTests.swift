@@ -4,33 +4,37 @@ import Testing
 
 @Suite("Bar hit testing — self-query isolation")
 struct BarHitTestingTests {
-    @Test("Topmost visible window determines the scoped process, including our HUD")
-    func topmostWindowOwnsQuery() {
-        let point = CGPoint(x: 100, y: 100)
-        let bounds = CGRect(x: 0, y: 0, width: 500, height: 500)
-        let windows = [BarHitTesting.Window(processID: 42, bounds: bounds),
-                       BarHitTesting.Window(processID: 99, bounds: bounds)]
-        #expect(BarHitTesting.targetProcess(at: point, windows: windows, frontmostProcessID: 99) == 42)
-        #expect(BarHitTesting.targetProcess(at: point, windows: windows.reversed(), frontmostProcessID: 42) == 99)
+    @Test("The initial system-wide position lookup enters on the main thread")
+    func positionLookupUsesMainThread() async {
+        let onMain = await Task.detached {
+            await BarHitTesting.resolvePosition { Thread.isMainThread }
+        }.value
+        #expect(onMain)
     }
 
-    @Test("Transparent, unrelated, and unavailable windows fail open")
-    func unknownTargetFailsOpen() {
-        let windows = [BarHitTesting.Window(processID: 42, bounds: CGRect(x: 0, y: 0, width: 500, height: 500), alpha: 0),
-                       BarHitTesting.Window(processID: 99, bounds: CGRect(x: -1000, y: -500, width: 300, height: 400))]
-        #expect(BarHitTesting.targetProcess(at: CGPoint(x: 100, y: 100), windows: windows, frontmostProcessID: 42) == nil)
-        #expect(BarHitTesting.targetProcess(at: CGPoint(x: -900, y: -400), windows: windows, frontmostProcessID: 42) == 99)
-        #expect(BarHitTesting.targetProcess(at: .zero, windows: [], frontmostProcessID: 42) == nil)
+    @Test("Menu bar and Dock bounds reject ordinary content")
+    func barBoundsExcludeScreenContent() {
+        let menu = CGRect(x: 0, y: 0, width: 1512, height: 33)
+        let dock = CGRect(x: 350, y: 900, width: 700, height: 80)
+        #expect(!BarHitTesting.surfaceContainsPointer(CGPoint(x: 700, y: 400), bounds: menu))
+        #expect(!BarHitTesting.surfaceContainsPointer(CGPoint(x: 700, y: 400), bounds: dock))
+        #expect(BarHitTesting.surfaceContainsPointer(CGPoint(x: 700, y: 16), bounds: menu))
+        #expect(BarHitTesting.surfaceContainsPointer(CGPoint(x: 700, y: 940), bounds: dock))
+        for sideDock in [CGRect(x: 0, y: 100, width: 90, height: 800),
+                         CGRect(x: 1422, y: 100, width: 90, height: 800)] {
+            #expect(BarHitTesting.surfaceContainsPointer(CGPoint(x: sideDock.midX, y: 400), bounds: sideDock))
+            #expect(!BarHitTesting.surfaceContainsPointer(CGPoint(x: 700, y: 400), bounds: sideDock))
+        }
     }
 
-    @Test("WindowServer menu backgrounds route to the foreground app, including this app")
-    func menuBarBelongsToForegroundApp() {
-        let windows = [BarHitTesting.Window(processID: 1, bounds: CGRect(x: -1920, y: 0, width: 1920, height: 30),
-                                           isMenuBarBackground: true)]
-        let point = CGPoint(x: -1500, y: 12)
-        #expect(BarHitTesting.targetProcess(at: point, windows: windows, frontmostProcessID: 42) == 42)
-        #expect(BarHitTesting.targetProcess(at: point, windows: windows, frontmostProcessID: 99) == 99)
-        #expect(BarHitTesting.targetProcess(at: point, windows: windows, frontmostProcessID: nil) == nil)
+    @Test("Unknown, invalid, and off-screen bar geometry fails open")
+    func unknownBarGeometryFailsOpen() {
+        #expect(!BarHitTesting.surfaceContainsPointer(.zero, bounds: nil))
+        #expect(!BarHitTesting.surfaceContainsPointer(.zero, bounds: .zero))
+        #expect(!BarHitTesting.surfaceContainsPointer(.zero, bounds: CGRect(x: 0, y: 0, width: CGFloat.infinity, height: 33)))
+        let secondaryMenu = CGRect(x: -1920, y: 0, width: 1920, height: 30)
+        #expect(BarHitTesting.surfaceContainsPointer(CGPoint(x: -1500, y: 15), bounds: secondaryMenu))
+        #expect(!BarHitTesting.surfaceContainsPointer(CGPoint(x: -1500, y: 500), bounds: secondaryMenu))
     }
 
     @Test("A worker's query of this app runs on the main thread")

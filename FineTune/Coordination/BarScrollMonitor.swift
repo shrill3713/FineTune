@@ -15,14 +15,17 @@ nonisolated enum BarScrollPolicy {
 }
 
 private enum ScrollBar: Sendable { case menuBar, dock }
+/// AX handles identify an element; only the correctly routed query reads it.
+private struct AXElementReference: @unchecked Sendable { let value: AXUIElement }
 private struct BarHit: Sendable {
     let point: CGPoint
     let bar: ScrollBar?
     let time: TimeInterval
-    var requiresLocalRetry = false
+    var localRetry: AXElementReference? = nil
 }
 
-/// Foreign AX queries run on a worker; self-queries use the main actor.
+/// Position resolution and self-queries use the main actor; foreign ancestry
+/// walks run on a worker.
 /// No AX query runs inside the synchronous event-tap callback.
 /// A stale/uncertain hit fails open. No guessed screen-edge rectangles are used.
 @Observable @MainActor
@@ -37,6 +40,8 @@ final class BarScrollMonitor {
     private var observers: [NSObjectProtocol] = []
     private var lastHit: BarHit?
     private var queryInFlight = false
+    private var hitGeneration = 0
+    private var nextPositionQueryTime: TimeInterval = 0
     private let worker = DispatchQueue(label: "FineTuneScroll.bar-hit-test", qos: .userInteractive)
     private(set) var isOffline = false
     private var suspended = false
@@ -114,7 +119,8 @@ final class BarScrollMonitor {
     func stop() {
         timer?.invalidate()
         timer = nil
-        lastHit = nil
+        invalidateHit()
+        nextPositionQueryTime = 0
         if let tap { CGEvent.tapEnable(tap: tap, enable: false) }
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
         tap = nil
@@ -123,25 +129,42 @@ final class BarScrollMonitor {
 
     private func sampleBar() {
         guard accessibility.isTrusted else { accessibility.refresh(); reconcile(); return }
-        guard !queryInFlight, let point = CGEvent(source: nil)?.location else { return }
+        let startedAt = ProcessInfo.processInfo.systemUptime
+        guard !queryInFlight, startedAt >= nextPositionQueryTime,
+              let point = CGEvent(source: nil)?.location else { return }
         queryInFlight = true
-        let frontmostProcessID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        let generation = hitGeneration
+        // A scoped application hit test can return its menu bar even over other
+        // screen content, and can miss the Dock. Use the actual system hit test.
+        // Run only this initial lookup on main: it can synchronously enter our UI.
+        let element = BarHitTesting.resolvePosition { () -> AXElementReference? in
+            let system = AXUIElementCreateSystemWide()
+            AXUIElementSetMessagingTimeout(system, 0.01)
+            var value: AXUIElement?
+            guard AXUIElementCopyElementAtPosition(system, Float(point.x), Float(point.y), &value) == .success,
+                  let value else { return nil }
+            return AXElementReference(value: value)
+        }
+        var processID: pid_t = 0
+        guard let element, AXUIElementGetPid(element.value, &processID) == .success else {
+            lastHit = nil
+            queryInFlight = false
+            // Do not repeatedly spend main-thread time querying an unresponsive app.
+            nextPositionQueryTime = startedAt + 0.25
+            return
+        }
+        let targetProcessID = processID
         let ownProcessID = ProcessInfo.processInfo.processIdentifier
         worker.async { [weak self] in
-            guard let processID = BarHitTesting.targetProcess(at: point, frontmostProcessID: frontmostProcessID) else {
-                Task { @MainActor [weak self] in
-                    self?.lastHit = nil
-                    self?.queryInFlight = false
-                }
-                return
-            }
-            BarHitTesting.query(processID: processID, ownProcessID: ownProcessID,
-                                work: { Self.hitTest(point, processID: processID) },
+            BarHitTesting.query(processID: targetProcessID, ownProcessID: ownProcessID,
+                                work: { Self.classify(point, element: element, startedAt: startedAt) },
                                 completion: { [weak self] hit in
-                // A broker (for example Control Center) can return an AX
-                // element owned by this process. Retry that walk locally.
-                self?.lastHit = hit.requiresLocalRetry ? Self.hitTest(point, processID: ownProcessID) : hit
-                self?.queryInFlight = false
+                guard let self else { return }
+                self.queryInFlight = false
+                guard self.hitGeneration == generation else { return }
+                // Brokered ancestry can cross back into this process. Resume
+                // from that exact element, on main, without another position test.
+                self.lastHit = hit.localRetry.map { Self.classify(point, element: $0, startedAt: startedAt) } ?? hit
             })
         }
     }
@@ -167,7 +190,10 @@ final class BarScrollMonitor {
         }
     }
 
-    fileprivate func invalidateHit() { lastHit = nil }
+    fileprivate func invalidateHit() {
+        hitGeneration += 1
+        lastHit = nil
+    }
 
     fileprivate func tapDisabled() {
         // Recreate through the explicit retry action; never repeatedly stall input.
@@ -176,23 +202,16 @@ final class BarScrollMonitor {
         isOffline = isEnabled && accessibility.isTrusted
     }
 
-    nonisolated private static func hitTest(_ point: CGPoint, processID: pid_t) -> BarHit {
-        let start = ProcessInfo.processInfo.systemUptime
-        func result(_ bar: ScrollBar?) -> BarHit { BarHit(point: point, bar: bar, time: start) }
-        // Defense in depth: never enter our own AppKit/SwiftUI AX callbacks
-        // from the worker, even if a future caller bypasses the routing helper.
-        guard processID != ProcessInfo.processInfo.processIdentifier || Thread.isMainThread else { return result(nil) }
-        let application = AXUIElementCreateApplication(processID)
-        AXUIElementSetMessagingTimeout(application, 0.04)
-        var element: AXUIElement?
-        guard AXUIElementCopyElementAtPosition(application, Float(point.x), Float(point.y), &element) == .success,
-              var current = element else { return result(nil) }
+    nonisolated private static func classify(_ point: CGPoint, element: AXElementReference,
+                                              startedAt: TimeInterval) -> BarHit {
+        func result(_ bar: ScrollBar?) -> BarHit { BarHit(point: point, bar: bar, time: startedAt) }
+        var current = element.value
         var candidate: ScrollBar?
         for _ in 0..<14 {
             var owner: pid_t = 0
             guard AXUIElementGetPid(current, &owner) == .success else { return result(nil) }
             if owner == ProcessInfo.processInfo.processIdentifier && !Thread.isMainThread {
-                return BarHit(point: point, bar: nil, time: start, requiresLocalRetry: true)
+                return BarHit(point: point, bar: nil, time: startedAt, localRetry: AXElementReference(value: current))
             }
             AXUIElementSetMessagingTimeout(current, 0.04)
             var roleValue: CFTypeRef?
@@ -209,6 +228,7 @@ final class BarScrollMonitor {
                    (selected as? Bool) == true { return result(nil) }
             }
             if role == "AXMenuBar" {
+                guard BarHitTesting.surfaceContainsPointer(point, bounds: frame(of: current)) else { return result(nil) }
                 var selected: CFTypeRef?
                 if AXUIElementCopyAttributeValue(current, "AXSelectedChildren" as CFString, &selected) == .success,
                    let children = selected as? [AXUIElement], !children.isEmpty { return result(nil) }
@@ -217,7 +237,8 @@ final class BarScrollMonitor {
             if role == "AXList" || role == "AXDockItem" {
                 var pid: pid_t = 0
                 if AXUIElementGetPid(current, &pid) == .success,
-                   NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock" {
+                   NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock",
+                   BarHitTesting.surfaceContainsPointer(point, bounds: frame(of: current)) {
                     candidate = .dock
                 }
             }
@@ -229,6 +250,23 @@ final class BarScrollMonitor {
         }
         return result(nil)
     }
+
+    nonisolated private static func frame(of element: AXUIElement) -> CGRect? {
+        var positionValue: CFTypeRef?
+        var sizeValue: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &positionValue) == .success,
+              AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &sizeValue) == .success,
+              let positionValue, let sizeValue,
+              CFGetTypeID(positionValue) == AXValueGetTypeID(), CFGetTypeID(sizeValue) == AXValueGetTypeID() else { return nil }
+        let positionAX = unsafeBitCast(positionValue, to: AXValue.self)
+        let sizeAX = unsafeBitCast(sizeValue, to: AXValue.self)
+        guard AXValueGetType(positionAX) == .cgPoint, AXValueGetType(sizeAX) == .cgSize else { return nil }
+        var position = CGPoint.zero
+        var size = CGSize.zero
+        guard AXValueGetValue(positionAX, .cgPoint, &position), AXValueGetValue(sizeAX, .cgSize, &size) else { return nil }
+        return CGRect(origin: position, size: size)
+    }
+
 }
 
 private let barScrollCallback: CGEventTapCallBack = { _, type, event, userInfo in

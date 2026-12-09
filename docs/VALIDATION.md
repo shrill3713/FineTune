@@ -130,3 +130,7 @@ Build 3 follow-up verification: the full non-UI suite passed **766 tests**, incl
 - Full non-UI suite passed: **780 tests, zero failures**. All 322 translation keys still pass coverage/placeholder validation.
 - Installed signed universal **FineTune Scroll — Preview 9**, version 1.9.1/build 9, replacing Preview 8 at the canonical Applications path. Archived the previous app and cleaned three generated app/old-DMG copies; official FineTune was unchanged. Binary source is clean commit `83529351a40860fa05ca4331d2796a967d0b217c`. Signature and DMG checksum verified; intentionally unnotarized. Nothing published.
 - Native inspection showed the Preview 9 volume panel, then exercised a pointer-over-header hit and dismissed the popup with Escape. One installed instance remained running with no new crash report during inspection. The installed app's real physical-wheel tests of Menu bar, Dock, and ordinary page content were requested from the user; no pass is inferred until confirmed.
+
+### Preview 9 user acceptance — 2026-12-09
+
+The user confirmed that Menu bar and Dock scrolling both adjust volume, and scrolling elsewhere no longer changes volume. This confirms the installed Preview 9 bar-boundary correction. Other hardware/layout scenarios in the acceptance checklist remain separate checks. The user explicitly requested that commits and builds remain local; the publication hold remains in effect.

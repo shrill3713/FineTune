@@ -15,6 +15,7 @@ A simple utility that lets you adjust volume with your mouse wheel, without open
 4. Turn on **Dock scrolling**, **Menu bar scrolling**, or both. Both are off by default.
 5. Grant **Accessibility** permission when prompted, and recording permission for per-app audio controls. Reopen the app if needed.
 6. Scroll over the visible Dock or Menu bar: up raises volume; down lowers it by 5 percentage points per wheel step.
+7. Use your Mac’s volume keys for finer adjustments. **Media Keys Control** is on by default, with **Extra-Fine (1.56%)** steps.
 
 ## Dock access
 
@@ -53,6 +54,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 4. 开启 **Dock 滚轮控制**、**菜单栏滚轮控制**，或同时开启两者。默认均关闭。
 5. 按提示授予**辅助功能**权限；各应用音频控制还需要录音权限。必要时重新打开应用。
 6. 在可见的 Dock 或菜单栏上滚动：向上提高音量，向下降低音量，每格调整 5 个百分点。
+7. 使用 Mac 的音量键进行更精细的调整。**媒体键控制**默认开启，步进为**微调（1.56%）**。
 
 ## Dock 访问
 
@@ -91,6 +93,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 4. 開啟 **Dock 滾輪控制**、**選單列滾輪控制**，或同時開啟兩者。預設均關閉。
 5. 依提示授予**輔助使用**權限；各應用程式音訊控制還需要錄音權限。必要時重新開啟應用程式。
 6. 在可見的 Dock 或選單列上捲動：向上提高音量，向下降低音量，每格調整 5 個百分點。
+7. 使用 Mac 的音量鍵進行更精細的調整。**媒體鍵控制**預設開啟，步進為**微調（1.56%）**。
 
 ## Dock 存取
 
@@ -129,6 +132,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 4. **Dock でスクロール**、**メニューバーでスクロール**、または両方をオンにします。初期状態では両方オフです。
 5. 求められたら**アクセシビリティ**を許可します。アプリ別の音声制御には録音の許可も必要です。必要に応じてアプリを開き直してください。
 6. 表示中の Dock またはメニューバー上でスクロールします。上で音量が上がり、下で下がります。ホイールの各目盛りにつき 5 ポイント変わります。
+7. Mac の音量キーで細かく調整できます。**メディアキー操作**は初期状態でオンになっており、**微小（1.56%）**刻みで調整します。
 
 ## Dock からの操作
 
@@ -167,6 +171,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 4. **Dock 스크롤**, **메뉴 막대 스크롤** 중 하나 또는 둘 다 켜세요. 기본값은 모두 꺼짐입니다.
 5. 요청 시 **손쉬운 사용** 권한을 허용하세요. 앱별 오디오 제어에는 녹음 권한도 필요합니다. 필요하면 앱을 다시 여세요.
 6. 보이는 Dock이나 메뉴 막대 위에서 스크롤하세요. 위로 올리면 음량이 커지고 아래로 내리면 작아지며, 휠 한 칸마다 5퍼센트포인트씩 조절됩니다.
+7. Mac의 음량 키로 더 세밀하게 조절하세요. **미디어 키 제어**는 기본으로 켜져 있으며 **아주 작게 (1.56%)** 단계로 조절합니다.
 
 ## Dock에서 열기
 
@@ -205,6 +210,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 4. Включите **Прокрутка над Dock**, **Прокрутка над строкой меню** или оба варианта. По умолчанию оба выключены.
 5. Предоставьте разрешение **Универсального доступа** по запросу, а также разрешение на запись для управления звуком отдельных приложений. При необходимости откройте приложение заново.
 6. Прокручивайте над видимым Dock или строкой меню: вверх — громче, вниз — тише, на 5 процентных пунктов за деление колеса.
+7. Для точной регулировки используйте клавиши громкости Mac. **Управление медиаклавишами** включено по умолчанию с шагом **Очень мелкий (1,56 %)**.
 
 ## Доступ через Dock
 

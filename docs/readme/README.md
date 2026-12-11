@@ -16,6 +16,7 @@ A simple utility that lets you adjust volume with your mouse wheel, without open
 4. Turn on **Dock scrolling**, **Menu bar scrolling**, or both. Both are off by default.
 5. Grant **Accessibility** permission when prompted, and recording permission for per-app audio controls. Reopen the app if needed.
 6. Scroll over the visible Dock or Menu bar: up raises volume; down lowers it by 5 percentage points per wheel step.
+7. Use your Mac’s volume keys for finer adjustments. **Media Keys Control** is on by default, with **Extra-Fine (1.56%)** steps.
 
 <!-- l10n:dock -->
 ## Dock access

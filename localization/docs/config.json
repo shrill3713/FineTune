@@ -10,19 +10,15 @@
   "documents": [
     {
       "id": "readme",
-      "source": "README.md",
+      "source": "docs/readme/README.md",
       "translations": {
-        "zh-CN": "README.zh-CN.md",
-        "zh-TW": "README.zh-TW.md",
-        "ja": "README.ja.md",
-        "ko": "README.ko.md",
-        "ru": "README.ru.md"
+        "zh-CN": "docs/readme/README.zh-CN.md",
+        "zh-TW": "docs/readme/README.zh-TW.md",
+        "ja": "docs/readme/README.ja.md",
+        "ko": "docs/readme/README.ko.md",
+        "ru": "docs/readme/README.ru.md"
       },
-      "invariantBlocks": [
-        "r00",
-        "r31",
-        "language-nav"
-      ]
+      "invariantBlocks": []
     },
     {
       "id": "preview-14",
@@ -57,7 +53,8 @@
       },
       "invariantBlocks": [
         "q00",
-        "q15"
+        "q15",
+        "details-close"
       ],
       "firstChanges": [
         "change-7",
@@ -67,6 +64,21 @@
       "title": "FineTune Scroll 1.9.1",
       "binarySource": "d4582ded3862be194731831bdb422dcc0a2d26b4",
       "assetSourceTag": "v1.9.1-scroll-preview.14"
+    },
+    {
+      "id": "usage",
+      "source": "docs/usage/README.md",
+      "translations": {
+        "zh-CN": "docs/usage/README.zh-CN.md",
+        "zh-TW": "docs/usage/README.zh-TW.md",
+        "ja": "docs/usage/README.ja.md",
+        "ko": "docs/usage/README.ko.md",
+        "ru": "docs/usage/README.ru.md"
+      },
+      "invariantBlocks": [
+        "r31",
+        "language-nav"
+      ]
     }
   ],
   "archivedReleases": [

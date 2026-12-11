@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import posixpath
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -82,7 +83,7 @@ def technical(text):
     return Counter(fences), Counter(code), Counter(links), Counter(numbers)
 
 
-def validate(repo):
+def validate(repo, check_generated=True):
     errors = []
     try: config = json.loads(repo.read(CONFIG))
     except (FileNotFoundError, ValueError) as error: return [str(error)]
@@ -138,13 +139,25 @@ def validate(repo):
             for link in LINKS.findall(content):
                 if '://' in link or link.startswith('#') or link.startswith('mailto:'): continue
                 clean = link.split('#')[0]
-                local = str(PurePosixPath(path).parent / clean)
+                local = posixpath.normpath(str(PurePosixPath(path).parent / clean))
                 if not repo.exists(local): errors.append(path + ': missing local link ' + link)
+        for link in LINKS.findall(english):
+            if '://' in link or link.startswith(('#', 'mailto:')): continue
+            local = posixpath.normpath(str(PurePosixPath(source).parent / link.split('#')[0]))
+            if not repo.exists(local): errors.append(source + ': missing local link ' + link)
+    readme = next((d for d in config['documents'] if d['id'] == 'readme'), None)
+    if check_generated and readme and readme['source'] != 'README.md':
+        from render_readme import render_readme
+        try:
+            if repo.read('README.md') != render_readme(repo):
+                errors.append('README.md: generated content is stale; run python3 scripts/render_readme.py')
+        except (FileNotFoundError, ValueError) as error:
+            errors.append('README.md: ' + str(error))
     return sorted(set(errors))
 
 
-def check(repo):
-    errors = validate(repo)
+def check(repo, check_generated=True):
+    errors = validate(repo, check_generated=check_generated)
     if errors: raise ValueError('\n'.join(errors))
 
 

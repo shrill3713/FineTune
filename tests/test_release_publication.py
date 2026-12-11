@@ -91,7 +91,7 @@ class ReleasePublicationTests(unittest.TestCase):
     def test_all_languages_and_assets_publish_together_preserving_preview(self):
         original=self.github.release(self.doc['assetSourceTag'])
         body=render(Repository(ROOT),'1.9.1-scroll')
-        self.assertEqual(body.count('<details>'),5)
+        self.assertEqual(body.count('name="notes-languages"'),6)
         self.assertNotIn('runner allocation',body)
         self.assertEqual(self.publish(body),'https://example.com/stable')
         self.assertEqual(self.github.events,['create','upload','publish'])

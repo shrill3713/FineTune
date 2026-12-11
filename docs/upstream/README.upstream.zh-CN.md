@@ -1,35 +1,35 @@
-> 此文件保留上游 FineTune 的说明；其中的下载链接指向官方 FineTune。FineTune Scroll 请参阅 [简体中文说明](README.zh-CN.md)。
+> 此文件保留上游 FineTune 的说明；其中的下载链接指向官方 FineTune。FineTune Scroll 请参阅 [简体中文说明](../readme/README.zh-CN.md)。
 
-<img src="assets/icon.png" width="170" height="170" alt="FineTune 应用图标" align="left"/>
+<img src="../../assets/icon.png" width="170" height="170" alt="FineTune 应用图标" align="left"/>
 
 <h3>FineTune</h3>
 
 为每一个 App 单独控制音量、把过轻的声音最高放大 4 倍、把音频路由到不同的扬声器，再用 EQ 和耳机曲线把声音调到自己喜欢的样子。常驻菜单栏，免费且开源。
 
-<a href="https://github.com/ronitsingh10/FineTune/releases/latest/download/FineTune.dmg"><img src="assets/download-badge.svg" alt="下载 macOS 版本" height="48"/></a>
+<a href="https://github.com/ronitsingh10/FineTune/releases/latest/download/FineTune.dmg"><img src="../../assets/download-badge.svg" alt="下载 macOS 版本" height="48"/></a>
 
 <br clear="all"/>
 
 <p align="center">
   <a href="https://github.com/ronitsingh10/FineTune/releases/latest"><img src="https://img.shields.io/github/v/release/ronitsingh10/FineTune?style=for-the-badge&labelColor=1c1c1e&color=0A84FF&logo=github&logoColor=white" alt="最新版本"></a>
   <a href="https://github.com/ronitsingh10/FineTune/releases"><img src="https://img.shields.io/github/downloads/ronitsingh10/FineTune/total?style=for-the-badge&labelColor=1c1c1e&color=3a3a3c" alt="下载量"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-3a3a3c?style=for-the-badge&labelColor=1c1c1e" alt="许可证：GPL v3"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-3a3a3c?style=for-the-badge&labelColor=1c1c1e" alt="许可证：GPL v3"></a>
   <a href="https://ko-fi.com/ronitsingh10"><img src="https://img.shields.io/badge/Tip_on_Ko--fi-FF5E5B?style=for-the-badge&labelColor=1c1c1e&logo=ko-fi&logoColor=white" alt="在 Ko-fi 打赏"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-15%2B-3a3a3c?style=for-the-badge&labelColor=1c1c1e&logo=apple&logoColor=white" alt="macOS 15+"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>简体中文</strong>
+  <a href="../../README.md">English</a> · <strong>简体中文</strong>
 </p>
 
 > 本翻译由社区维护，更新可能晚于英文版。最新内容请以 [English README](README.upstream.md) 为准。
 > *This translation is community-maintained and may lag the English version. See the [English README](README.upstream.md) for the most current information.*
 
 <p align="center">
-  <img src="assets/screenshot-main.png" alt="FineTune 弹窗：按 App 控制音量、多设备输出路由（含设备选择浮窗）、AutoEQ 耳机校正以及设备级音量滑块" width="700">
+  <img src="../../assets/screenshot-main.png" alt="FineTune 弹窗：按 App 控制音量、多设备输出路由（含设备选择浮窗）、AutoEQ 耳机校正以及设备级音量滑块" width="700">
 </p>
 <p align="center">
-  <img src="assets/screenshot-eq.png" alt="FineTune：Brave 浏览器一行展开，EQ 面板打开，已选中「Vocal Clarity」预设" width="700">
+  <img src="../../assets/screenshot-eq.png" alt="FineTune：Brave 浏览器一行展开，EQ 面板打开，已选中「Vocal Clarity」预设" width="700">
 </p>
 
 ## 安装
@@ -99,15 +99,15 @@ brew install --cask finetune
 
 ## 文档
 
-- **[AutoEQ 与耳机校正](guide/autoeq.zh-CN.md)** —— 应用来自 [AutoEQ](https://github.com/jaakkopasanen/AutoEq) 项目的频响校正、导入 [EqualizerAPO](https://sourceforge.net/projects/equalizerapo/) 配置，或浏览 [autoeq.app](https://www.autoeq.app/)
-- **[URL Scheme](guide/url-schemes.md)** —— 通过终端、[快捷指令](https://support.apple.com/guide/shortcuts-mac)、[Raycast](https://raycast.com) 或脚本自动化 FineTune
-- **[排查指引](guide/troubleshooting.md)** —— 权限问题、应用未出现、声音异常等
+- **[AutoEQ 与耳机校正](../../guide/autoeq.zh-CN.md)** —— 应用来自 [AutoEQ](https://github.com/jaakkopasanen/AutoEq) 项目的频响校正、导入 [EqualizerAPO](https://sourceforge.net/projects/equalizerapo/) 配置，或浏览 [autoeq.app](https://www.autoeq.app/)
+- **[URL Scheme](../../guide/url-schemes.md)** —— 通过终端、[快捷指令](https://support.apple.com/guide/shortcuts-mac)、[Raycast](https://raycast.com) 或脚本自动化 FineTune
+- **[排查指引](../../guide/troubleshooting.md)** —— 权限问题、应用未出现、声音异常等
 
 ## 参与贡献
 
 - **给本仓库点 Star** —— 帮助更多人发现 FineTune
 - **报告 Bug** —— [新建 issue](https://github.com/ronitsingh10/FineTune/issues)
-- **贡献代码** —— 见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- **贡献代码** —— 见 [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ### 从源码构建
 
@@ -131,4 +131,4 @@ FineTune 永远免费且开源。如果它让你的一天稍微轻松了一点�
 
 ## 许可证
 
-[GPL v3](LICENSE)
+[GPL v3](../../LICENSE)

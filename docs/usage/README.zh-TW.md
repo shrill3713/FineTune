@@ -1,29 +1,11 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
+<!-- source-sha256: 084304336cd19e02ce2e7df490e83c8dcc53e37401f682b4b86e5bd5a99cdb88 -->
 
-<!-- l10n:r00 -->
-# FineTune Scroll
+<!-- l10n:title -->
+# 使用與開發
 
 <!-- l10n:language-nav -->
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
-
-<!-- l10n:r01 -->
-**調整 Mac 音量最快的方式——在選單列或 Dock 上滾動滑鼠滾輪。**
-
-<!-- l10n:r02 -->
-一款簡單的實用工具，無需開啟音量滑桿，只需滾動滑鼠滾輪即可調整音量。基於 FineTune，加入選單列和 Dock 手勢、鍵盤精細調整，以及英文之外的五種 App 介面翻譯。
-
-<!-- l10n:r03 -->
-基於 Ronit Singh 與貢獻者們出色的 **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** 專案建置。
-
-<!-- l10n:r04 -->
-**版本 1.9.1**——[下載已簽署的通用版 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll)。
-
-<!-- l10n:release-build -->
-**下載版本：**本次發布沿用已簽署的預覽版 14 下載檔案，內容未變。App 和安裝程式仍保留預覽版 14 的建置標示，未重新建置。
-
-<!-- l10n:review-notice -->
-**翻譯由機器輔助完成，尚待人工審核。歡迎熟練使用該語言的讀者提出修正。**
 
 <!-- l10n:r05 -->
 ## 功能
@@ -58,23 +40,6 @@
 <!-- l10n:r14 -->
 微調預設值適用於全新安裝、未儲存音量調整幅度的舊設定，以及設定重設。既有已儲存的音量調整幅度會保留。此設定不會改變欄上滑鼠滾輪的調整幅度。
 
-<!-- l10n:r15 -->
-### Dock 存取
-
-<!-- l10n:r16 -->
-- **按一下 Dock 圖示：**在右上方選單列附近開啟各 App 和設備的獨立音量控制。
-- **以右鍵按一下 Dock 圖示 → 設定…：**即使選單列擁擠，也能直接開啟偏好設定。
-- **從音量面板開啟設定：**按一下齒輪，或按 **⌘,**。
-
-<!-- l10n:r17 -->
-### 語言
-
-<!-- l10n:r18 -->
-**設定 → 一般 → 語言**提供系統預設、英語、简体中文、繁體中文、日本語、한국어 和 Русский。更改在重新啟動後生效；可選擇**立即重新啟動**或**稍後**。重新啟動會短暫中斷音訊處理，待生效提示會保留到下次啟動。
-
-<!-- l10n:r19 -->
-系統預設遵循 macOS 的偏好語言，並以英語作為備用語言。選擇器與 macOS 共用 App 專屬語言偏好。重設音訊設定會保留語言選擇。
-
 <!-- l10n:r20 -->
 ## 要求
 
@@ -91,7 +56,7 @@
 執行此分支前，請結束官方 FineTune。兩款 App 可以同時安裝，但不能同時處理音訊。本分支使用獨立的套件識別碼、偏好、設定目錄和 URL 方案（`finetune-scroll://`）。
 
 <!-- l10n:r23 -->
-## 安裝已審核的預覽版
+## 安裝說明
 
 <!-- l10n:r24 -->
 1. 開啟 DMG，將 **FineTune Scroll.app** 拖入**應用程式**。
@@ -124,6 +89,7 @@ AutoEQ 需要連線下載耳機目錄和未快取的描述檔。沒有快取時�
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO build
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO -skip-testing:FineTuneUITests test
 python3 scripts/check_localizations.py
+python3 scripts/render_readme.py
 python3 scripts/check_docs_translations.py
 python3 scripts/install_doc_hooks.py
 python3 scripts/build_preview.py
@@ -140,10 +106,7 @@ python3 scripts/install_preview.py --launch
 README 和版本說明的更改必須同時更新英文和全部五種譯文。發布前請執行 `python3 scripts/check_docs_translations.py`。通過 `python3 scripts/install_doc_hooks.py` 安裝本機推送前檢查；CI 也會執行相同檢查。只能通過經過驗證的文件指令碼生成或發布版本說明。這些檢查能夠發現缺失或過期的內容，但仍需要人工語言審核。
 
 <!-- l10n:r34 -->
-請參閱[上游變更審計](docs/UPSTREAM-CHANGE-AUDIT.md)、[驗證狀態](docs/VALIDATION.md)、[術語表](GLOSSARY.md)和[身分及更新策略決策](docs/adr/0001-independent-fork.md)。
+請參閱[上游變更審計](../UPSTREAM-CHANGE-AUDIT.md)、[驗證狀態](../VALIDATION.md)、[術語表](../GLOSSARY.md)和[身分及更新策略決策](../adr/0001-independent-fork.md)。
 
-<!-- l10n:r35 -->
-## 關於此分支
-
-<!-- l10n:r36 -->
-基於 [Ronit Singh 與貢獻者們的 FineTune](https://github.com/ronitsingh10/FineTune)。FineTune 的音訊控制、EQ、路由和指示器設計均為上游成果。本分支加入欄手勢、在地化及獨立的分發身分。採用 [GPL-3.0](LICENSE) 授權；請保留原始版權和授權聲明。上游功能和相依套件請參閱[上游 README](README.upstream.md)及現有第三方聲明。
+<!-- l10n:review-notice -->
+**翻譯由機器輔助完成，尚待人工審核。歡迎熟練使用該語言的讀者提出修正。**

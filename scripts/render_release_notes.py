@@ -3,19 +3,17 @@
 import argparse
 import json
 from pathlib import Path
-import re
 from check_docs_translations import Repository, check
+from doc_rendering import clean, language_section
 
 
 def render(repo, release):
     check(repo)
     config = json.loads(repo.read('localization/docs/config.json'))
     doc = next(d for d in config['documents'] if d['id'] == release and 'tag' in d)
-    def clean(path):
-        return re.sub(r'^<!-- (?:l10n:.*|doc-language:.*|source-sha256:.*) -->\n?', '', repo.read(path), flags=re.M).strip()
-    body = clean(doc['source'])
+    body = language_section('en', 'English', clean(repo.read(doc['source'])), 'notes-languages')
     for locale, label in config['locales'].items():
-        body += f'\n\n<details>\n<summary>{label}</summary>\n\n{clean(doc["translations"][locale])}\n\n</details>'
+        body += '\n\n' + language_section(locale, label, clean(repo.read(doc['translations'][locale])), 'notes-languages')
     return body + '\n'
 
 

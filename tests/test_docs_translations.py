@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from check_docs_translations import Repository, validate
 from render_release_notes import render
+from render_readme import render_readme
+from doc_rendering import rebase_links
 
 PHRASES = {'zh-CN': '完整的中文翻译。', 'zh-TW': '完整的繁體中文翻譯。',
            'ja': '完全な日本語の翻訳です。', 'ko': '완전한 한국어 번역입니다.', 'ru': 'Полный перевод на русский язык.'}
@@ -119,13 +121,42 @@ class DocumentationParityTests(unittest.TestCase):
     def test_current_release_render_is_complete_and_ordered(self):
         repo = Repository(ROOT)
         body = render(repo, '1.9.1-scroll')
-        self.assertEqual(body.count('<details>'), 5)
-        self.assertEqual(body.count('</details>'), 5)
+        self.assertEqual(body.count('name="notes-languages"'), 6)
+        self.assertEqual(body.count('name="notes-languages" open'), 1)
+        self.assertTrue(body.startswith('<details lang="en" name="notes-languages" open>'))
+        self.assertEqual(body.count('<details>'), 6)  # Nested build details stay collapsed.
+        self.assertEqual(body.count('</details>'), 12)
         for label in ['简体中文','繁體中文','日本語','한국어','Русский']:
             self.assertIn(f'<summary>{label}</summary>', body)
         self.assertNotIn('<!-- l10n:', body)
         self.assertEqual(body.count('16614602ba538ee64379668d0981a045a347f98e8a8fce25531f2182e7fa2955'),6)
         self.assertLess(body.index('- Independent Menu bar'),body.index('- Settings → General → Language'))
         self.assertLess(body.index('- Settings → General → Language'),body.index('- Choose Restart Now'))
+
+    def test_generated_readme_is_current_and_language_ordered(self):
+        repo = Repository(ROOT)
+        body = render_readme(repo)
+        self.assertEqual(body, repo.read('README.md'))
+        self.assertEqual(body.count('name="readme-languages"'), 6)
+        self.assertEqual(body.count('name="readme-languages" open'), 1)
+        labels = ['English', '简体中文', '繁體中文', '日本語', '한국어', 'Русский']
+        positions = [body.index(f'<summary>{label}</summary>') for label in labels]
+        self.assertEqual(positions, sorted(positions))
+        self.assertLess(body.index('## Get started'), body.index('## Dock access'))
+        english = body.split('</details>')[0]
+        self.assertTrue(english.rstrip().endswith('upstream features and dependencies.'))
+        self.assertIn('[GPL-3.0](LICENSE)', body)
+        self.assertIn('(docs/upstream/README.upstream.md)', body)
+
+    def test_stale_generated_readme_fails_validation(self):
+        class StaleReadme(Repository):
+            def read(self, name):
+                return 'Old generated README' if name == 'README.md' else super().read(name)
+        self.assertTrue(any('generated content is stale' in e for e in validate(StaleReadme(ROOT))))
+
+    def test_readme_links_rebase_without_changing_external_or_anchor_links(self):
+        source = '[License](../../LICENSE) [Guide](../usage/README.md#help) [Web](https://example.com) [Here](#help)'
+        self.assertEqual(rebase_links(source, 'docs/readme/README.md'),
+                         '[License](LICENSE) [Guide](docs/usage/README.md#help) [Web](https://example.com) [Here](#help)')
 
 if __name__ == '__main__': unittest.main()

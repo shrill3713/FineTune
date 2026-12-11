@@ -1,29 +1,11 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: 93e28290a661c235630816b1f908b9b30abf6c8a3b29052a982d0554bde219c7 -->
+<!-- source-sha256: 084304336cd19e02ce2e7df490e83c8dcc53e37401f682b4b86e5bd5a99cdb88 -->
 
-<!-- l10n:r00 -->
-# FineTune Scroll
+<!-- l10n:title -->
+# 사용 및 개발
 
 <!-- l10n:language-nav -->
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
-
-<!-- l10n:r01 -->
-**Mac 음량을 가장 빠르게 조절하는 방법—메뉴 막대나 Dock 위에서 스크롤하세요.**
-
-<!-- l10n:r02 -->
-음량 슬라이더를 열지 않고 마우스 휠로 음량을 조절하는 간단한 유틸리티입니다. FineTune을 바탕으로 메뉴 막대와 Dock 제스처, 키보드 미세 조절, 영어 외 다섯 언어의 앱 번역을 제공합니다.
-
-<!-- l10n:r03 -->
-Ronit Singh와 기여자들이 만든 훌륭한 **[FineTune v1.9.0](https://github.com/ronitsingh10/FineTune/tree/v1.9.0)** 프로젝트를 기반으로 합니다.
-
-<!-- l10n:r04 -->
-**버전 1.9.1** — [서명된 유니버설 DMG 다운로드](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll).
-
-<!-- l10n:release-build -->
-**다운로드 빌드:** 이 릴리스는 서명된 미리 보기 14 다운로드를 변경 없이 재사용합니다. 앱과 설치 프로그램에는 미리 보기 14 빌드 표시가 그대로 남아 있으며 다시 빌드하지 않았습니다.
-
-<!-- l10n:review-notice -->
-**번역은 기계의 도움을 받아 작성했으며 아직 사람의 검토를 기다리고 있습니다. 해당 언어에 능숙한 분들의 수정을 환영합니다.**
 
 <!-- l10n:r05 -->
 ## 기능
@@ -58,23 +40,6 @@ Ronit Singh와 기여자들이 만든 훌륭한 **[FineTune v1.9.0](https://gith
 <!-- l10n:r14 -->
 아주 작게 기본값은 새 설치, 저장된 간격이 없는 이전 설정, 설정 초기화에 적용됩니다. 이미 저장한 간격은 유지됩니다. 이 설정은 막대 위의 마우스 휠 조절 간격을 바꾸지 않습니다.
 
-<!-- l10n:r15 -->
-### Dock에서 접근
-
-<!-- l10n:r16 -->
-- **Dock 아이콘 클릭:** 오른쪽 위 메뉴 막대 근처에 앱 및 기기별 음량 컨트롤을 엽니다.
-- **Dock 아이콘 오른쪽 클릭 → 설정…:** 메뉴 막대가 붐벼도 설정을 바로 열 수 있습니다.
-- **음량 패널에서 설정 열기:** 톱니바퀴를 클릭하거나 **⌘,**를 누르세요.
-
-<!-- l10n:r17 -->
-### 언어
-
-<!-- l10n:r18 -->
-**설정 → 일반 → 언어**에서 시스템 기본값, 영어, 简体中文, 繁體中文, 日本語, 한국어, Русский를 선택할 수 있습니다. 변경은 다시 시작한 후 적용되며 **지금 다시 시작** 또는 **나중에**를 선택합니다. 다시 시작하면 오디오 처리가 잠시 중단되고 다시 실행할 때까지 변경 대기 안내가 표시됩니다.
-
-<!-- l10n:r19 -->
-시스템 기본값은 macOS의 선호 언어를 따르며 지원되는 번역이 없으면 영어를 사용합니다. 선택기는 macOS의 앱별 언어 환경설정을 공유합니다. 오디오 설정을 초기화해도 언어는 유지됩니다.
-
 <!-- l10n:r20 -->
 ## 요구 사항
 
@@ -91,7 +56,7 @@ Ronit Singh와 기여자들이 만든 훌륭한 **[FineTune v1.9.0](https://gith
 이 포크를 실행하기 전에 공식 FineTune을 종료하세요. 두 앱을 함께 설치할 수 있지만 동시에 오디오를 처리해서는 안 됩니다. 이 포크는 별도의 번들 ID, 환경설정, 설정 폴더 및 URL 스킴(`finetune-scroll://`)을 사용합니다.
 
 <!-- l10n:r23 -->
-## 검토된 미리 보기 설치
+## 설치 도움말
 
 <!-- l10n:r24 -->
 1. DMG를 열고 **FineTune Scroll.app**을 **응용 프로그램**으로 드래그합니다.
@@ -124,6 +89,7 @@ AutoEQ는 헤드폰 목록과 캐시되지 않은 프로필을 다운로드할 �
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO build
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO -skip-testing:FineTuneUITests test
 python3 scripts/check_localizations.py
+python3 scripts/render_readme.py
 python3 scripts/check_docs_translations.py
 python3 scripts/install_doc_hooks.py
 python3 scripts/build_preview.py
@@ -140,10 +106,7 @@ python3 scripts/install_preview.py --launch
 README와 릴리스 노트를 변경할 때는 영어와 다섯 번역을 함께 업데이트해야 합니다. 게시 전에 `python3 scripts/check_docs_translations.py`를 실행하세요. `python3 scripts/install_doc_hooks.py`로 로컬 푸시 전 검사를 설치할 수 있으며 CI에서도 같은 검사를 실행합니다. 릴리스 노트는 검증을 수행하는 문서 스크립트로만 생성하거나 게시하세요. 이 검사는 누락되거나 오래된 내용을 찾지만 사람의 언어 검토도 필요합니다.
 
 <!-- l10n:r34 -->
-[원본 대비 변경 감사](docs/UPSTREAM-CHANGE-AUDIT.md), [검증 상태](docs/VALIDATION.md), [용어집](GLOSSARY.md), [포크 식별 및 업데이트 정책 결정](docs/adr/0001-independent-fork.md)을 참고하세요.
+[원본 대비 변경 감사](../UPSTREAM-CHANGE-AUDIT.md), [검증 상태](../VALIDATION.md), [용어집](../GLOSSARY.md), [포크 식별 및 업데이트 정책 결정](../adr/0001-independent-fork.md)을 참고하세요.
 
-<!-- l10n:r35 -->
-## 이 포크에 대하여
-
-<!-- l10n:r36 -->
-[Ronit Singh와 기여자들의 FineTune](https://github.com/ronitsingh10/FineTune)을 기반으로 합니다. FineTune의 오디오 제어, EQ, 라우팅, 음량 표시 설계는 원본 프로젝트의 작업입니다. 이 포크는 막대 제스처, 현지화 및 독립적인 배포 식별 정보를 추가합니다. [GPL-3.0](LICENSE) 라이선스를 따르며 원래의 저작권과 라이선스 고지를 유지해야 합니다. 원본 기능과 의존성은 [원본 README](README.upstream.md) 및 기존 타사 고지를 확인하세요.
+<!-- l10n:review-notice -->
+**번역은 기계의 도움을 받아 작성했으며 아직 사람의 검토를 기다리고 있습니다. 해당 언어에 능숙한 분들의 수정을 환영합니다.**

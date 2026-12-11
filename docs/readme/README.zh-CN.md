@@ -1,5 +1,8 @@
 <!-- doc-language: zh-CN -->
-<!-- source-sha256: 2a1de19971f708ea5aae4de731cdaf329ffda08291db43f98d145a9883e95bef -->
+<!-- source-sha256: 446bff6ebd3a5cb19dbe1696351426b263d8c40facd4d798aab3efeb17e033b7 -->
+
+<!-- l10n:icon -->
+<img src="../../assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
 <!-- l10n:intro -->
 **调节 Mac 音量最快的方式——在菜单栏或 Dock 上滚动鼠标滚轮。**

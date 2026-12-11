@@ -23,4 +23,5 @@ def rebase_links(text, source, destination='README.md'):
         target = posixpath.normpath(posixpath.join(posixpath.dirname(source), path))
         relative = posixpath.relpath(target, posixpath.dirname(destination) or '.')
         return match[1] + relative + (separator + fragment if separator else '') + match[3]
-    return re.sub(r'(!?\[[^\]]*\]\()([^\s)]+)(\))', replace, text)
+    text = re.sub(r'(!?\[[^\]]*\]\()([^\s)]+)(\))', replace, text)
+    return re.sub(r'((?:href|src)=["\'])([^"\']+)(["\'])', replace, text)

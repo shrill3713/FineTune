@@ -1,5 +1,8 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: 2a1de19971f708ea5aae4de731cdaf329ffda08291db43f98d145a9883e95bef -->
+<!-- source-sha256: 446bff6ebd3a5cb19dbe1696351426b263d8c40facd4d798aab3efeb17e033b7 -->
+
+<!-- l10n:icon -->
+<img src="../../assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
 <!-- l10n:intro -->
 **Mac 음량을 가장 빠르게 조절하는 방법—메뉴 막대나 Dock 위에서 스크롤하세요.**

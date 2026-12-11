@@ -18,7 +18,9 @@
         "ko": "docs/readme/README.ko.md",
         "ru": "docs/readme/README.ru.md"
       },
-      "invariantBlocks": []
+      "invariantBlocks": [
+        "icon"
+      ]
     },
     {
       "id": "preview-14",

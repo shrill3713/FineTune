@@ -3,6 +3,8 @@
 <details lang="en" name="readme-languages" open>
 <summary>English</summary>
 
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
+
 **The fastest way to adjust your Mac’s volume—scroll over the Menu bar or Dock.**
 
 A simple utility that lets you adjust volume with your mouse wheel, without opening a volume slider. Based on FineTune, with Menu bar and Dock gestures, keyboard fine tuning, and five app translations alongside English.
@@ -41,6 +43,8 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <details lang="zh-Hans" name="readme-languages">
 <summary>简体中文</summary>
+
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
 **调节 Mac 音量最快的方式——在菜单栏或 Dock 上滚动鼠标滚轮。**
 
@@ -81,6 +85,8 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 <details lang="zh-Hant" name="readme-languages">
 <summary>繁體中文</summary>
 
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
+
 **調整 Mac 音量最快的方式——在選單列或 Dock 上滾動滑鼠滾輪。**
 
 一款簡單的實用工具，無需開啟音量滑桿，只需滾動滑鼠滾輪即可調整音量。基於 FineTune，加入選單列和 Dock 手勢、鍵盤精細調整，以及英文之外的五種 App 介面翻譯。
@@ -119,6 +125,8 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <details lang="ja" name="readme-languages">
 <summary>日本語</summary>
+
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
 **Mac の音量を最速で調整する方法。メニューバーや Dock の上でスクロールするだけ。**
 
@@ -159,6 +167,8 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 <details lang="ko" name="readme-languages">
 <summary>한국어</summary>
 
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
+
 **Mac 음량을 가장 빠르게 조절하는 방법—메뉴 막대나 Dock 위에서 스크롤하세요.**
 
 음량 슬라이더를 열지 않고 마우스 휠로 음량을 조절하는 간단한 유틸리티입니다. FineTune을 바탕으로 메뉴 막대와 Dock 제스처, 키보드 미세 조절, 영어 외 다섯 언어의 앱 번역을 제공합니다.
@@ -197,6 +207,8 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <details lang="ru" name="readme-languages">
 <summary>Русский</summary>
+
+<img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
 **Самый быстрый способ изменить громкость Mac — прокрутить колесо над строкой меню или Dock.**
 

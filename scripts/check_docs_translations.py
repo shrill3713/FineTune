@@ -136,12 +136,12 @@ def validate(repo, check_generated=True):
                 for pattern, name in [(r'^#{1,6} ', 'headings'), (r'^\s*(?:- |\d+\. )', 'list items')]:
                     if len(re.findall(pattern, text, re.M)) != len(re.findall(pattern, target, re.M)):
                         errors.append(where + ': incomplete ' + name)
-            for link in LINKS.findall(content):
+            for link in LINKS.findall(content) + HTML_LINKS.findall(content):
                 if '://' in link or link.startswith('#') or link.startswith('mailto:'): continue
                 clean = link.split('#')[0]
                 local = posixpath.normpath(str(PurePosixPath(path).parent / clean))
                 if not repo.exists(local): errors.append(path + ': missing local link ' + link)
-        for link in LINKS.findall(english):
+        for link in LINKS.findall(english) + HTML_LINKS.findall(english):
             if '://' in link or link.startswith(('#', 'mailto:')): continue
             local = posixpath.normpath(str(PurePosixPath(source).parent / link.split('#')[0]))
             if not repo.exists(local): errors.append(source + ': missing local link ' + link)

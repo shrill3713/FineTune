@@ -1,5 +1,8 @@
 <!-- doc-language: en -->
 
+<!-- l10n:icon -->
+<img src="../../assets/icon.png" alt="FineTune Scroll" width="96" height="96">
+
 <!-- l10n:intro -->
 **The fastest way to adjust your Mac’s volume—scroll over the Menu bar or Dock.**
 

@@ -10,10 +10,12 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from check_email_privacy import check_release_text
 from check_docs_translations import Repository, ROOT
 from render_release_notes import render
 
 FIELDS = 'assets,tagName,isDraft,isPrerelease,name,body,url'
+PUBLIC_REPO = 'shrill3713/FineTune'
 
 
 def asset_contents(assets):
@@ -126,7 +128,7 @@ def publish_new_release(github, doc, body, directory, latest=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', required=True)
-    parser.add_argument('--repo', default='shrill3713/FineTune')
+    parser.add_argument('--repo', default=PUBLIC_REPO)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--create-release', action='store_true', help='Create a verified draft from an existing release’s unchanged assets, then publish it')
     parser.add_argument('--assets-dir', type=Path)
@@ -140,6 +142,11 @@ def main():
     body = render(repo, args.release)
     config = json.loads(repo.read('localization/docs/config.json'))
     doc = next(d for d in config['documents'] if d['id'] == args.release and 'tag' in d)
+    try:
+        check_release_text(body, doc.get('title', ''), doc['tag'],
+                           required=not args.dry_run and args.repo.lower() == PUBLIC_REPO.lower())
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
     subprocess.run(['python3', str(ROOT / 'scripts/check_localizations.py')],check=True)
     if args.dry_run: print(body); return
     github = GitHub(args.repo)

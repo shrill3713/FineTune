@@ -1,4 +1,13 @@
 #!/bin/sh
 # FineTune documentation translation check
 root=$(git rev-parse --show-toplevel) || exit 1
-exec python3 "$root/scripts/check_docs_translations.py" --pre-push
+updates=$(cat) || exit 1
+if [ -z "$updates" ]; then
+    exit 0
+fi
+checker="$(dirname "$0")/check_email_privacy.py"
+if [ ! -f "$checker" ]; then
+    checker="$root/scripts/check_email_privacy.py"
+fi
+printf '%s\n' "$updates" | python3 "$checker" --pre-push || exit 1
+printf '%s\n' "$updates" | python3 "$root/scripts/check_docs_translations.py" --pre-push

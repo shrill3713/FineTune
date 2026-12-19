@@ -12,6 +12,8 @@ Current public product text is maintained in English, Simplified Chinese (`zh-CN
 
 ## Release-note publication
 
+Set up email privacy in each checkout used to publish to `shrill3713/FineTune`. Configure the verified GitHub `noreply` address as the repository-local `user.email`, run `python3 scripts/check_email_privacy.py --setup` in a private terminal, and install the hooks with `python3 scripts/install_doc_hooks.py`. Setup accepts the previous email through a hidden prompt and stores a fingerprint in local Git configuration. The hooks verify both commit identities and check outgoing commit and tag metadata. Use the release publisher below so it checks the release text before sending it to GitHub. Refer to any match as “the previous email address” in notes, logs, and support requests.
+
 `python3 scripts/render_release_notes.py --release preview-14 --revision HEAD --output /tmp/preview-14-notes.md` validates all registered documentation before generating six complete expandable language sections, with English open by default. Build and integrity details remain collapsed within each current-release language section. Rendering preserves the configured language order and the required leading changes: scrolling, language selection, restart behavior.
 
 After pushing the complete committed documentation, run `python3 scripts/publish_release_notes.py --release preview-14 --repo shrill3713/FineTune`. It requires a clean checkout, validates the committed content and app catalogs, verifies that the fork's public branch matches that commit, and updates the existing release body in one operation. The default mode does not create releases, change tags, upload assets, or rebuild the app. Its dry-run mode renders without a network mutation.

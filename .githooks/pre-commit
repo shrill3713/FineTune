@@ -1,0 +1,8 @@
+#!/bin/sh
+# FineTune commit email privacy check
+checker="$(dirname "$0")/check_email_privacy.py"
+if [ ! -f "$checker" ]; then
+    root=$(git rev-parse --show-toplevel) || exit 1
+    checker="$root/scripts/check_email_privacy.py"
+fi
+exec python3 "$checker" --commit

@@ -98,6 +98,7 @@ class DocumentationParityTests(unittest.TestCase):
         # Exercise the real hook entry point with exactly the revision Git sends.
         (self.root / 'scripts').mkdir()
         shutil.copy(ROOT / 'scripts/check_docs_translations.py', self.root / 'scripts')
+        shutil.copy(ROOT / 'scripts/check_email_privacy.py', self.root / 'scripts')
         hook = self.root / 'pre-push'
         shutil.copy(ROOT / '.githooks/pre-push', hook)
         def push_check(revision):

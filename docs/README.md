@@ -4,7 +4,7 @@
 
 The guides cover installation help, keyboard fine tuning, permissions, offline use, manual updates, and local builds.
 
-- [Current release notes](releases/1.9.1-scroll.md) · [All downloads](https://github.com/shrill3713/FineTune/releases)
+- [FineTune Scroll 1.9.2 release notes](releases/1.9.2-scroll.md) · [Latest download](https://github.com/shrill3713/FineTune/releases/latest)
 - [Troubleshooting](../guide/troubleshooting.md) · [AutoEQ](../guide/autoeq.md) · [URL schemes](../guide/url-schemes.md)
 - [Contributing](../CONTRIBUTING.md) · [Terminology](GLOSSARY.md)
 - [Validation](VALIDATION.md) · [Upstream change audit](UPSTREAM-CHANGE-AUDIT.md)

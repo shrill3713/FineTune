@@ -5,19 +5,21 @@
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**The fastest way to adjust your Mac’s volume—scroll over the Menu bar or Dock.**
+**Adjust your Mac’s volume by scrolling over the menu bar or Dock.**
 
-A simple utility that lets you adjust volume with your mouse wheel, without opening a volume slider. Based on FineTune, with Menu bar and Dock gestures, keyboard fine tuning, and five app translations alongside English.
+FineTune Scroll supports smooth two-finger trackpad scrolling and mouse-wheel volume steps. Based on FineTune, it also offers keyboard fine tuning and five app translations alongside English.
 
 ## Get started
 
-1. [Download the DMG](https://github.com/shrill3713/FineTune/releases/latest), open it, and drag **FineTune Scroll.app** into **Applications**.
+1. [Download the DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll), open it, and drag **FineTune Scroll.app** into **Applications**.
 2. Eject the DMG and open **FineTune Scroll**. Quit the official FineTune first.
 3. Right-click the Dock icon → **Settings… → Shortcuts**.
 4. Turn on **Dock scrolling**, **Menu bar scrolling**, or both. Both are off by default.
 5. Grant **Accessibility** permission when prompted, and recording permission for per-app audio controls. Reopen the app if needed.
-6. Scroll over the visible Dock or Menu bar: up raises volume; down lowers it by 5 percentage points per wheel step.
+6. Over the visible Dock or menu bar, swipe vertically with two fingers for smooth volume changes. A mouse wheel adjusts volume by 5 percentage points per step.
 7. Use your Mac’s volume keys for finer adjustments. **Media Keys Control** is on by default, with **Extra-Fine (1.56%)** steps.
+
+**After each upgrade**, quit FineTune Scroll and open **System Settings → Privacy & Security → Accessibility**. Remove the old entry with **−**, then use **+** to add the new app from **Applications**. Enable its switch and reopen FineTune Scroll. Toggling the old entry alone is insufficient.
 
 ## Dock access
 
@@ -31,7 +33,7 @@ Choose **Settings → General → Language**: System Default, English, 简体中
 
 [Latest release](https://github.com/shrill3713/FineTune/releases/latest) · [All releases](https://github.com/shrill3713/FineTune/releases) · [Usage and installation help](docs/usage/README.md) · [Documentation](docs/README.md)
 
-Requires **macOS 15.4 or later** and a discrete mouse wheel. Updates are downloaded manually. See the release notes for installation instructions if macOS blocks the app.
+Requires **macOS 15.4 or later** and a trackpad or mouse wheel. Download updates manually. Earlier release downloads have been removed. If macOS blocks the app, see the 1.9.2 release notes for installation steps.
 
 **Translations are machine-assisted and await human review. Corrections from fluent speakers are welcome.**
 
@@ -46,19 +48,21 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**调节 Mac 音量最快的方式——在菜单栏或 Dock 上滚动鼠标滚轮。**
+**在菜单栏或 Dock 上滚动即可调节 Mac 音量。**
 
-一款简单的实用工具，无需打开音量滑块，只需滚动鼠标滚轮即可调节音量。基于 FineTune，加入菜单栏和 Dock 手势、键盘精细调节，以及英文之外的五种应用界面翻译。
+FineTune Scroll 支持用双指在触控板上平滑调节音量，也支持用鼠标滚轮分格调节。它基于 FineTune，并提供键盘精细调节及英文以外的五种应用界面翻译。
 
 ## 开始使用
 
-1. [下载 DMG](https://github.com/shrill3713/FineTune/releases/latest)，打开后将 **FineTune Scroll.app** 拖入“应用程序”。
+1. [下载 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll)，打开后将 **FineTune Scroll.app** 拖入“应用程序”。
 2. 推出 DMG 并打开 **FineTune Scroll**。请先退出官方 FineTune。
 3. 右键点击 Dock 图标 → **设置… → 快捷键**。
 4. 开启 **Dock 滚轮控制**、**菜单栏滚轮控制**，或同时开启两者。默认均关闭。
 5. 按提示授予**辅助功能**权限；各应用音频控制还需要录音权限。必要时重新打开应用。
-6. 在可见的 Dock 或菜单栏上滚动：向上提高音量，向下降低音量，每格调整 5 个百分点。
+6. 在可见的 Dock 或菜单栏上用双指纵向滑动，即可平滑调节音量。鼠标滚轮每格调节 5 个百分点。
 7. 使用 Mac 的音量键进行更精细的调整。**媒体键控制**默认开启，步进为**微调（1.56%）**。
+
+**每次升级后**，退出 FineTune Scroll，然后打开**系统设置 → 隐私与安全性 → 辅助功能**。点击 **−** 移除旧条目，再点击 **+**，从**应用程序**添加新版本。打开开关后重新启动 FineTune Scroll。仅关闭并重新打开旧条目的开关无法为新版本授权。
 
 ## Dock 访问
 
@@ -72,7 +76,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 [最新版本](https://github.com/shrill3713/FineTune/releases/latest) · [所有版本](https://github.com/shrill3713/FineTune/releases) · [使用与安装帮助](docs/usage/README.md) · [文档](docs/README.md)
 
-需要 **macOS 15.4 或更新版本**及分格鼠标滚轮。更新需手动下载。如果 macOS 阻止打开应用，请参阅发行说明中的安装步骤。
+需要 **macOS 15.4 或更新版本**以及触控板或鼠标滚轮。请手动下载更新。旧版本的下载已移除。如果 macOS 阻止打开应用，请参阅 1.9.2 发行说明中的安装步骤。
 
 **翻译由机器辅助完成，尚待人工审核。欢迎熟练使用该语言的读者提出修正。**
 
@@ -87,19 +91,21 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**調整 Mac 音量最快的方式——在選單列或 Dock 上滾動滑鼠滾輪。**
+**在選單列或 Dock 上捲動即可調整 Mac 音量。**
 
-一款簡單的實用工具，無需開啟音量滑桿，只需滾動滑鼠滾輪即可調整音量。基於 FineTune，加入選單列和 Dock 手勢、鍵盤精細調整，以及英文之外的五種 App 介面翻譯。
+FineTune Scroll 支援用雙指在觸控式軌跡板上平滑調整音量，也支援用滑鼠滾輪分格調整。它基於 FineTune，並提供鍵盤精細調整及英文以外的五種介面翻譯。
 
 ## 開始使用
 
-1. [下載 DMG](https://github.com/shrill3713/FineTune/releases/latest)，開啟後將 **FineTune Scroll.app** 拖入「應用程式」。
+1. [下載 DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll)，開啟後將 **FineTune Scroll.app** 拖入「應用程式」。
 2. 退出 DMG 並開啟 **FineTune Scroll**。請先結束官方 FineTune。
 3. 右鍵點選 Dock 圖示 → **設定… → 快速鍵**。
 4. 開啟 **Dock 滾輪控制**、**選單列滾輪控制**，或同時開啟兩者。預設均關閉。
 5. 依提示授予**輔助使用**權限；各應用程式音訊控制還需要錄音權限。必要時重新開啟應用程式。
-6. 在可見的 Dock 或選單列上捲動：向上提高音量，向下降低音量，每格調整 5 個百分點。
+6. 在可見的 Dock 或選單列上用雙指垂直滑動，即可平滑調整音量。滑鼠滾輪每格調整 5 個百分點。
 7. 使用 Mac 的音量鍵進行更精細的調整。**媒體鍵控制**預設開啟，步進為**微調（1.56%）**。
+
+**每次升級後**，結束 FineTune Scroll，再打開**系統設定 → 隱私權與安全性 → 輔助使用**。按一下 **−** 移除舊項目，再按一下 **+**，從**應用程式**加入新版本。開啟開關後重新啟動 FineTune Scroll。只關閉再開啟舊項目的開關無法授權新版本。
 
 ## Dock 存取
 
@@ -113,7 +119,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 [最新版本](https://github.com/shrill3713/FineTune/releases/latest) · [所有版本](https://github.com/shrill3713/FineTune/releases) · [使用與安裝說明](docs/usage/README.md) · [文件](docs/README.md)
 
-需要 **macOS 15.4 或更新版本**及分格滑鼠滾輪。更新需手動下載。如果 macOS 阻擋開啟應用程式，請參閱發行說明中的安裝步驟。
+需要 **macOS 15.4 或更新版本**以及觸控式軌跡板或滑鼠滾輪。請手動下載更新。舊版本的下載已移除。如果 macOS 阻擋開啟應用程式，請參閱 1.9.2 發行說明的安裝步驟。
 
 **翻譯由機器輔助完成，尚待人工審核。歡迎熟練使用該語言的讀者提出修正。**
 
@@ -128,19 +134,21 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**Mac の音量を最速で調整する方法。メニューバーや Dock の上でスクロールするだけ。**
+**メニューバーや Dock の上でスクロールして Mac の音量を調整できます。**
 
-音量スライダを開かずに、マウスホイールで音量を調整できるシンプルなユーティリティです。FineTune を基に、メニューバーと Dock のジェスチャ、キーボードによる微調整、英語に加えて五つの言語のアプリ翻訳を提供します。
+FineTune Scroll は、トラックパッドでの二本指による滑らかな音量調整と、マウスホイールによる段階式の調整に対応しています。FineTune を基に、キーボードでの微調整と英語以外の五つの言語の翻訳も提供します。
 
 ## 使い始める
 
-1. [DMG をダウンロード](https://github.com/shrill3713/FineTune/releases/latest)して開き、**FineTune Scroll.app** を「アプリケーション」にドラッグします。
+1. [DMG をダウンロード](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll)して開き、**FineTune Scroll.app** を「アプリケーション」にドラッグします。
 2. DMG を取り出し、**FineTune Scroll** を開きます。先に公式 FineTune を終了してください。
 3. Dock アイコンを右クリック → **設定… → ショートカット**。
 4. **Dock でスクロール**、**メニューバーでスクロール**、または両方をオンにします。初期状態では両方オフです。
 5. 求められたら**アクセシビリティ**を許可します。アプリ別の音声制御には録音の許可も必要です。必要に応じてアプリを開き直してください。
-6. 表示中の Dock またはメニューバー上でスクロールします。上で音量が上がり、下で下がります。ホイールの各目盛りにつき 5 ポイント変わります。
+6. 表示中の Dock やメニューバー上で二本指を上下に動かすと、音量を滑らかに調整できます。マウスホイールは一目盛りにつき 5 パーセントポイント調整します。
 7. Mac の音量キーで細かく調整できます。**メディアキー操作**は初期状態でオンになっており、**微小（1.56%）**刻みで調整します。
+
+**アップデートするたびに**、FineTune Scroll を終了し、**システム設定 → プライバシーとセキュリティ → アクセシビリティ**を開いてください。**−** で古い項目を削除し、**+** で**アプリケーション**から新しいアプリを追加します。スイッチをオンにして FineTune Scroll を開き直してください。古い項目のスイッチを切り替えるだけでは、新しいアプリに権限は付与されません。
 
 ## Dock からの操作
 
@@ -154,7 +162,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 [最新リリース](https://github.com/shrill3713/FineTune/releases/latest) · [すべてのリリース](https://github.com/shrill3713/FineTune/releases) · [使い方とインストールのヘルプ](docs/usage/README.md) · [ドキュメント](docs/README.md)
 
-**macOS 15.4 以降**と段階式マウスホイールが必要です。更新は手動でダウンロードします。macOS がアプリをブロックする場合は、リリースノートのインストール手順をご覧ください。
+**macOS 15.4 以降**と、トラックパッドまたはマウスホイールが必要です。更新は手動でダウンロードしてください。旧リリースのダウンロードは削除されました。macOS がアプリをブロックする場合は、1.9.2 のリリースノートにあるインストール手順をご覧ください。
 
 **翻訳には機械支援を使用しており、人による確認はまだ完了していません。各言語に詳しい方からの修正を歓迎します。**
 
@@ -169,19 +177,21 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**Mac 음량을 가장 빠르게 조절하는 방법—메뉴 막대나 Dock 위에서 스크롤하세요.**
+**메뉴 막대나 Dock 위에서 스크롤해 Mac 음량을 조절하세요.**
 
-음량 슬라이더를 열지 않고 마우스 휠로 음량을 조절하는 간단한 유틸리티입니다. FineTune을 바탕으로 메뉴 막대와 Dock 제스처, 키보드 미세 조절, 영어 외 다섯 언어의 앱 번역을 제공합니다.
+FineTune Scroll은 트랙패드의 두 손가락 제스처로 음량을 부드럽게 조절하고, 마우스 휠로 단계별 조절을 지원합니다. FineTune을 바탕으로 키보드 미세 조절과 영어 외 다섯 언어의 번역도 제공합니다.
 
 ## 시작하기
 
-1. [DMG를 다운로드](https://github.com/shrill3713/FineTune/releases/latest)해 열고 **FineTune Scroll.app**을 응용 프로그램으로 드래그하세요.
+1. [DMG를 다운로드](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll)해 열고 **FineTune Scroll.app**을 응용 프로그램으로 드래그하세요.
 2. DMG를 꺼내고 **FineTune Scroll**을 여세요. 먼저 공식 FineTune을 종료하세요.
 3. Dock 아이콘을 오른쪽 클릭 → **설정… → 단축키**.
 4. **Dock 스크롤**, **메뉴 막대 스크롤** 중 하나 또는 둘 다 켜세요. 기본값은 모두 꺼짐입니다.
 5. 요청 시 **손쉬운 사용** 권한을 허용하세요. 앱별 오디오 제어에는 녹음 권한도 필요합니다. 필요하면 앱을 다시 여세요.
-6. 보이는 Dock이나 메뉴 막대 위에서 스크롤하세요. 위로 올리면 음량이 커지고 아래로 내리면 작아지며, 휠 한 칸마다 5퍼센트포인트씩 조절됩니다.
+6. 표시된 Dock이나 메뉴 막대 위에서 두 손가락으로 위아래로 쓸어 음량을 부드럽게 조절하세요. 마우스 휠은 한 칸마다 5퍼센트포인트씩 조절합니다.
 7. Mac의 음량 키로 더 세밀하게 조절하세요. **미디어 키 제어**는 기본으로 켜져 있으며 **아주 작게 (1.56%)** 단계로 조절합니다.
+
+**업그레이드할 때마다** FineTune Scroll을 종료하고 **시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용**을 여세요. **−**로 기존 항목을 제거하고 **+**로 **응용 프로그램**에서 새 앱을 추가하세요. 스위치를 켜고 FineTune Scroll을 다시 여세요. 기존 항목의 스위치를 껐다 켜는 것만으로는 새 앱에 권한이 부여되지 않습니다.
 
 ## Dock에서 열기
 
@@ -195,7 +205,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 [최신 릴리스](https://github.com/shrill3713/FineTune/releases/latest) · [모든 릴리스](https://github.com/shrill3713/FineTune/releases) · [사용 및 설치 도움말](docs/usage/README.md) · [문서](docs/README.md)
 
-**macOS 15.4 이상**과 단계식 마우스 휠이 필요합니다. 업데이트는 수동으로 다운로드합니다. macOS가 앱을 차단하면 릴리스 노트의 설치 안내를 확인하세요.
+**macOS 15.4 이상**과 트랙패드 또는 마우스 휠이 필요합니다. 업데이트는 수동으로 다운로드하세요. 이전 릴리스의 다운로드는 삭제되었습니다. macOS에서 앱을 차단하면 1.9.2 릴리스 노트의 설치 안내를 확인하세요.
 
 **번역은 기계의 도움을 받아 작성했으며 아직 사람의 검토를 기다리고 있습니다. 해당 언어에 능숙한 분들의 수정을 환영합니다.**
 
@@ -210,19 +220,21 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 <img src="assets/icon.png" alt="FineTune Scroll" width="96" height="96">
 
-**Самый быстрый способ изменить громкость Mac — прокрутить колесо над строкой меню или Dock.**
+**Управляйте громкостью Mac прокруткой над строкой меню или Dock.**
 
-Простая утилита для регулировки громкости колёсиком мыши без открытия ползунка. Основана на FineTune и добавляет жесты над строкой меню и Dock, точную настройку с клавиатуры и пять переводов приложения помимо английского.
+FineTune Scroll поддерживает плавную регулировку двумя пальцами на трекпаде и пошаговую регулировку колесом мыши. Утилита основана на FineTune и также предлагает точную настройку с клавиатуры и пять переводов помимо английского.
 
 ## Начало работы
 
-1. [Скачайте DMG](https://github.com/shrill3713/FineTune/releases/latest), откройте его и перетащите **FineTune Scroll.app** в «Программы».
+1. [Скачайте DMG](https://github.com/shrill3713/FineTune/releases/tag/v1.9.2-scroll), откройте его и перетащите **FineTune Scroll.app** в «Программы».
 2. Извлеките DMG и откройте **FineTune Scroll**. Сначала завершите официальный FineTune.
 3. Нажмите правой кнопкой на значок Dock → **Настройки… → Сочетания клавиш**.
 4. Включите **Прокрутка над Dock**, **Прокрутка над строкой меню** или оба варианта. По умолчанию оба выключены.
 5. Предоставьте разрешение **Универсального доступа** по запросу, а также разрешение на запись для управления звуком отдельных приложений. При необходимости откройте приложение заново.
-6. Прокручивайте над видимым Dock или строкой меню: вверх — громче, вниз — тише, на 5 процентных пунктов за деление колеса.
+6. Проведите двумя пальцами вверх или вниз над видимым Dock или строкой меню для плавной регулировки громкости. Каждый щелчок колеса мыши меняет громкость на 5 процентных пунктов.
 7. Для точной регулировки используйте клавиши громкости Mac. **Управление медиаклавишами** включено по умолчанию с шагом **Очень мелкий (1,56 %)**.
+
+**После каждого обновления** завершите FineTune Scroll и откройте **Системные настройки → Конфиденциальность и безопасность → Универсальный доступ**. Удалите прежнюю запись кнопкой **−**, затем добавьте новое приложение из папки **Программы** кнопкой **+**. Включите переключатель и откройте FineTune Scroll заново. Простое переключение прежней записи не выдаёт разрешение новому приложению.
 
 ## Доступ через Dock
 
@@ -236,7 +248,7 @@ Based on [FineTune by Ronit Singh and contributors](https://github.com/ronitsing
 
 [Последний выпуск](https://github.com/shrill3713/FineTune/releases/latest) · [Все выпуски](https://github.com/shrill3713/FineTune/releases) · [Использование и установка](docs/usage/README.md) · [Документация](docs/README.md)
 
-Требуются **macOS 15.4 или новее** и дискретное колесо мыши. Обновления скачиваются вручную. Если macOS блокирует приложение, следуйте инструкции по установке в примечаниях к выпуску.
+Требуются **macOS 15.4 или новее** и трекпад либо колесо мыши. Скачивайте обновления вручную. Загрузки предыдущих выпусков удалены. Если macOS блокирует приложение, следуйте инструкции по установке в примечаниях к выпуску 1.9.2.
 
 **Переводы выполнены с машинной помощью и ещё ожидают проверки человеком. Мы приветствуем исправления от тех, кто свободно владеет соответствующим языком.**
 

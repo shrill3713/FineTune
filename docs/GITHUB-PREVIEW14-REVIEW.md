@@ -2,7 +2,7 @@
 
 **Status: publication approved by the user on 2026-12-09 after testing the final DMG.**
 
-Approved release: [FineTune Scroll 1.9.1 — Preview 14](https://github.com/shrill3713/FineTune/releases/tag/v1.9.1-scroll-preview.14). The repository landing branch is `finetune-scroll-preview`; `main` remains at the upstream baseline. The tag below records the exact binary source, with later documentation-only commits on the landing branch.
+The Preview 14 download was removed from GitHub Releases. Its [source tag](https://github.com/shrill3713/FineTune/tree/v1.9.1-scroll-preview.14) remains available. The repository landing branch is `finetune-scroll-preview`; `main` remains at the upstream baseline. The tag below records the exact binary source, with later documentation-only commits on the landing branch.
 
 ## Approved publication
 

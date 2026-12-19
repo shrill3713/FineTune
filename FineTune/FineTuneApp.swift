@@ -95,7 +95,7 @@ struct FineTuneApp: App {
     @State private var resolver: TargetAppResolver
     @StateObject private var updateManager = UpdateManager()
     @State private var showMenuBarExtra = true
-    @State private var languageSettings = AppLanguageSettings()
+    @State private var languageSettings: AppLanguageSettings
 
     /// Snapshot icon computed at launch from the user's chosen style and the current
     /// default-device volume/mute. The coordinator keeps it in sync afterwards.
@@ -154,6 +154,8 @@ struct FineTuneApp: App {
         let isTestHost = ProcessInfo.processInfo.environment["FINETUNE_TEST_HOST"] == "1"
             || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
             || NSClassFromString("XCTestCase") != nil
+        let preferences = MacOSAppLanguagePreferences()
+        var importedPreferences = false
         if !isTestHost {
             // Never tear down or compete with another FineTune installation's audio taps.
             if NSWorkspace.shared.runningApplications.contains(where: {
@@ -166,7 +168,11 @@ struct FineTuneApp: App {
                 alert.runModal()
                 exit(0)
             }
+            if let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first {
+                importedPreferences = preferences.importLegacyPreferences(from: library.appendingPathComponent("Preferences"))
+            }
         }
+        _languageSettings = State(initialValue: AppLanguageSettings(store: preferences))
         // Install crash handler to clean up aggregate devices on abnormal exit
         if !isTestHost { CrashGuard.install() }
         // Destroy any orphaned aggregate devices from previous crashes
@@ -176,6 +182,7 @@ struct FineTuneApp: App {
             ? FileManager.default.temporaryDirectory.appendingPathComponent("FineTuneScroll-tests-\(UUID().uuidString)")
             : nil
         let settings = SettingsManager(directory: testSettingsDirectory)
+        if importedPreferences { settings.restoreLaunchAtLoginRegistration() }
         let profileManager = AutoEQProfileManager()
         let permission = AudioRecordingPermission()
         let engine = AudioEngine(permission: permission, settingsManager: settings, autoEQProfileManager: profileManager,

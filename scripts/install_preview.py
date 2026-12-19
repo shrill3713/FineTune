@@ -15,7 +15,9 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = Path('/Applications/FineTune Scroll.app')
-FORK_IDS = {'io.github.shrill3713.FineTuneScroll', 'io.github.shrill3713.FineTuneScroll.Development'}
+RELEASE_ID = 'com.finetuneapp.FineTuneScroll'
+LEGACY_RELEASE_ID = 'io.github.shrill3713.FineTuneScroll'
+FORK_IDS = {RELEASE_ID, LEGACY_RELEASE_ID, f'{RELEASE_ID}.Development', f'{LEGACY_RELEASE_ID}.Development'}
 LSREGISTER = '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
 
 
@@ -98,7 +100,7 @@ def main():
     try:
         source = mount / 'FineTune Scroll.app'
         metadata = info(source)
-        assert metadata['CFBundleIdentifier'] == 'io.github.shrill3713.FineTuneScroll'
+        assert metadata['CFBundleIdentifier'] == RELEASE_ID
         assert metadata['CFBundleVersion'] == manifest['build']
         assert metadata['CFBundleDisplayName'] == f'FineTune Scroll — Preview {manifest["build"]}'
         subprocess.run(['codesign', '--verify', '--deep', '--strict', str(source)], check=True)
@@ -107,7 +109,7 @@ def main():
             subprocess.run(['ditto', str(source), str(incoming)], check=True)
             subprocess.run(['codesign', '--verify', '--deep', '--strict', str(incoming)], check=True)
             if DESTINATION.exists():
-                assert info(DESTINATION).get('CFBundleIdentifier') == metadata['CFBundleIdentifier'], 'Unexpected installed app; refusing to replace it'
+                assert info(DESTINATION).get('CFBundleIdentifier') in {RELEASE_ID, LEGACY_RELEASE_ID}, 'Unexpected installed app; refusing to replace it'
                 unregister(DESTINATION)
                 backup = trash(DESTINATION)
             try:

@@ -26,4 +26,3 @@ jobs:
           path: |
             build/preview/*.dmg
             build/preview/SHA256SUMS.txt
-            build/preview/manifest.json

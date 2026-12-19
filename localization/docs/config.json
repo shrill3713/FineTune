@@ -68,6 +68,26 @@
       "assetSourceTag": "v1.9.1-scroll-preview.14"
     },
     {
+      "id": "1.9.2-scroll",
+      "source": "docs/releases/1.9.2-scroll.md",
+      "tag": "v1.9.2-scroll",
+      "translations": {
+        "zh-CN": "docs/releases/zh-CN/1.9.2-scroll.md",
+        "zh-TW": "docs/releases/zh-TW/1.9.2-scroll.md",
+        "ja": "docs/releases/ja/1.9.2-scroll.md",
+        "ko": "docs/releases/ko/1.9.2-scroll.md",
+        "ru": "docs/releases/ru/1.9.2-scroll.md"
+      },
+      "invariantBlocks": [
+        "title"
+      ],
+      "firstChanges": [
+        "change-packaging",
+        "change-trackpad"
+      ],
+      "title": "FineTune Scroll 1.9.2"
+    },
+    {
       "id": "usage",
       "source": "docs/usage/README.md",
       "translations": {

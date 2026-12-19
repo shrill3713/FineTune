@@ -1,5 +1,5 @@
 <!-- doc-language: zh-CN -->
-<!-- source-sha256: 42aa48c6f3cbdd11d8e2ff3195ef7a946e24ae1e92fc2a1289b737cf17feac14 -->
+<!-- source-sha256: 0eb68f5ee284a6edc30cddc1720b6487773337575635803238c0fcdd7146f6cc -->
 
 <!-- l10n:title -->
 # 使用与开发
@@ -103,10 +103,10 @@ python3 scripts/install_preview.py --launch
 ```
 
 <!-- l10n:r32 -->
-打包需要钥匙串中的 Developer ID Application 身份。如果存在多个身份，请将 `SIGNING_IDENTITY` 设为目标证书的哈希值。默认构建包含 Apple Silicon 和 Intel；`--arch arm64` 仅构建 Apple Silicon。打包会把已签名的 DMG、校验和及源代码清单写入 `build/preview/`，**不会上传**任何内容。成功后会删除临时应用副本。本地测试时，`install_preview.py` 会在固定路径替换已安装的应用，把旧预览版和重复生成的应用副本以 ZIP 归档形式移入废纸篓，并在启动前验证签名。运行前请退出所有 FineTune 进程。每个预览版的应用显示名称、关于页面和设置标题都会标明构建编号。此流程不进行公证。
+打包时会对应用和 DMG 进行临时签名。默认构建包含 Apple Silicon 和 Intel 版本。仅构建 Apple Silicon 版本时，请使用 `--arch arm64`。DMG 是 macOS 唯一的安装包格式。打包流程会将 DMG、校验和与构建清单写入 `build/preview/`，并删除临时应用副本。进行本地测试时，`install_preview.py` 会替换固定路径中的应用，将旧的本地副本归档到废纸篓，并在启动前验证签名。运行前请退出所有 FineTune 进程。每个预览版都会在应用名称、关于页面和设置窗口标题中显示构建号。
 
 <!-- l10n:r33 -->
-手动触发的 GitHub 工作流程使用仓库机密 `APPLE_CERTIFICATE_BASE64`、`APPLE_CERTIFICATE_PASSWORD` 和 `KEYCHAIN_PASSWORD` 准备已签名的构建产物，不会发布版本。功能获得确认后，只能发布与产物清单匹配的干净、已打标签的源代码修订版，以及对应的 DMG 和校验和。
+手动触发的 GitHub 工作流会构建并检查临时签名的 DMG，无需 Apple 签名凭据。工作流会生成供审核的文件。功能验收后，请发布来自构建清单所记录的干净、已打标签的源代码版本的 DMG 和校验和。
 
 <!-- l10n:translation-policy -->
 README 和版本说明的更改必须同时更新英文和全部五种译文。发布前请运行 `python3 scripts/check_docs_translations.py`。通过 `python3 scripts/install_doc_hooks.py` 安装本地推送前检查；CI 也会运行相同检查。只能通过经过验证的文档脚本生成或发布版本说明。这些检查能够发现缺失或过期的内容，但仍需要人工语言审核。

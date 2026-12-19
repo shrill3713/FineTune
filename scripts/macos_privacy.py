@@ -22,12 +22,13 @@ CHUNK_SIZE = 1024 * 1024
 def check_payload(path, build_paths=()):
     roots = ("/Users/", "/home/", "/var/root/", "/var/folders/",
              str(Path.home()), *map(str, build_paths))
-    tokens = (*roots, "Developer ID Application:", "Apple Development:", "Apple Distribution:")
-    markers = tuple(token.encode(encoding) for token in tokens if len(token) > 1
+    tokens = (*roots, "Developer ID Application:", "Apple Development:", "Apple Distribution:", "shrill3713")
+    markers = tuple(token.lower().encode(encoding) for token in tokens if len(token) > 1
                     for encoding in ("utf-8", "utf-16-le", "utf-16-be"))
     overlap = max(map(len, markers)) - 1
 
     def inspect(label, data):
+        data = data.lower()
         if any(marker in data for marker in markers):
             raise ValueError(f"Developer identity or local build path in {label}")
 

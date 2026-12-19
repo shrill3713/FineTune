@@ -4,6 +4,8 @@ import SwiftUI
 
 @MainActor
 struct AboutTab: View {
+    @ObservedObject var updateManager: UpdateManager
+
     private var versionShort: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }
@@ -45,16 +47,15 @@ struct AboutTab: View {
                     icon: "heart.fill",
                     hoverIcon: "heart.fill",
                     hoverColor: .pink,
-                    url: DesignTokens.Links.support,
                     isPrimary: true
-                )
+                ) { NSWorkspace.shared.open(DesignTokens.Links.support) }
                 AboutLinkChip(
                     label: String(localized: "Star on GitHub"),
                     icon: "star",
                     hoverIcon: "star.fill",
-                    hoverColor: .yellow,
-                    url: URL(string: "https://github.com/shrill3713/FineTune")!
-                )
+                    hoverColor: .yellow
+                ) { updateManager.openGitHubPage(releases: false) }
+                .disabled(updateManager.isOpeningGitHub)
             }
 
             footer

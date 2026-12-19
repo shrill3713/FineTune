@@ -1,5 +1,5 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: 42aa48c6f3cbdd11d8e2ff3195ef7a946e24ae1e92fc2a1289b737cf17feac14 -->
+<!-- source-sha256: 0eb68f5ee284a6edc30cddc1720b6487773337575635803238c0fcdd7146f6cc -->
 
 <!-- l10n:title -->
 # 사용 및 개발
@@ -103,10 +103,10 @@ python3 scripts/install_preview.py --launch
 ```
 
 <!-- l10n:r32 -->
-패키징하려면 키체인에 Developer ID Application 서명 ID가 있어야 합니다. 여러 개라면 `SIGNING_IDENTITY`를 사용할 인증서 해시로 설정하세요. 기본 빌드에는 Apple Silicon과 Intel이 포함되며 `--arch arm64`는 Apple Silicon만 빌드합니다. 패키징은 서명된 DMG, 체크섬, 소스 매니페스트를 `build/preview/`에 기록하며 **업로드하지 않습니다**. 성공하면 임시 앱 사본을 제거합니다. 로컬 테스트에서 `install_preview.py`는 고정된 응용 프로그램 경로의 앱을 교체하고 이전 미리 보기와 중복 생성된 앱 사본을 ZIP으로 보관하여 휴지통으로 옮기며 실행 전에 서명을 검증합니다. 실행 전 모든 FineTune 프로세스를 종료하세요. 각 미리 보기의 앱 표시 이름, 정보 화면, 설정 제목에는 빌드 번호가 표시됩니다. 공증은 수행하지 않습니다.
+패키징 과정에서 앱과 DMG를 임시 서명합니다. 기본 빌드에는 Apple Silicon 및 Intel이 포함됩니다. Apple Silicon 전용 빌드는 `--arch arm64`를 사용하세요. DMG는 macOS의 유일한 설치 프로그램 형식입니다. 패키징은 DMG, 체크섬, 빌드 매니페스트를 `build/preview/`에 저장하고 임시 앱 복사본을 제거합니다. 로컬 테스트에서는 `install_preview.py`가 고정 경로의 앱을 교체하고 이전 로컬 복사본을 휴지통에 보관하며 실행 전에 서명을 확인합니다. 실행 전에 모든 FineTune 프로세스를 종료하세요. 각 미리보기의 빌드 번호는 앱 이름, 정보 화면, 설정 창 제목에 표시됩니다.
 
 <!-- l10n:r33 -->
-수동으로 실행하는 GitHub 워크플로는 저장소 비밀 `APPLE_CERTIFICATE_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `KEYCHAIN_PASSWORD`를 사용해 서명된 산출물을 준비합니다. 릴리스를 게시하지는 않습니다. 기능이 승인된 후 산출물 매니페스트와 일치하는 깨끗한 태그 소스 리비전과 해당 DMG 및 체크섬만 게시하세요.
+수동으로 실행하는 GitHub 워크플로는 Apple 서명 자격 증명 없이 임시 서명된 DMG를 빌드하고 검증합니다. 워크플로는 검토할 파일을 준비합니다. 기능을 확인한 뒤 매니페스트에 기록된 변경 사항이 없는 태그 리비전에서 빌드한 DMG와 체크섬을 게시하세요.
 
 <!-- l10n:translation-policy -->
 README와 릴리스 노트를 변경할 때는 영어와 다섯 번역을 함께 업데이트해야 합니다. 게시 전에 `python3 scripts/check_docs_translations.py`를 실행하세요. `python3 scripts/install_doc_hooks.py`로 로컬 푸시 전 검사를 설치할 수 있으며 CI에서도 같은 검사를 실행합니다. 릴리스 노트는 검증을 수행하는 문서 스크립트로만 생성하거나 게시하세요. 이 검사는 누락되거나 오래된 내용을 찾지만 사람의 언어 검토도 필요합니다.

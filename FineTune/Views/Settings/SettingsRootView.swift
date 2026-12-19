@@ -59,7 +59,7 @@ struct SettingsRootView: View {
                 .tabItem { Label(String(localized: "Updates"), systemImage: "arrow.triangle.2.circlepath") }
                 .tag(Section.updates)
 
-            AboutTab()
+            AboutTab(updateManager: updateManager)
                 .tabItem { Label(String(localized: "About"), systemImage: "info.circle") }
                 .tag(Section.about)
         }

@@ -102,10 +102,10 @@ python3 scripts/install_preview.py --launch
 ```
 
 <!-- l10n:r32 -->
-Packaging requires a Developer ID Application identity in the keychain. If more than one exists, set `SIGNING_IDENTITY` to its certificate hash. The default build includes Apple Silicon and Intel; `--arch arm64` builds only Apple Silicon. Packaging writes a signed DMG, checksum, and source manifest to `build/preview/` and performs **no upload**. Its temporary app copy is removed after packaging. For local tests, `install_preview.py` replaces the installed app at one fixed path, archives older previews and duplicate generated app copies as ZIPs in Trash, and verifies the signature before launch. Quit all FineTune processes before running it. Each preview has its build number in its app display name, About screen, and Settings title. It does not notarize.
+Packaging signs the app and DMG ad hoc. The default build includes Apple Silicon and Intel. Use `--arch arm64` for Apple Silicon only. The DMG is the only macOS installer format. Packaging writes the DMG, checksum, and build manifest to `build/preview/` and removes the temporary app copy. For local tests, `install_preview.py` replaces the app at its fixed path, archives older local copies in Trash, and verifies the signature before launch. Quit all FineTune processes before running it. Each preview shows its build number in the app name, About screen, and Settings title.
 
 <!-- l10n:r33 -->
-The manually triggered GitHub workflow prepares a signed artifact using `APPLE_CERTIFICATE_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, and `KEYCHAIN_PASSWORD` repository secrets. It does not publish a release. After functionality is approved, publish only a clean, tagged source revision matching the artifact's manifest, together with its DMG and checksum.
+The manually triggered GitHub workflow builds and checks the ad hoc signed DMG without Apple signing credentials. It prepares artifacts for review. After functionality is approved, publish the DMG and checksum from the clean, tagged source revision recorded in the manifest.
 
 <!-- l10n:translation-policy -->
 README and release-note changes must update English and all five translations together. Run `python3 scripts/check_docs_translations.py` before publishing. Install the local pre-push check with `python3 scripts/install_doc_hooks.py`; CI runs the same check. Render or publish release notes only through the validated documentation scripts. These checks detect missing or stale content; human language review is still required.

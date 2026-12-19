@@ -828,6 +828,12 @@ final class SettingsManager {
         }
     }
 
+    func restoreLaunchAtLoginRegistration() {
+        if settings.appSettings.launchAtLogin && SMAppService.mainApp.status == .notRegistered {
+            setLaunchAtLogin(true)
+        }
+    }
+
     /// Returns the actual launch at login status from the system
     var isLaunchAtLoginEnabled: Bool {
         SMAppService.mainApp.status == .enabled

@@ -48,7 +48,7 @@ def main():
             '--entitlements', ROOT / 'FineTune/FineTune.entitlements', app)
         run('codesign', '--verify', '--deep', '--strict', '--verbose=2', app)
         info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
-        assert info['CFBundleIdentifier'] == 'io.github.shrill3713.FineTuneScroll'
+        assert info['CFBundleIdentifier'] == 'com.finetuneapp.FineTuneScroll'
         assert info['CFBundleDisplayName'] == f'FineTune Scroll — Preview {info["CFBundleVersion"]}'
         assert 'SUFeedURL' not in info
         assert info['CFBundleURLTypes'][0]['CFBundleURLSchemes'] == ['finetune-scroll']

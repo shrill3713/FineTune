@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 
@@ -57,6 +58,37 @@ struct MacOSAppLanguagePreferences: AppLanguagePreferenceStore {
     init(defaults: UserDefaults = .standard, domain: String = Bundle.main.bundleIdentifier!) {
         self.defaults = defaults
         self.domain = domain
+    }
+
+    /// Import the prior app's preferences once, while keeping any preferences already set here.
+    @discardableResult
+    func importLegacyPreferences(from directory: URL) -> Bool {
+        let migrationKey = "DidImportFineTuneScrollPreferences"
+        var current = defaults.persistentDomain(forName: domain) ?? [:]
+        guard current[migrationKey] == nil,
+              let filenames = try? FileManager.default.contentsOfDirectory(atPath: directory.path)
+        else { return false }
+
+        // Match the exact old preference domain without putting its personal namespace in the app.
+        let legacyFingerprint = domain.hasSuffix(".Development")
+            ? "caf929eb688353289cbea4cc9966327b57bcd8e4ab09029b9d474fae92a85bb9"
+            : "5b6ceb7c63c4c99e48f76aa3307929a27f9f742c1bf1eb38c75397ccc1c7351d"
+        let legacyDomain = filenames.lazy
+            .filter { $0.hasSuffix(".plist") }
+            .map { String($0.dropLast(".plist".count)) }
+            .first { name in
+                SHA256.hash(data: Data(name.utf8)).map { String(format: "%02x", $0) }.joined() == legacyFingerprint
+            }
+        if let legacyDomain {
+            let file = directory.appendingPathComponent(legacyDomain).appendingPathExtension("plist")
+            guard let data = try? Data(contentsOf: file),
+                  let legacy = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
+            else { return false }
+            current.merge(legacy) { existing, _ in existing }
+        }
+        current[migrationKey] = true
+        defaults.setPersistentDomain(current, forName: domain)
+        return defaults.synchronize()
     }
 
     func readOverride() -> [String]? {

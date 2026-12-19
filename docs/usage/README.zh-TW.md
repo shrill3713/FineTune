@@ -1,5 +1,5 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: 42aa48c6f3cbdd11d8e2ff3195ef7a946e24ae1e92fc2a1289b737cf17feac14 -->
+<!-- source-sha256: 0eb68f5ee284a6edc30cddc1720b6487773337575635803238c0fcdd7146f6cc -->
 
 <!-- l10n:title -->
 # 使用與開發
@@ -103,10 +103,10 @@ python3 scripts/install_preview.py --launch
 ```
 
 <!-- l10n:r32 -->
-打包需要鑰匙圈中的 Developer ID Application 身分。如果存在多個身分，請將 `SIGNING_IDENTITY` 設為目標憑證的雜湊值。預設建置包含 Apple Silicon 和 Intel；`--arch arm64` 僅建置 Apple Silicon。打包會把已簽署的 DMG、檢查碼及原始碼清單寫入 `build/preview/`，**不會上傳**任何內容。成功後會刪除暫存 App 副本。本機測試時，`install_preview.py` 會在固定路徑替換已安裝的 App，把舊預覽版和重複生成的 App 副本以 ZIP 封存形式移入垃圾桶，並在啟動前驗證簽署。執行前請結束所有 FineTune 程序。每個預覽版的 App 顯示名稱、關於頁面和設定標題都會標明建置編號。此流程不進行公證。
+封裝時會對應用程式和 DMG 進行臨時簽署。預設組建包含 Apple Silicon 和 Intel 版本。若只要組建 Apple Silicon 版本，請使用 `--arch arm64`。DMG 是 macOS 唯一的安裝程式格式。封裝流程會將 DMG、總和檢查碼與組建資訊清單寫入 `build/preview/`，並移除暫存的應用程式副本。進行本機測試時，`install_preview.py` 會取代固定位址的應用程式，將舊的本機副本封存到垃圾桶，並在啟動前驗證簽署。執行前請結束所有 FineTune 程序。每個預覽版都會在應用程式名稱、關於畫面與設定視窗標題中顯示組建編號。
 
 <!-- l10n:r33 -->
-手動觸發的 GitHub 工作流程使用倉庫機密 `APPLE_CERTIFICATE_BASE64`、`APPLE_CERTIFICATE_PASSWORD` 和 `KEYCHAIN_PASSWORD` 準備已簽署的建置產物，不會發布版本。功能獲得確認後，只能發布與產物清單相符的乾淨、已打標籤的原始碼修訂版，以及對應的 DMG 和檢查碼。
+手動觸發的 GitHub 工作流程會組建並檢查臨時簽署的 DMG，無需 Apple 簽署憑證。工作流程會產生供審查的檔案。功能驗收後，請發佈組建資訊清單所記載之乾淨且已加上標籤的原始碼版本所產生的 DMG 和總和檢查碼。
 
 <!-- l10n:translation-policy -->
 README 和版本說明的更改必須同時更新英文和全部五種譯文。發布前請執行 `python3 scripts/check_docs_translations.py`。通過 `python3 scripts/install_doc_hooks.py` 安裝本機推送前檢查；CI 也會執行相同檢查。只能通過經過驗證的文件指令碼生成或發布版本說明。這些檢查能夠發現缺失或過期的內容，但仍需要人工語言審核。

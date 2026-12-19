@@ -14,8 +14,8 @@ struct AboutLinkChip: View {
     let icon: String
     let hoverIcon: String
     let hoverColor: Color
-    let url: URL
     var isPrimary: Bool = false
+    let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovered = false
@@ -47,9 +47,7 @@ struct AboutLinkChip: View {
     }
 
     var body: some View {
-        Button {
-            NSWorkspace.shared.open(url)
-        } label: {
+        Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: resolvedIcon)
                     .font(.system(size: 11, weight: .medium))
@@ -88,16 +86,14 @@ struct AboutLinkChip: View {
             icon: "heart.fill",
             hoverIcon: "heart.fill",
             hoverColor: .pink,
-            url: DesignTokens.Links.support,
             isPrimary: true
-        )
+        ) { NSWorkspace.shared.open(DesignTokens.Links.support) }
         AboutLinkChip(
             label: "Star on GitHub",
             icon: "star",
             hoverIcon: "star.fill",
-            hoverColor: .yellow,
-            url: URL(string: "https://github.com/ronitsingh10/FineTune")!
-        )
+            hoverColor: .yellow
+        ) { NSWorkspace.shared.open(URL(string: "https://github.com/ronitsingh10/FineTune")!) }
     }
     .padding(24)
     .frame(width: 520, height: 80)

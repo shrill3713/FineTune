@@ -85,6 +85,32 @@ struct AppLanguageSettingsTests {
         #expect(defaults.persistentDomain(forName: domain)?["AppleLanguages"] == nil)
     }
 
+    @Test func legacyDomainImportsOnceAndKeepsExistingPreferences() throws {
+        let domain = "LanguageMigrationTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: domain))
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(domain)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer {
+            defaults.removePersistentDomain(forName: domain)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        let legacy = [
+            "AppleLanguages": ["ja-JP", "en-AU"],
+            "FineTuneCrossfadeDuration": 2.5
+        ] as [String: Any]
+        let data = try PropertyListSerialization.data(fromPropertyList: legacy, format: .binary, options: 0)
+        try data.write(to: directory.appendingPathComponent("io.github.shrill3713.FineTuneScroll.plist"))
+        defaults.set(1.5, forKey: "FineTuneCrossfadeDuration")
+
+        let store = MacOSAppLanguagePreferences(defaults: defaults, domain: domain)
+        #expect(store.importLegacyPreferences(from: directory))
+        #expect(store.readOverride() == ["ja-JP", "en-AU"])
+        #expect(defaults.double(forKey: "FineTuneCrossfadeDuration") == 1.5)
+        try store.writeOverride(nil)
+        #expect(!store.importLegacyPreferences(from: directory))
+        #expect(store.readOverride() == nil)
+    }
+
     @Test func helperStartsBeforeTerminationAndFailureDoesNotQuit() throws {
         var events: [String] = []
         let relauncher = AppLanguageRelauncher(startHelper: { events.append("helper") },

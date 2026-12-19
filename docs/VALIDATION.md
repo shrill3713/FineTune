@@ -6,9 +6,13 @@ Preview 14 is a public prerelease following the user's functionality confirmatio
 
 All macOS builds, including Debug and Release, must exclude developer-identifying information and build-machine paths. Apply this to the app, nested code, DMG contents, bundled files, metadata, debug information, and app diagnostics. Exclude personal signing identities, developer account and team identifiers, build-machine usernames, and absolute source, Xcode project, or build output paths. Keep provenance, symbols, and build logs in private records outside the app and DMG.
 
-New DMG releases default to ad hoc signing for the app and its nested code. Inspect the finished download for developer identity and build paths. Verify first launch on a separate Mac using Apple's per-app **Open Anyway** flow where permitted. Check that settings survive replacement and that Accessibility access and audio controls work after installation.
+The DMG is the sole installer for new macOS releases, previews, and test downloads. Use ad hoc signing for the DMG, the app, and any nested code. Inspect the finished download for developer identity and build paths. Verify first launch on a separate Mac using Apple's per-app **Open Anyway** flow where permitted. Check that settings survive replacement and that Accessibility access and audio controls work after installation.
 
 `python3 scripts/build_preview.py` and the GitHub preview workflow build and verify the ad hoc signed DMG without a signing certificate. The validation records below describe earlier builds and their original signing.
+
+The handle-free app identity continues to read the existing FineTune Scroll settings file. On first launch, it imports the previous macOS preference domain and restores the saved launch-at-login choice. macOS may ask for Accessibility and protected audio access again. The **Open GitHub Releases** action resolves the public project by repository ID when clicked. GitHub's page still displays the account that owns the repository.
+
+At each preview handoff, confirm the mounted DMG and all architectures passed the privacy and ad hoc signature checks. Check the release notes and outgoing Git metadata for the configured private email fingerprint. Keep the build manifest, symbol files, test results, and local logs in private build records. The release download assets are the DMG and its checksum.
 
 The Xcode app target rejects leaked paths before signing. CI also verifies the signed Debug app. For local Debug builds, use the same compiler settings. Optimizing the Swift packages keeps their debug-only source paths out of the app while preserving the Debug configuration.
 

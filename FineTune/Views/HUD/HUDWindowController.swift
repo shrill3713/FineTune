@@ -283,7 +283,7 @@ final class HUDWindowController: MediaKeyHUDPresenting {
             ctx.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             panel.animator().alphaValue = 0.0
         }, completionHandler: {
-            MainActor.assumeIsolated { panel.orderOut(nil) }
+            MainActor.assumeIsolated({ panel.orderOut(nil) }, file: #fileID)
         })
     }
 

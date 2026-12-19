@@ -2,6 +2,25 @@
 
 Preview 14 is a public prerelease following the user's functionality confirmation. See [the latest stable-readiness checks](STABLE-READINESS-2026-12-09.md) for local fixes and outstanding acceptance work. Older sections below are historical; unchecked hardware scenarios must not be represented as passed.
 
+## macOS build privacy policy
+
+All macOS builds, including Debug and Release, must exclude developer-identifying information and build-machine paths. Apply this to the app, nested code, DMG contents, bundled files, metadata, debug information, and app diagnostics. Exclude personal signing identities, developer account and team identifiers, build-machine usernames, and absolute source, Xcode project, or build output paths. Keep provenance, symbols, and build logs in private records outside the app and DMG.
+
+New DMG releases default to ad hoc signing for the app and its nested code. Inspect the finished download for developer identity and build paths. Verify first launch on a separate Mac using Apple's per-app **Open Anyway** flow where permitted. Check that settings survive replacement and that Accessibility access and audio controls work after installation.
+
+`python3 scripts/build_preview.py` and the GitHub preview workflow build and verify the ad hoc signed DMG without a signing certificate. The validation records below describe earlier builds and their original signing.
+
+The Xcode app target rejects leaked paths before signing. CI also verifies the signed Debug app. For local Debug builds, use the same compiler settings. Optimizing the Swift packages keeps their debug-only source paths out of the app while preserving the Debug configuration.
+
+```sh
+xcodebuild build -project FineTune.xcodeproj -scheme FineTune \
+  -configuration Debug -destination 'generic/platform=macOS' \
+  -derivedDataPath build/DerivedData ENABLE_CODE_COVERAGE=NO \
+  SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE=YES SWIFT_OPTIMIZATION_LEVEL=-O
+python3 scripts/macos_privacy.py build/DerivedData/Build/Products/Debug/FineTune.app \
+  --build-path "$PWD"
+```
+
 ## Current acceptance snapshot — 2026-12-09
 
 Signed, intentionally unnotarized **Preview 14** is installed locally. The duplicate Settings command is fixed: native inspection confirms one entry, including after a controlled cold relaunch. The menu, Command-comma and popup gear open the real Settings window; Dock-action regressions pass. The README credits FineTune v1.9.0 near the top and explains offline functionality and manual downloads. Full available non-UI suite: **792 passed**. All **335 catalog keys** plus three permission prompts pass five-language coverage and placeholder audits. See [Preview 14 validation](LOCAL-VALIDATION-PREVIEW14.md).

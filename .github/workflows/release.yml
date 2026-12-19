@@ -18,24 +18,7 @@ jobs:
         run: python3 scripts/check_docs_translations.py --revision HEAD
       - name: Check translations
         run: python3 scripts/check_localizations.py
-      - name: Import Developer ID certificate
-        env:
-          CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
-          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-        run: |
-          set -euo pipefail
-          certificate="$RUNNER_TEMP/signing.p12"
-          keychain="$RUNNER_TEMP/signing.keychain-db"
-          printf '%s' "$CERTIFICATE_BASE64" | base64 --decode > "$certificate"
-          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
-          security set-keychain-settings -lut 21600 "$keychain"
-          security import "$certificate" -P "$CERTIFICATE_PASSWORD" -k "$keychain" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$keychain"
-          security list-keychains -d user -s "$keychain" login.keychain-db
-          rm -f "$certificate"
-      - name: Build signed, unnotarized DMG
+      - name: Build and verify ad hoc signed DMG
         run: python3 scripts/build_preview.py
       - uses: actions/upload-artifact@v4
         with:
@@ -44,6 +27,3 @@ jobs:
             build/preview/*.dmg
             build/preview/SHA256SUMS.txt
             build/preview/manifest.json
-      - name: Remove temporary keychain
-        if: always()
-        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

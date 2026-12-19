@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		140F6FF7C7CD8F6C1D73121E /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 75DA616DEB24648C4BDE9092 /* KeyboardShortcuts */; };
-		7980FFE92F261AA200AF5F85 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 79SPARK012F0600000008D52 /* Sparkle */; };
 		7988AE522F1CC55900E6D086 /* fineTuneIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7988AE512F1CC55900E6D086 /* fineTuneIcon.icon */; };
 		79B1000B2F35000000000002 /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 79B1000A2F35000000000001 /* IOBluetooth.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		79C80E5A2F12FF510021442B /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 79SNAP0012F0600000008D52A /* SnapshotTesting */; };
@@ -78,7 +77,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				79B1000B2F35000000000002 /* IOBluetooth.framework in Frameworks */,
-				7980FFE92F261AA200AF5F85 /* Sparkle in Frameworks */,
 				79FLUID0012F0600000008D52 /* FluidMenuBarExtra in Frameworks */,
 				140F6FF7C7CD8F6C1D73121E /* KeyboardShortcuts in Frameworks */,
 			);
@@ -143,6 +141,7 @@
 				79A607AB2F05C9E00008D52A /* Sources */,
 				79A607AC2F05C9E00008D52A /* Frameworks */,
 				79A607AD2F05C9E00008D52A /* Resources */,
+				2F568B47174941D1A2B0C003 /* Check macOS build privacy */,
 			);
 			buildRules = (
 			);
@@ -154,7 +153,6 @@
 			name = FineTune;
 			packageProductDependencies = (
 				79FLUID0022F0600000008D52 /* FluidMenuBarExtra */,
-				79SPARK012F0600000008D52 /* Sparkle */,
 				75DA616DEB24648C4BDE9092 /* KeyboardShortcuts */,
 			);
 			productName = FineTune;
@@ -247,7 +245,6 @@
 			packageReferences = (
 				79SNAP0002F0600000008D52A /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 				79FLUID0002F0600000008D52 /* XCRemoteSwiftPackageReference "FluidMenuBarExtra" */,
-				79SPARK002F0600000008D52 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				25AD8733711702DDEA8EAD12 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -286,6 +283,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+        2F568B47174941D1A2B0C003 /* Check macOS build privacy */ = {
+            isa = PBXShellScriptBuildPhase;
+            alwaysOutOfDate = 1;
+            buildActionMask = 2147483647;
+            files = ();
+            inputPaths = ("$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)");
+            name = "Check macOS build privacy";
+            outputPaths = ();
+            runOnlyForDeploymentPostprocessing = 0;
+            shellPath = /bin/sh;
+            shellScript = "set -eu\n/usr/bin/python3 \"$SRCROOT/scripts/macos_privacy.py\" \"$TARGET_BUILD_DIR/$WRAPPER_NAME\" --xcode-payload --build-path \"$SRCROOT\" --build-path \"$BUILD_DIR\" --remove-package-runpath \"$BUILT_PRODUCTS_DIR/PackageFrameworks\"\n";
+        };
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		79A607AB2F05C9E00008D52A /* Sources */ = {
@@ -360,6 +372,8 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_CODE_COVERAGE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -424,6 +438,8 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_CODE_COVERAGE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -451,7 +467,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = fineTuneIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FineTune/FineTune.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				OTHER_CFLAGS = "$(inherited) \"-ffile-prefix-map=$(SRCROOT)=.\"";
+				OTHER_LDFLAGS = "$(inherited) -Wl,-S";
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 14;
@@ -470,7 +491,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.9.1;
-				OTHER_SWIFT_FLAGS = "$(inherited) -D ENABLE_TCC_SPI";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D ENABLE_TCC_SPI -file-prefix-map \"$(SRCROOT)=.\"";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shrill3713.FineTuneScroll.Development;
 				FINETUNE_URL_SCHEME = "finetune-scroll-development";
 				FINETUNE_DISPLAY_NAME = "FineTune Scroll Dev — Build $(CURRENT_PROJECT_VERSION)";
@@ -482,6 +503,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(FINETUNE_DISPLAY_NAME)";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
@@ -492,7 +514,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = fineTuneIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FineTune/FineTune.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				OTHER_CFLAGS = "$(inherited) \"-ffile-prefix-map=$(SRCROOT)=.\"";
+				OTHER_LDFLAGS = "$(inherited) -Wl,-S";
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 14;
@@ -511,7 +538,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.9.1;
-				OTHER_SWIFT_FLAGS = "$(inherited) -D ENABLE_TCC_SPI";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D ENABLE_TCC_SPI -file-prefix-map \"$(SRCROOT)=.\"";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shrill3713.FineTuneScroll;
 				FINETUNE_URL_SCHEME = "finetune-scroll";
 				FINETUNE_DISPLAY_NAME = "FineTune Scroll — Preview $(CURRENT_PROJECT_VERSION)";
@@ -675,14 +702,6 @@
 				minimumVersion = 1.15.0;
 			};
 		};
-		79SPARK002F0600000008D52 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.0.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -700,11 +719,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 79SNAP0002F0600000008D52A /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTesting;
-		};
-		79SPARK012F0600000008D52 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 79SPARK002F0600000008D52 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
 		};
 		C18F337FFBE2D40467959144 /* KeyboardShortcuts */ = {
 			isa = XCSwiftPackageProductDependency;

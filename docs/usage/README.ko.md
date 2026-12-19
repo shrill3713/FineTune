@@ -1,5 +1,5 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: 2e5c97ab604b0da4281a1f770831a6e800702fbb6aee26024c860eb94a1b6505 -->
+<!-- source-sha256: 42aa48c6f3cbdd11d8e2ff3195ef7a946e24ae1e92fc2a1289b737cf17feac14 -->
 
 <!-- l10n:title -->
 # 사용 및 개발
@@ -14,8 +14,8 @@
 아이콘을 포함하여 화면에 표시된 **메뉴 막대** 또는 **Dock** 위에 포인터를 놓으면:
 
 <!-- l10n:r07 -->
-- **위로 스크롤:** 현재 출력 음량을 5퍼센트포인트 높입니다.
-- **아래로 스크롤:** 현재 출력 음량을 5퍼센트포인트 낮춥니다.
+- **위로 스크롤:** 현재 출력 음량을 높입니다.
+- **아래로 스크롤:** 현재 출력 음량을 낮춥니다.
 - **영역 선택:** 메뉴 막대 스크롤, Dock 스크롤 또는 둘 다 켤 수 있습니다.
 - **결과 표시:** 화면 가운데의 클래식 음량 표시 또는 메뉴 막대 근처에서 조작할 수 있는 Tahoe 음량 컨트롤을 선택합니다.
 
@@ -23,7 +23,7 @@
 **설정 → 단축키**에서 제스처를 켜고 요청이 나타나면 손쉬운 사용 접근 권한을 허용하세요. 두 스크롤 옵션은 기본적으로 꺼져 있습니다. 제스처는 현재 macOS 출력을 따르며 FineTune의 하드웨어, DDC 또는 소프트웨어 음량 처리를 사용합니다.
 
 <!-- l10n:r09 -->
-자동으로 숨겨지는 막대는 먼저 표시하세요. 단계식 마우스 휠이 필요하며 트랙패드, 연속·부드러운 스크롤, 관성 스크롤, 가로 스크롤은 제외됩니다. 열려 있는 메뉴와 Dock 패널은 일반 스크롤 동작을 유지합니다. 막대 감지가 불확실하면 스크롤을 그대로 통과시키므로 첫 스크롤 전에 포인터를 잠시 멈춰 주세요. 음량 피드백은 macOS의 **음량을 변경할 때 피드백 재생** 설정을 따릅니다.
+자동으로 숨겨지는 막대는 먼저 표시하세요. 트랙패드에서 두 손가락을 위아래로 쓸면 움직인 거리에 따라 음량이 부드럽게 바뀌고 손가락을 떼면 멈춥니다. 단계식 마우스 휠은 한 칸마다 5퍼센트포인트씩 조절합니다. 가로 스크롤과 관성 스크롤은 그대로 전달됩니다. 열려 있는 메뉴와 Dock 패널은 일반 스크롤 동작을 유지합니다. 막대 감지가 불확실하면 스크롤을 그대로 통과시키므로 첫 스크롤 전에 포인터를 잠시 멈춰 주세요. 음량 피드백은 macOS의 **음량을 변경할 때 피드백 재생** 설정을 따릅니다.
 
 <!-- l10n:r10 -->
 ### 키보드 미세 조절
@@ -45,7 +45,7 @@
 
 <!-- l10n:r21 -->
 - macOS **15.4 이상**.
-- 단계식 휠 이벤트를 보내는 마우스. 일부 부드러운 스크롤 마우스는 제외됩니다.
+- 트랙패드 또는 휠 이벤트를 보내는 마우스.
 - 막대 제스처 및 미디어 키 가로채기에는 손쉬운 사용 권한이 필요합니다.
 - FineTune의 앱별 오디오 처리에는 오디오 녹음 권한이 필요합니다.
 
@@ -66,11 +66,11 @@
 5. **설정 → 단축키**에서 원하는 제스처를 켜고 요청이 나타나면 손쉬운 사용 접근 권한을 허용하세요. 필요하면 권한을 허용한 뒤 앱을 종료하고 다시 여세요.
 6. HDMI 출력의 슬라이더가 작동하지 않으면 해당 기기 세부 정보에서 FineTune의 소프트웨어 음량 제어를 켜세요.
 
-**업그레이드 후 Dock이나 메뉴 막대에서 스크롤이 작동하지 않으면** macOS에 이전 버전의 손쉬운 사용 항목이 남아 있을 수 있습니다. 새 버전에 권한을 다시 부여하세요.
+**업그레이드할 때마다** 손쉬운 사용 목록에서 FineTune Scroll을 제거한 뒤 다시 추가하세요. 기존 스위치를 껐다 켜도 새 빌드에는 권한이 부여되지 않습니다.
 
 1. **FineTune Scroll**을 종료하고 **시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용**을 엽니다.
 2. **FineTune Scroll**을 선택하고 **−**를 클릭합니다. **+**를 클릭하여 **응용 프로그램**에서 **FineTune Scroll.app**을 선택한 다음 스위치를 켭니다.
-3. FineTune Scroll을 다시 엽니다. **설정 → 단축키**에서 제스처가 켜져 있는지 확인하고, 표시된 Dock과 메뉴 막대 위에서 마우스 휠을 돌려 봅니다.
+3. FineTune Scroll을 다시 엽니다. **설정 → 단축키**에서 제스처가 켜져 있는지 확인하고, 표시된 Dock과 메뉴 막대 위에서 트랙패드나 마우스 휠로 스크롤해 봅니다.
 
 <!-- l10n:r25 -->
 자동 업데이트는 꺼져 있습니다. 소스와 버전별 다운로드는 [포크 저장소](https://github.com/shrill3713/FineTune) 및 [GitHub 릴리스](https://github.com/shrill3713/FineTune/releases)에 있습니다. 앱의 다운로드 탭은 이 릴리스 페이지를 열며 원본 FineTune 업데이트를 설치하지 않습니다.
@@ -93,7 +93,7 @@ AutoEQ는 헤드폰 목록과 캐시되지 않은 프로필을 다운로드할 �
 <!-- l10n:r31 -->
 ```sh
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO build
-xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO -skip-testing:FineTuneUITests test
+xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO -skip-testing:FineTuneUITests test
 python3 scripts/check_localizations.py
 python3 scripts/render_readme.py
 python3 scripts/check_docs_translations.py

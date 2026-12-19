@@ -63,7 +63,10 @@ def main():
             'If blocked by macOS, dismiss the message, open System Settings > Privacy & Security,\n'
             'choose Open Anyway for FineTune Scroll, then confirm Open. Repeat for the DMG if needed.\n'
             'Enable gestures in Settings > Shortcuts and grant Accessibility access when prompted.\n'
-            'Only discrete mouse wheels are supported. Hidden bars must be revealed first.\n'
+            'After each upgrade, quit FineTune Scroll and open System Settings > Privacy & Security > Accessibility.\n'
+            'Remove the old FineTune Scroll entry with −, then use + to add the new app from Applications.\n'
+            'Turn its switch on and reopen the app. Toggling the old entry does not grant access to the new build.\n'
+            'Use a vertical two-finger swipe or a mouse wheel. Reveal hidden bars first.\n'
             'This local preview has not been approved for public distribution.\n')
         version = info['CFBundleShortVersionString']
         filename = f'FineTune-Scroll-{version}-preview.{info["CFBundleVersion"]}-{args.arch}.dmg'

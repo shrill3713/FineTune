@@ -46,7 +46,7 @@ Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD
 - [ ] Auto-hidden bars require reveal; hidden edges retain normal scrolling.
 - [ ] Open menus, Dock stacks/panels/previews, and ordinary application content retain scrolling.
 - [ ] Mouse-wheel steps are 5 percentage points, independent of natural scrolling and acceleration.
-- [ ] Trackpad, continuous, horizontal, and momentum events do not change volume.
+- [ ] Vertical two-finger swipes adjust volume smoothly on both bars, including from zero. Lifting fingers stops adjustment. Horizontal and momentum events do not change volume.
 - [ ] Switching outputs follows the new default and never writes to a stale device.
 - [ ] HDMI software volume changes audibly while playing browser/Zoom audio.
 - [ ] Square indicator appears on the pointer's display above windowed and full-screen Zoom without focus changes.
@@ -59,7 +59,7 @@ Extra-Fine keyboard defaults, fixed 5-point bar gestures, and prior language/HUD
 
 ## Known limits
 
-Only discrete mouse-wheel events are accepted. Devices reporting continuous scrolling are excluded. AX hit testing is sampled outside the event callback; uncertain, stale, or freshly moved pointer targets pass through. Hover briefly before the first scroll. DDC-backed volume changes follow upstream's asynchronous device handling. Native-speaker translation review and macOS 15.4 hardware testing remain separate validation work.
+AX hit testing is sampled outside the event callback; uncertain, stale, or freshly moved pointer targets pass through. Hover briefly before the first scroll. DDC-backed volume changes follow upstream's asynchronous device handling. Native-speaker translation review and macOS 15.4 hardware testing remain separate validation work.
 
 ## Initial publication hold (historical)
 

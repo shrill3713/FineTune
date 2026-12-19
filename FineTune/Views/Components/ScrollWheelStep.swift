@@ -1,6 +1,12 @@
 import AppKit
 
 enum ScrollWheelStep {
+    nonisolated static let pointsPerSliderRange = 200.0
+
+    nonisolated static func signedDelta(_ delta: CGFloat, inverted: Bool) -> CGFloat {
+        inverted ? -delta : delta
+    }
+
     static func apply<V: BinaryFloatingPoint>(
         deltaY: CGFloat,
         hasPreciseDeltas: Bool,
@@ -21,11 +27,7 @@ enum ScrollWheelStep {
             // acceleration applied. Collapse to ±1 so every detent moves a fixed amount.
             delta = delta > 0 ? CGFloat(lineUnits) : -CGFloat(lineUnits)
         }
-        if isDirectionInverted {
-            delta = -delta
-        }
-
-        let next = value + V(delta) * sensitivity
+        let next = value + V(signedDelta(delta, inverted: isDirectionInverted)) * sensitivity
         value = min(range.upperBound, max(range.lowerBound, next))
     }
 

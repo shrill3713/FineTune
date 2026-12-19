@@ -1,5 +1,5 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: f8cbf2a94e6a50d6e803bc9a75d3bba5f3c358a30443cf19915fbf7013af0010 -->
+<!-- source-sha256: 682be326b85ed9195f97278e6c5e482f6d36611a879d88a0fb530daff5e16889 -->
 
 <!-- l10n:q00 -->
 # FineTune Scroll 1.9.1 — 預覽版 14
@@ -54,6 +54,9 @@ FineTune 分支的預發布版本，提供可選的滑鼠滾輪音量手勢、�
 2. 開啟 `FineTune-Scroll-1.9.1-preview.14-universal.dmg`，將 FineTune Scroll 拖入應用程式，替換舊預覽版。
 3. App 已使用 Developer ID 簽署，**但未經 Apple 公證**。如果 macOS 阻止開啟，請關閉提示，開啟系統設定 → 隱私與安全性，為 FineTune Scroll 選擇強制打開，然後確認開啟。如果磁碟映像也被阻止，請對 DMG 重複操作。
 4. 在設定 → 快速鍵中啟用手勢，並在提示時授予輔助使用權限。音訊擷取還需要 App正常使用的錄製權限。
+
+<!-- l10n:accessibility-upgrade -->
+**升級後的輔助使用權限。** 每次替換 FineTune Scroll 後，先結束應用程式，再開啟**系統設定 → 隱私權與安全性 → 輔助使用**。按一下 **−** 移除現有的 FineTune Scroll 項目，再按一下 **+**，從**應用程式**加入新安裝的版本。開啟開關後重新啟動 FineTune Scroll。關閉舊開關再開啟，無法授權新版本。
 
 <!-- l10n:q07 -->
 自動更新已關閉。請從本分支的 GitHub 版本頁面手動下載未來版本。不要同時執行官方 App 和此分支。

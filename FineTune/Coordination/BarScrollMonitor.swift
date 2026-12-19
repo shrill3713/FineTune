@@ -3,7 +3,7 @@ import ApplicationServices
 import CoreGraphics
 import Observation
 
-/// Pure input policy: continuous devices and momentum always pass through.
+/// Wheel ticks are discrete. Precise devices report distance in points.
 nonisolated enum BarScrollPolicy {
     static func detents(vertical: Int64, horizontal: Int64, continuous: Int64,
                         momentum: Int64, phase: Int64, inverted: Bool) -> Int? {
@@ -12,9 +12,32 @@ nonisolated enum BarScrollPolicy {
         let bounded = vertical > 0 ? 1 : -1
         return inverted ? -bounded : bounded
     }
+
+    static func trackpadDelta(vertical: CGFloat, inverted: Bool) -> Double {
+        Double(ScrollWheelStep.signedDelta(vertical, inverted: inverted)) / ScrollWheelStep.pointsPerSliderRange
+    }
 }
 
-private enum ScrollBar: Sendable { case menuBar, dock }
+enum ScrollBar: Sendable { case menuBar, dock }
+
+nonisolated enum BarScrollGesture {
+    case idle, passingThrough, adjusting(ScrollBar)
+
+    /// A swipe that starts off the bar or leaves it keeps passing through until finger lift.
+    mutating func allowsAdjustment(over bar: ScrollBar?, startsVertically: Bool) -> Bool {
+        switch (self, bar) {
+        case (.idle, .some(let bar)) where startsVertically:
+            self = .adjusting(bar)
+            return true
+        case (.adjusting(let target), .some(let bar)) where target == bar:
+            return true
+        default:
+            self = .passingThrough
+            return false
+        }
+    }
+}
+
 /// AX handles identify an element; only the correctly routed query reads it.
 private struct AXElementReference: @unchecked Sendable { let value: AXUIElement }
 private struct BarHit: Sendable {
@@ -39,6 +62,9 @@ final class BarScrollMonitor {
     private var timer: Timer?
     private var observers: [NSObjectProtocol] = []
     private var lastHit: BarHit?
+    private var gesture = BarScrollGesture.idle
+    private var preciseVolume = PreciseVolumeRemainder()
+    private var pendingHUD: (fraction: Double, mute: Bool, device: String)?
     private var queryInFlight = false
     private var hitGeneration = 0
     private var nextPositionQueryTime: TimeInterval = 0
@@ -170,29 +196,89 @@ final class BarScrollMonitor {
     }
 
     fileprivate func process(_ event: CGEvent) -> Bool {
-        guard isEnabled, !suspended, accessibility.isTrusted,
+        guard isEnabled, !suspended, accessibility.isTrusted else { return false }
+        let appKitEvent = NSEvent(cgEvent: event)
+        let bar = enabledBar(at: event.location)
+        if event.getIntegerValueField(.scrollWheelEventIsContinuous) != 0 {
+            guard let appKitEvent else { return false }
+            return processPreciseScroll(appKitEvent, over: bar)
+        }
+        guard bar != nil,
               let detents = BarScrollPolicy.detents(
                 vertical: event.getIntegerValueField(.scrollWheelEventDeltaAxis1),
                 horizontal: event.getIntegerValueField(.scrollWheelEventDeltaAxis2),
-                continuous: event.getIntegerValueField(.scrollWheelEventIsContinuous),
+                continuous: 0,
                 momentum: event.getIntegerValueField(.scrollWheelEventMomentumPhase),
                 phase: event.getIntegerValueField(.scrollWheelEventScrollPhase),
-                inverted: NSEvent(cgEvent: event)?.isDirectionInvertedFromDevice ?? false),
-              let hit = lastHit, ProcessInfo.processInfo.systemUptime - hit.time < 0.18,
-              hypot(hit.point.x - event.location.x, hit.point.y - event.location.y) < 2,
-              let bar = hit.bar else { return false }
-        switch bar {
-        case .menuBar: guard settings.appSettings.menuBarScrollEnabled else { return false }
-        case .dock: guard settings.appSettings.dockScrollEnabled else { return false }
-        }
+                inverted: appKitEvent?.isDirectionInvertedFromDevice ?? false) else { return false }
+        pendingHUD = nil
         return volume.stepOutputVolume(detents: detents) { [weak hud] fraction, mute, name in
             hud?.showGestureVolume(sliderFraction: fraction, mute: mute, deviceName: name)
         }
     }
 
+    private func enabledBar(at point: CGPoint) -> ScrollBar? {
+        guard let hit = lastHit, ProcessInfo.processInfo.systemUptime - hit.time < 0.18,
+              hypot(hit.point.x - point.x, hit.point.y - point.y) < 2,
+              let bar = hit.bar else { return nil }
+        switch bar {
+        case .menuBar: return settings.appSettings.menuBarScrollEnabled ? bar : nil
+        case .dock: return settings.appSettings.dockScrollEnabled ? bar : nil
+        }
+    }
+
+    private func processPreciseScroll(_ event: NSEvent, over bar: ScrollBar?) -> Bool {
+        guard event.momentumPhase.isEmpty else { return false }
+        let phase = event.phase
+        if phase.contains(.ended) || phase.contains(.cancelled) {
+            defer { resetGesture() }
+            if case .adjusting(let target) = gesture { return target == bar }
+            return false
+        }
+        if phase.contains(.mayBegin) || phase.contains(.began) || phase.isEmpty {
+            resetGesture()
+        }
+        // Begin and change are the active portions of a trackpad scroll.
+        guard phase.isEmpty || phase.contains(.began) || phase.contains(.changed) else { return false }
+        let vertical = event.scrollingDeltaY
+        let horizontal = event.scrollingDeltaX
+        if bar != nil, vertical == 0, horizontal == 0 { return false }
+
+        // Choose the axis once. Like the popup slider, use the vertical component
+        // of subsequent samples, even if a sample has more sideways movement.
+        guard gesture.allowsAdjustment(over: bar, startsVertically: abs(vertical) > abs(horizontal)) else {
+            return false
+        }
+        guard vertical != 0 else { return false }
+        let delta = BarScrollPolicy.trackpadDelta(vertical: vertical, inverted: event.isDirectionInvertedFromDevice)
+        let consumed = volume.adjustOutputVolume(by: delta, remainder: &preciseVolume, present: scheduleHUD)
+        if !consumed { gesture = .passingThrough }
+        return consumed
+    }
+
+    private func scheduleHUD(_ fraction: Double, _ mute: Bool, _ name: String) {
+        let alreadyScheduled = pendingHUD != nil
+        pendingHUD = (fraction, mute, name)
+        guard !alreadyScheduled else { return }
+        // Refresh the HUD independently of the event tap. Every delta still goes
+        // to the output, but SwiftUI only needs the latest value for the next frame.
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(16)) { [weak self] in
+            guard let self, let update = self.pendingHUD else { return }
+            self.pendingHUD = nil
+            self.hud.showGestureVolume(sliderFraction: update.fraction, mute: update.mute, deviceName: update.device)
+        }
+    }
+
+    private func resetGesture() {
+        gesture = .idle
+        preciseVolume = PreciseVolumeRemainder()
+    }
+
     fileprivate func invalidateHit() {
         hitGeneration += 1
         lastHit = nil
+        pendingHUD = nil
+        resetGesture()
     }
 
     fileprivate func tapDisabled() {

@@ -54,6 +54,9 @@ Requires macOS 15.4 or later. The universal DMG supports Apple Silicon and Intel
 3. The app is Developer ID signed and **not notarized by Apple**. If macOS blocks it, dismiss the message, open System Settings → Privacy & Security, choose Open Anyway for FineTune Scroll, and confirm Open. Repeat for the DMG if needed.
 4. Enable gestures in Settings → Shortcuts and grant Accessibility access when requested. Audio capture also requires the app's normal recording permission.
 
+<!-- l10n:accessibility-upgrade -->
+**Accessibility after an upgrade.** Each time you replace FineTune Scroll with a new build, quit the app and open **System Settings → Privacy & Security → Accessibility**. Remove the existing FineTune Scroll entry with **−**, then use **+** to add the newly installed app from **Applications**. Turn its switch on and reopen FineTune Scroll. Turning the old switch off and back on does not grant access to the new build.
+
 <!-- l10n:q07 -->
 Automatic updates are disabled. Download future versions manually from this fork's GitHub Releases. Do not run the official app and this fork together.
 

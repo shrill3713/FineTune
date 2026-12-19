@@ -46,7 +46,7 @@ struct ShortcutsTab: View {
             SettingsRow(String(localized: "Dock scrolling"), description: String(localized: "Scroll over the visible Dock to change output volume.")) {
                 Toggle(String(localized: "Dock scrolling"), isOn: gestureBinding(\.dockScrollEnabled)).labelsHidden()
             }
-            Text(String(localized: "Mouse wheels only. Wheel up raises volume by 5%; wheel down lowers it. Reveal hidden bars first. Trackpads and smooth scrolling are excluded."))
+            Text(String(localized: "Swipe vertically with two fingers for smooth volume control. A mouse wheel changes volume by 5 percentage points per tick. Reveal hidden bars first."))
                 .font(.caption).foregroundStyle(.secondary).padding(16)
             if barScrollMonitor.isEnabled && !accessibility.isTrustedCached {
                 AccessibilityPromptStrip(accessibility: accessibility).padding(16)

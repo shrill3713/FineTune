@@ -1,5 +1,5 @@
 <!-- doc-language: ko -->
-<!-- source-sha256: f8cbf2a94e6a50d6e803bc9a75d3bba5f3c358a30443cf19915fbf7013af0010 -->
+<!-- source-sha256: 682be326b85ed9195f97278e6c5e482f6d36611a879d88a0fb530daff5e16889 -->
 
 <!-- l10n:q00 -->
 # FineTune Scroll 1.9.1 — 미리 보기 14
@@ -54,6 +54,9 @@ macOS 15.4 이상이 필요합니다. 유니버설 DMG는 Apple Silicon 및 Inte
 2. `FineTune-Scroll-1.9.1-preview.14-universal.dmg`를 열고 FineTune Scroll을 응용 프로그램으로 드래그해 이전 미리 보기를 교체합니다.
 3. 앱은 Developer ID로 서명되었지만 **Apple의 공증을 받지는 않았습니다**. macOS가 차단하면 메시지를 닫고 시스템 설정 → 개인정보 보호 및 보안에서 FineTune Scroll의 확인 없이 열기를 선택하고 열기로 확인하세요. 디스크 이미지도 차단되면 DMG에 같은 절차를 적용합니다.
 4. 설정 → 단축키에서 제스처를 켜고 요청이 나타나면 손쉬운 사용 접근 권한을 허용하세요. 오디오 캡처에는 앱의 일반 녹음 권한도 필요합니다.
+
+<!-- l10n:accessibility-upgrade -->
+**업그레이드 후 손쉬운 사용 권한.** FineTune Scroll을 새 빌드로 교체할 때마다 앱을 종료하고 **시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용**을 여세요. **−**로 기존 FineTune Scroll 항목을 제거하고 **+**를 눌러 **응용 프로그램**에서 새로 설치한 앱을 추가하세요. 스위치를 켠 뒤 FineTune Scroll을 다시 여세요. 기존 스위치를 껐다 켜도 새 빌드에는 권한이 부여되지 않습니다.
 
 <!-- l10n:q07 -->
 자동 업데이트는 꺼져 있습니다. 이후 버전은 이 포크의 GitHub 릴리스에서 직접 다운로드하세요. 공식 앱과 이 포크를 동시에 실행하지 마세요.

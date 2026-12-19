@@ -47,6 +47,8 @@ extension View {
         in range: ClosedRange<V>
     ) -> some View {
         let span = range.upperBound - range.lowerBound
-        return modifier(ScrollWheelStepModifier(value: value, range: range, sensitivity: span / 200))
+        return modifier(ScrollWheelStepModifier(
+            value: value, range: range, sensitivity: span / V(ScrollWheelStep.pointsPerSliderRange)
+        ))
     }
 }

@@ -13,8 +13,8 @@
 With your cursor over the visible **Menu bar** or **Dock**, including its icons:
 
 <!-- l10n:r07 -->
-- **Scroll up:** Raise the current output’s volume by 5 percentage points.
-- **Scroll down:** Lower the current output’s volume by 5 percentage points.
+- **Scroll up:** Raise the current output’s volume.
+- **Scroll down:** Lower the current output’s volume.
 - **Choose your area:** Enable Menu bar scrolling, Dock scrolling, or both.
 - **See the result:** Choose the centered Classic HUD or the interactive Tahoe control near the menu bar.
 
@@ -22,7 +22,7 @@ With your cursor over the visible **Menu bar** or **Dock**, including its icons:
 Enable the gestures in **Settings → Shortcuts** and grant Accessibility access when prompted. Both scrolling controls are off by default. The gestures follow the current macOS output through FineTune’s hardware, DDC, or software-volume handling.
 
 <!-- l10n:r09 -->
-Reveal auto-hidden bars first. Use a discrete mouse wheel; trackpads, continuous/smooth scrolling, momentum, and horizontal scrolling are excluded. Open menus and Dock panels keep their normal scrolling behavior. If bar detection is uncertain, scrolling passes through; hover briefly before the first scroll. Volume feedback follows the macOS **Play feedback when volume is changed** setting.
+Reveal auto-hidden bars first. A vertical two-finger trackpad swipe changes volume smoothly with swipe distance and stops when you lift your fingers. A discrete mouse wheel changes volume by 5 percentage points per tick. Horizontal and inertial scrolling pass through. Open menus and Dock panels keep their normal scrolling behavior. If bar detection is uncertain, scrolling passes through; hover briefly before the first scroll. Volume feedback follows the macOS **Play feedback when volume is changed** setting.
 
 <!-- l10n:r10 -->
 ### Keyboard fine tuning
@@ -44,7 +44,7 @@ The Extra-Fine default applies to new installations, older settings with no save
 
 <!-- l10n:r21 -->
 - macOS **15.4 or later**.
-- A mouse producing discrete scroll-wheel events. Some smooth-scrolling mice are excluded.
+- A trackpad or a mouse that sends scroll-wheel events.
 - Accessibility permission for bar gestures and media-key interception.
 - Audio-recording permission for FineTune's per-app audio processing.
 
@@ -65,11 +65,11 @@ Quit the official FineTune before running this fork. Both apps can be installed,
 5. Enable the desired gestures in **Settings → Shortcuts**. Grant Accessibility access when requested; if needed, quit and reopen the app after granting permission.
 6. For an HDMI output whose slider does not work, enable FineTune's software-volume control in that device's details.
 
-**If Dock or menu bar scrolling stops after an upgrade**, macOS may still show the Accessibility entry for the previous build. To authorize the new copy:
+**After each upgrade**, remove and re-add FineTune Scroll in Accessibility. Turning the existing switch off and back on does not grant access to the new build.
 
 1. Quit **FineTune Scroll** and open **System Settings → Privacy & Security → Accessibility**.
 2. Select **FineTune Scroll** and click **−**. Click **+**, choose **FineTune Scroll.app** from **Applications**, and turn its switch on.
-3. Reopen FineTune Scroll. Check that the gestures are enabled in **Settings → Shortcuts**, then try scrolling over the visible Dock and menu bar with a mouse wheel.
+3. Reopen FineTune Scroll. Check that the gestures are enabled in **Settings → Shortcuts**, then try scrolling over the visible Dock and menu bar with a trackpad or mouse wheel.
 
 <!-- l10n:r25 -->
 Automatic updates are disabled. Source and versioned downloads are hosted at [the fork repository](https://github.com/shrill3713/FineTune) and [GitHub Releases](https://github.com/shrill3713/FineTune/releases). The app's Downloads tab opens that releases page; it never installs an upstream FineTune update.
@@ -92,7 +92,7 @@ AutoEQ uses the internet to download its headphone catalog and uncached profiles
 <!-- l10n:r31 -->
 ```sh
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO build
-xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO -skip-testing:FineTuneUITests test
+xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO -skip-testing:FineTuneUITests test
 python3 scripts/check_localizations.py
 python3 scripts/render_readme.py
 python3 scripts/check_docs_translations.py

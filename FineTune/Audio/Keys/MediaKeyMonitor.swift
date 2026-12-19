@@ -33,6 +33,24 @@ enum OutputVolumeAction {
     }
 }
 
+/// Keeps tiny upward swipe deltas until the current output can represent them.
+nonisolated struct PreciseVolumeRemainder {
+    private var device: AudioDeviceID?
+    private var pending = 0.0
+
+    mutating func adjustment(by delta: Double, device: AudioDeviceID, tier: VolumeControlTier,
+                             volume: Float) -> Double? {
+        let step = delta + (self.device == device && volume == 0 ? pending : 0)
+        self.device = device
+        pending = 0
+        if volume == 0, step > 0, DeviceVolumeMonitor.storedVolume(Float(step), tier: tier) == 0 {
+            pending = step
+            return nil
+        }
+        return step == 0 ? nil : step
+    }
+}
+
 /// Intercepts F10/F11/F12 via a `CGEventTap`, swallows them so the native HUD
 /// does not double-fire, and drives the default output device.
 @MainActor
@@ -241,9 +259,31 @@ final class MediaKeyMonitor {
     @discardableResult
     func stepOutputVolume(detents: Int, present: @escaping (Double, Bool, String) -> Void) -> Bool {
         guard detents != 0 else { return false }
-        return applyToCurrentOutput(
-            detents > 0 ? .increase(repeating: false) : .decrease(repeating: false),
-            sliderStep: min(1, Double(abs(detents)) * 0.05),
+        return adjustOutputVolume(by: Double(detents) * 0.05, present: present)
+    }
+
+    func adjustOutputVolume(
+        by delta: Double,
+        remainder: inout PreciseVolumeRemainder,
+        present: @escaping (Double, Bool, String) -> Void
+    ) -> Bool {
+        let monitor = audioEngine.deviceVolumeMonitor
+        let device = monitor.defaultDeviceID
+        guard device.isValid, let current = monitor.volumes[device] else {
+            remainder = PreciseVolumeRemainder()
+            return false
+        }
+        let tier = monitor.outputVolumeBackend(for: device)
+        guard let step = remainder.adjustment(by: delta, device: device, tier: tier, volume: current) else {
+            return true
+        }
+        return adjustOutputVolume(by: step, present: present)
+    }
+
+    private func adjustOutputVolume(by delta: Double, present: @escaping (Double, Bool, String) -> Void) -> Bool {
+        applyToCurrentOutput(
+            delta > 0 ? .increase(repeating: false) : .decrease(repeating: false),
+            sliderStep: min(1, abs(delta)),
             present: present
         )
     }

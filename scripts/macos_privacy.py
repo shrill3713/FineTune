@@ -111,6 +111,7 @@ def check_dmg(image, build_paths=()):
         subprocess.run(("hdiutil", "attach", "-quiet", "-readonly", "-nobrowse", "-noautoopen",
                         "-mountpoint", mount, image), check=True)
         try:
+            check_payload(mount, build_paths)
             apps = list(mount.glob("*.app"))
             if not apps:
                 raise ValueError("No app in the DMG")
@@ -120,20 +121,38 @@ def check_dmg(image, build_paths=()):
             subprocess.run(("hdiutil", "detach", "-quiet", mount), check=True)
 
 
+def prepare_xcode_executable(executable, package_runpath, strip_debug=False):
+    commands = subprocess.check_output(("otool", "-l", executable), text=True)
+    has_runpath = re.search(r"^\s*path " + re.escape(package_runpath) + r" \(offset ", commands, re.MULTILINE)
+    if not has_runpath and not strip_debug:
+        return
+
+    signature = subprocess.run(("codesign", "-d", executable), capture_output=True)
+    if signature.returncode == 0:
+        for architecture in subprocess.check_output(("lipo", "-archs", executable), text=True).split():
+            check_signature(executable, architecture)
+        subprocess.run(("codesign", "--remove-signature", executable), check=True)
+    elif b"not signed at all" not in signature.stderr:
+        signature.check_returncode()
+
+    if has_runpath:
+        subprocess.run(("install_name_tool", "-delete_rpath", package_runpath, executable), check=True)
+    if strip_debug:
+        subprocess.run(("strip", "-S", executable), check=True)
+
+
 def check_xcode_payload(app, build_paths, package_runpath):
     if package_runpath:
         info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
-        executable = app / "Contents/MacOS" / info["CFBundleExecutable"]
-        commands = subprocess.check_output(("otool", "-l", executable), text=True)
-        if re.search(r"^\s*path " + re.escape(package_runpath) + r" \(offset ", commands, re.MULTILINE):
-            # Xcode adds this build-only search path ahead of the packaged framework paths.
-            # Drop the linker's placeholder signature before editing; CodeSign runs afterward.
-            signature = subprocess.run(("codesign", "-d", executable), capture_output=True)
-            if signature.returncode == 0:
-                subprocess.run(("codesign", "--remove-signature", executable), check=True)
-            elif b"not signed at all" not in signature.stderr:
-                signature.check_returncode()
-            subprocess.run(("install_name_tool", "-delete_rpath", package_runpath, executable), check=True)
+        prepare_xcode_executable(app / "Contents/MacOS" / info["CFBundleExecutable"], package_runpath)
+        # Xcode's copied Swift package products may contain debug symbol paths and a
+        # build-only runpath. Keep the unmodified binaries in the build directory.
+        for framework in (app / "Contents/Frameworks").glob("*_PackageProduct.framework"):
+            executable = (framework / framework.stem).resolve(strict=True)
+            if framework.is_symlink() or not executable.is_relative_to(framework.resolve()):
+                raise ValueError(f"Package executable is outside {framework.name}")
+            prepare_xcode_executable(executable, package_runpath, strip_debug=True)
+            subprocess.run(("codesign", "--force", "--sign", "-", "--timestamp=none", framework), check=True)
     check_payload(app, build_paths)
 
 

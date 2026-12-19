@@ -6189,40 +6189,6 @@
         }
       }
     },
-    "Mouse wheels only. Wheel up raises volume by 5%; wheel down lowers it. Reveal hidden bars first. Trackpads and smooth scrolling are excluded.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅支持鼠标滚轮。向上滚动增加 5% 音量，向下滚动降低音量。请先显示隐藏的栏。不支持触控板和平滑滚动。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "僅支援滑鼠滾輪。向上捲動增加 5% 音量，向下捲動降低音量。請先顯示隱藏的列。不支援觸控式軌跡板與平滑捲動。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "マウスホイール専用です。上方向で音量を 5% 上げ、下方向で下げます。非表示のバーは先に表示してください。トラックパッドと滑らかなスクロールは対象外です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "마우스 휠만 지원합니다. 위로 돌리면 음량이 5% 증가하고 아래로 돌리면 감소합니다. 숨겨진 막대는 먼저 표시하세요. 트랙패드와 부드러운 스크롤은 제외됩니다."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Только дискретное колесо мыши. Вверх — громче на 5%, вниз — тише. Сначала покажите скрытую панель. Трекпады и плавная прокрутка не поддерживаются."
-          }
-        }
-      }
-    },
     "Movie": {
       "localizations": {
         "zh-Hans": {
@@ -9997,6 +9963,40 @@
         }
       }
     },
+      "Swipe vertically with two fingers for smooth volume control. A mouse wheel changes volume by 5 percentage points per tick. Reveal hidden bars first.": {
+        "localizations": {
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "用两根手指纵向滑动可平滑调节音量。鼠标滚轮每格调节 5 个百分点。请先显示隐藏的栏。"
+            }
+          },
+          "zh-Hant": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "用兩根手指垂直滑動即可平滑調整音量。滑鼠滾輪每格調整 5 個百分點。請先顯示隱藏的列。"
+            }
+          },
+          "ja": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "2 本指で上下にスワイプすると、音量を滑らかに調整できます。マウスホイールは 1 目盛りにつき 5 パーセントポイント調整します。非表示のバーは先に表示してください。"
+            }
+          },
+          "ko": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "두 손가락으로 위아래로 쓸어 음량을 부드럽게 조절하세요. 마우스 휠은 한 칸마다 5퍼센트포인트씩 조절합니다. 숨겨진 막대는 먼저 표시하세요."
+            }
+          },
+          "ru": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Для плавной регулировки громкости проведите двумя пальцами вверх или вниз. Один щелчок колеса мыши меняет громкость на 5 процентных пунктов. Сначала покажите скрытую панель."
+            }
+          }
+        }
+      },
     "System": {
       "localizations": {
         "zh-Hans": {

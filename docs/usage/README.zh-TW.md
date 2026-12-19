@@ -1,5 +1,5 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: 2e5c97ab604b0da4281a1f770831a6e800702fbb6aee26024c860eb94a1b6505 -->
+<!-- source-sha256: 42aa48c6f3cbdd11d8e2ff3195ef7a946e24ae1e92fc2a1289b737cf17feac14 -->
 
 <!-- l10n:title -->
 # 使用與開發
@@ -14,8 +14,8 @@
 將游標停在可見的**選單列**或 **Dock** 上，包括其中的圖示：
 
 <!-- l10n:r07 -->
-- **向上滾動：**將目前輸出音量提高 5 個百分點。
-- **向下滾動：**將目前輸出音量降低 5 個百分點。
+- **向上滾動：**將目前輸出音量提高。
+- **向下滾動：**將目前輸出音量降低。
 - **選擇觸發區域：**啟用選單列滾輪控制、Dock 滾輪控制，或同時啟用兩者。
 - **查看調整結果：**選擇螢幕中央的經典音量指示器，或選單列附近的 Tahoe 互動式音量控制項。
 
@@ -23,7 +23,7 @@
 在**設定 → 快速鍵**中啟用手勢，並在提示時授予輔助使用權限。兩個滾輪控制選項預設均關閉。手勢跟隨目前 macOS 輸出，使用 FineTune 的硬體、DDC 或軟體音量處理方式。
 
 <!-- l10n:r09 -->
-請先顯示自動隱藏的欄。需要使用離散式滑鼠滾輪；不支援觸控式軌跡板、連續或平滑滾動、慣性滾動及橫向滾動。已開啟的選單和 Dock 面板保留正常滾動行為。如果欄位偵測結果不確定，滾動會直接傳遞給原介面；首次滾動前請短暫停留。音量回饋遵循 macOS 的**調整音量時播放回饋**設定。
+請先顯示自動隱藏的欄。在觸控式軌跡板上用兩根手指垂直滑動，音量會隨滑動距離平滑變化，抬起手指就會停止。離散式滑鼠滾輪每格調整 5 個百分點。橫向捲動和慣性捲動會繼續傳遞。已開啟的選單和 Dock 面板保留正常滾動行為。如果欄位偵測結果不確定，滾動會直接傳遞給原介面；首次滾動前請短暫停留。音量回饋遵循 macOS 的**調整音量時播放回饋**設定。
 
 <!-- l10n:r10 -->
 ### 鍵盤精細調整
@@ -45,7 +45,7 @@
 
 <!-- l10n:r21 -->
 - macOS **15.4 或更高版本**。
-- 能產生離散滾輪事件的滑鼠。部分平滑滾動滑鼠不在支援範圍內。
+- 觸控式軌跡板或能產生滾輪事件的滑鼠。
 - 欄手勢和媒體鍵攔截需要輔助使用權限。
 - FineTune 的按 App 音訊處理需要音訊錄製權限。
 
@@ -66,11 +66,11 @@
 5. 在**設定 → 快速鍵**中啟用需要的手勢，並在提示時授予輔助使用權限；如有需要，授權後結束並重新開啟 App。
 6. 如果 HDMI 輸出的滑桿無法調整音量，請在設備詳情中啟用 FineTune 的軟體音量控制。
 
-**如果升級後在 Dock 或選單列上捲動失效**，macOS 可能仍顯示舊版本的輔助使用項目。請重新授權新版本：
+**每次升級後**，請在輔助使用中移除 FineTune Scroll，再重新加入。關閉現有開關再開啟，無法授權新版本。
 
 1. 結束 **FineTune Scroll**，開啟**系統設定 → 隱私權與安全性 → 輔助使用**。
 2. 選取 **FineTune Scroll**，按一下 **−**。按一下 **+**，從**應用程式**選擇 **FineTune Scroll.app**，然後開啟它的切換開關。
-3. 重新開啟 FineTune Scroll，確認已在**設定 → 快速鍵**中啟用手勢，再用滑鼠滾輪在可見的 Dock 和選單列上測試。
+3. 重新開啟 FineTune Scroll，確認已在**設定 → 快速鍵**中啟用手勢，再在可見的 Dock 和選單列上用觸控式軌跡板或滑鼠滾輪測試。
 
 <!-- l10n:r25 -->
 自動更新已關閉。原始碼和各版本下載託管在[本分支倉庫](https://github.com/shrill3713/FineTune)和 [GitHub 版本頁面](https://github.com/shrill3713/FineTune/releases)。App 的下載分頁會開啟該頁面，絕不會安裝上游 FineTune 更新。
@@ -93,7 +93,7 @@ AutoEQ 需要連線下載耳機目錄和未快取的描述檔。沒有快取時�
 <!-- l10n:r31 -->
 ```sh
 xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO build
-xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGNING_ALLOWED=NO -skip-testing:FineTuneUITests test
+xcodebuild -project FineTune.xcodeproj -scheme FineTune -configuration Debug CODE_SIGN_IDENTITY=- ENABLE_HARDENED_RUNTIME=NO -skip-testing:FineTuneUITests test
 python3 scripts/check_localizations.py
 python3 scripts/render_readme.py
 python3 scripts/check_docs_translations.py

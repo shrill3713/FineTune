@@ -1,5 +1,5 @@
 <!-- doc-language: zh-TW -->
-<!-- source-sha256: 084304336cd19e02ce2e7df490e83c8dcc53e37401f682b4b86e5bd5a99cdb88 -->
+<!-- source-sha256: 2e5c97ab604b0da4281a1f770831a6e800702fbb6aee26024c860eb94a1b6505 -->
 
 <!-- l10n:title -->
 # 使用與開發
@@ -65,6 +65,12 @@
 4. 按一下 Dock 圖示，在指標所在顯示器右上方、選單列附近開啟音量彈出面板。齒輪按鈕或 **⌘,** 可開啟設定；也可以以右鍵按一下 Dock 圖示，直接選擇**設定…**。關閉面板不會結束 App。
 5. 在**設定 → 快速鍵**中啟用需要的手勢，並在提示時授予輔助使用權限；如有需要，授權後結束並重新開啟 App。
 6. 如果 HDMI 輸出的滑桿無法調整音量，請在設備詳情中啟用 FineTune 的軟體音量控制。
+
+**如果升級後在 Dock 或選單列上捲動失效**，macOS 可能仍顯示舊版本的輔助使用項目。請重新授權新版本：
+
+1. 結束 **FineTune Scroll**，開啟**系統設定 → 隱私權與安全性 → 輔助使用**。
+2. 選取 **FineTune Scroll**，按一下 **−**。按一下 **+**，從**應用程式**選擇 **FineTune Scroll.app**，然後開啟它的切換開關。
+3. 重新開啟 FineTune Scroll，確認已在**設定 → 快速鍵**中啟用手勢，再用滑鼠滾輪在可見的 Dock 和選單列上測試。
 
 <!-- l10n:r25 -->
 自動更新已關閉。原始碼和各版本下載託管在[本分支倉庫](https://github.com/shrill3713/FineTune)和 [GitHub 版本頁面](https://github.com/shrill3713/FineTune/releases)。App 的下載分頁會開啟該頁面，絕不會安裝上游 FineTune 更新。
